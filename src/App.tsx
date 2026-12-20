@@ -1884,8 +1884,7 @@ export function App() {
               ))}
             </div>
 
-            <h3 className="gj-sheet-group-title">{t.language}</h3>
-            <div className="gj-sheet-lang">
+            <div className="gj-sheet-lang" style={{ marginTop: 16 }}>
               <LangPicker lang={lang} onChange={(l) => persist({ ...progress, lang: l })} />
             </div>
           </div>
