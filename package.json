@@ -5,7 +5,7 @@
     "react-dom": "^19.2.5",
     "three": "^0.187.0"
   },
-  "description": "Game Jawi — permainan belajar tulisan Jawi untuk murid sekolah rendah (sukatan KAFA Tahun 1–5).",
+  "description": "Game Jawi \u2014 permainan belajar tulisan Jawi untuk murid sekolah rendah (sukatan KAFA Tahun 1\u20135).",
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.13",
     "@types/react": "^19.2.14",
