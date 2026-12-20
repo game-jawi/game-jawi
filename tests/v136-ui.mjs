@@ -82,6 +82,11 @@ function makePage(url = "https://upkk.cloud/sekolah-agama-popular.html") {
   [...document.querySelectorAll("#stateChips .chip")].find((c) => c.dataset.state === "Semua").click();
   check("nota jurang Pahang dipapar", document.body.textContent.includes("bilangan UPKK peringkat sekolah yang terverifikasi belum ditemui"));
   check("nota jurang Labuan dipapar", document.body.textContent.includes("tiada sekolah rendah KAFA/SRA Labuan"));
+  check("SM Agama Nilai dalam paparan negeri", document.body.textContent.includes("Sekolah Menengah Agama Nilai"));
+  check("SRA JAIM Jelatang dalam paparan negeri", document.body.textContent.includes("SRA JAIM Jelatang"));
+  check("SRA Sungai Kantan dalam paparan negeri", document.body.textContent.includes("SRA Sungai Kantan"));
+  check("KISAS dalam paparan negeri", document.body.textContent.includes("Kolej Islam Sultan Alam Shah"));
+  check("SMKA Putrajaya GPS 1.54", document.body.textContent.includes("1.54"));
   dom.window.close();
 }
 
@@ -112,7 +117,7 @@ function makePage(url = "https://upkk.cloud/sekolah-agama-popular.html") {
   const smkaIdx = data.cats.indexOf("SMKA");
   const smkaCount = data.schools.filter((s) => s[1] === smkaIdx).length;
   [...document.querySelectorAll("#dirCatChips .chip")].find((c) => c.dataset.dc === String(smkaIdx)).click();
-  check("tapis SMKA = 63", smkaCount === 63 && document.getElementById("dirCount").textContent.replace(/[^\d]/g, "") === "63");
+  check("tapis SMKA = 62", smkaCount === 62 && document.getElementById("dirCount").textContent.replace(/[^\d]/g, "") === "62");
   // tapisan negeri
   const trgIdx = data.states.indexOf("Terengganu");
   const trgCount = data.schools.filter((s) => s[3] === trgIdx).length;
@@ -179,6 +184,10 @@ function makePage(url = "https://upkk.cloud/sekolah-agama-popular.html") {
   check("JSON: 11 kategori", data.cats.length === 11);
   check("JSON: semua baris sah", data.schools.every((s) => s[0] && s[1] >= 0 && s[1] < 11 && s[3] >= 0 && s[3] < 16));
   check("JSON: tiada Tadika", data.schools.every((s) => !/tadika/i.test(s[0])));
+  check("JSON: SMKA tepat 62 (senarai BPI KPM)", data.schools.filter((s) => data.cats[s[1]] === "SMKA").length === 62);
+  check("JSON: Tun Ahmad Zaidi berkategori SABK", data.schools.some((s) => s[0].includes("Tun Ahmad Zaidi") && data.cats[s[1]] === "SABK"));
+  check("JSON: tiada SBPI Ranau (tidak terverifikasi)", !data.schools.some((s) => s[0].includes("Integrasi Ranau")));
+  check("JSON: SM Sains Sultan Iskandar wujud", data.schools.some((s) => s[0].includes("Sultan Iskandar") && data.cats[s[1]] === "SBP Agama"));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
