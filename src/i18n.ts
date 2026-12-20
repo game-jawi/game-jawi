@@ -405,6 +405,32 @@ export interface Dict {
   seniPatternDots: string;
   seniPatternStars: string;
   seniPatternGeo: string;
+  seniPatternSparkle: string;
+  seniMagic: string;
+  seniMagicHint: string;
+  seniPraise: string;
+  seniColourPicked: (name: string) => string;
+  seniToolPen: string;
+  seniToolMarker: string;
+  seniToolWater: string;
+  seniToolCrayon: string;
+  seniToolAirbrush: string;
+  seniToolBucket: string;
+  seniToolEyedropper: string;
+  seniToolPan: string;
+  seniOpacity: string;
+  seniStabilizer: string;
+  seniSymmetry: string;
+  seniLayers: string;
+  seniLayerLatar: string;
+  seniLayerLukisan: string;
+  seniLayerCap: string;
+  seniZoomIn: string;
+  seniZoomOut: string;
+  seniZoomReset: string;
+  seniRedo: string;
+  seniShow: string;
+  seniHide: string;
   seniUndo: string;
   seniReset: string;
   seniResetConfirm: string;
@@ -452,6 +478,17 @@ export interface Dict {
   laporanChat: string;
   laporanChatEmpty: string;
   laporanChatNote: string;
+  laporanBelumSiap: string;
+  belumSiapIntro: string;
+  belumSiapEmpty: string;
+  sambungBtn: string;
+  belumSiapMission: (w: number, d: number) => string;
+  belumSiapAyat: (a: number, total: number) => string;
+  belumSiapLastActive: (date: string) => string;
+  belumSiapSimulasi: (name: string) => string;
+  belumSiapLukisan: string;
+  belumSiapMewarna: (name: string) => string;
+  belumSiapPct: (pct: number) => string;
   nameBlocked: string;
 }
 
@@ -864,6 +901,32 @@ const ms: Dict = {
   seniPatternDots: "Titik",
   seniPatternStars: "Bintang",
   seniPatternGeo: "Geometri",
+  seniPatternSparkle: "Kilau",
+  seniMagic: "Warna Ajaib",
+  seniMagicHint: "Satu sentuhan mengisi seluruh gambar dengan warna yang serasi. Selepas itu, tukar mana-mana bahagian yang kamu suka.",
+  seniPraise: "Cantiknya! Hasil kamu sungguh indah. Tiada warna yang salah — semuanya pilihan kamu.",
+  seniColourPicked: (name) => `Warna dipilih: ${name}`,
+  seniToolPen: "Pen",
+  seniToolMarker: "Penanda",
+  seniToolWater: "Warna Air",
+  seniToolCrayon: "Krayon",
+  seniToolAirbrush: "Sembur",
+  seniToolBucket: "Baldi Isi",
+  seniToolEyedropper: "Penitis Warna",
+  seniToolPan: "Gerak",
+  seniOpacity: "Kelegapan",
+  seniStabilizer: "Penstabil garisan",
+  seniSymmetry: "Cermin kiri-kanan",
+  seniLayers: "Lapisan",
+  seniLayerLatar: "Latar",
+  seniLayerLukisan: "Lukisan",
+  seniLayerCap: "Cap",
+  seniZoomIn: "Besarkan",
+  seniZoomOut: "Kecilkan",
+  seniZoomReset: "Saiz asal",
+  seniRedo: "Buat semula",
+  seniShow: "Papar",
+  seniHide: "Sembunyi",
   seniUndo: "Undur",
   seniReset: "Mula semula",
   seniResetConfirm: "Tekan sekali lagi untuk padam semua warna",
@@ -910,6 +973,17 @@ const ms: Dict = {
   laporanChat: "Topik sembang e-UPKK AI terkini",
   laporanChatEmpty: "Belum ada sembang lagi. Anak boleh bertanya topik UPKK kepada e-UPKK AI pada bila-bila masa.",
   laporanChatNote: "Senarai tempatan pada peranti ini; apabila akaun disambung, topik daripada akaun ditunjukkan.",
+  laporanBelumSiap: "Latihan Belum Siap",
+  belumSiapIntro: "Kerja yang sedang diusahakan — sambung bila-bila masa, tiada tekanan.",
+  belumSiapEmpty: "Semua latihan sudah siap. Tahniah!",
+  sambungBtn: "Sambung",
+  belumSiapMission: (w, d) => `Misi Minggu ${w} Hari ${d}`,
+  belumSiapAyat: (a, total) => `ayat ${a}/${total}`,
+  belumSiapLastActive: (date) => `Aktif terakhir: ${date}`,
+  belumSiapSimulasi: (name) => `Simulasi ${name}`,
+  belumSiapLukisan: "Lukisan bebas (draf tersimpan)",
+  belumSiapMewarna: (name) => `Mewarna: ${name}`,
+  belumSiapPct: (pct) => `${pct}% siap`,
   nameBlocked: "Nama itu mengandungi perkataan yang tidak sesuai. Jom guna nama yang baik.",
 };
 
@@ -1320,6 +1394,32 @@ const en: Dict = {
   seniPatternDots: "Dots",
   seniPatternStars: "Stars",
   seniPatternGeo: "Geometric",
+  seniPatternSparkle: "Sparkle",
+  seniMagic: "Magic Colours",
+  seniMagicHint: "One tap fills the whole picture with harmonious colours. After that, change any part you like.",
+  seniPraise: "Beautiful! Your artwork is lovely. There are no wrong colours — every choice is yours.",
+  seniColourPicked: (name) => `Colour picked: ${name}`,
+  seniToolPen: "Pen",
+  seniToolMarker: "Marker",
+  seniToolWater: "Watercolour",
+  seniToolCrayon: "Crayon",
+  seniToolAirbrush: "Airbrush",
+  seniToolBucket: "Fill Bucket",
+  seniToolEyedropper: "Eyedropper",
+  seniToolPan: "Move",
+  seniOpacity: "Opacity",
+  seniStabilizer: "Line stabilizer",
+  seniSymmetry: "Mirror left-right",
+  seniLayers: "Layers",
+  seniLayerLatar: "Background",
+  seniLayerLukisan: "Drawing",
+  seniLayerCap: "Stamps",
+  seniZoomIn: "Zoom in",
+  seniZoomOut: "Zoom out",
+  seniZoomReset: "Reset size",
+  seniRedo: "Redo",
+  seniShow: "Show",
+  seniHide: "Hide",
   seniUndo: "Undo",
   seniReset: "Start again",
   seniResetConfirm: "Tap again to clear all colours",
@@ -1366,6 +1466,17 @@ const en: Dict = {
   laporanChat: "Recent e-UPKK AI chat topics",
   laporanChatEmpty: "No chats yet. Your child can ask e-UPKK AI about UPKK topics at any time.",
   laporanChatNote: "Local list on this device; when an account is connected, account topics are shown.",
+  laporanBelumSiap: "Unfinished Work",
+  belumSiapIntro: "Work in progress — continue anytime, no pressure.",
+  belumSiapEmpty: "All work is finished. Well done!",
+  sambungBtn: "Continue",
+  belumSiapMission: (w, d) => `Mission Week ${w} Day ${d}`,
+  belumSiapAyat: (a, total) => `ayah ${a}/${total}`,
+  belumSiapLastActive: (date) => `Last active: ${date}`,
+  belumSiapSimulasi: (name) => `Simulation ${name}`,
+  belumSiapLukisan: "Free drawing (saved draft)",
+  belumSiapMewarna: (name) => `Colouring: ${name}`,
+  belumSiapPct: (pct) => `${pct}% done`,
   nameBlocked: "That name contains unsuitable words. Let us use a kind name.",
 };
 
@@ -1775,6 +1886,32 @@ const jw: Dict = {
   seniPatternDots: "تيتيق",
   seniPatternStars: "بينتڠ",
   seniPatternGeo: "ݢيومتري",
+  seniPatternSparkle: "کيلاو",
+  seniMagic: "ورنا اجاءيب",
+  seniMagicHint: "ساتو سنتوهن مڠيسي سلوروه ݢمبر دڠن ورنا يڠ سراسي. سلڤس ايت، توکر مان٢ بهاݢين يڠ کامو سوک.",
+  seniPraise: "چنتيقڽ! حاصل کامو سوڠݢوه اينده. تياد ورنا يڠ ساله — سمواڽ ڤيليهن کامو.",
+  seniColourPicked: (name) => `ورنا دڤيليه: ${name}`,
+  seniToolPen: "ڤين",
+  seniToolMarker: "ڤنندا",
+  seniToolWater: "ورنا اءير",
+  seniToolCrayon: "کرايون",
+  seniToolAirbrush: "سمبور",
+  seniToolBucket: "بلدي ايسي",
+  seniToolEyedropper: "ڤنيتيس ورنا",
+  seniToolPan: "ݢرق",
+  seniOpacity: "کلݢاڤن",
+  seniStabilizer: "ڤنستابيل ݢاريسن",
+  seniSymmetry: "چرمين کيري کانن",
+  seniLayers: "لاڤيسن",
+  seniLayerLatar: "لاتر",
+  seniLayerLukisan: "لوکيسن",
+  seniLayerCap: "چڤ",
+  seniZoomIn: "بسرکن",
+  seniZoomOut: "کچيلکن",
+  seniZoomReset: "ساءيز اصل",
+  seniRedo: "بوات سمولا",
+  seniShow: "ڤاڤر",
+  seniHide: "سمبوڽي",
   seniUndo: "اوندور",
   seniReset: "مولا سمولا",
   seniResetConfirm: "تکن سکالي لاݢي اونتوق ڤادم سموا ورنا",
@@ -1821,6 +1958,17 @@ const jw: Dict = {
   laporanChat: "توڤيق سمبڠ e-UPKK AI ترکيني",
   laporanChatEmpty: "بلوم اد سمبڠ لاݢي. انق بوله برتاڽ توڤيق UPKK کڤد e-UPKK AI ڤد بيلا٢ ماس.",
   laporanChatNote: "سناراي تمڤتن ڤد ڤرنتي اين؛ اڤبيلا اکاون دسمبوڠ، توڤيق درڤد اکاون دتونجوقکن.",
+  laporanBelumSiap: "لاتيهن بلوم سياڤ",
+  belumSiapIntro: "كرجا يڠ سدڠ دأوسهاكن — سمبوڠ بيلا٢ ماس، تيادا تكنن.",
+  belumSiapEmpty: "سموا لاتيهن سوده سياڤ. تهنيه!",
+  sambungBtn: "سمبوڠ",
+  belumSiapMission: (w, d) => `ميسي ميڠݢو ${w} هاري ${d}`,
+  belumSiapAyat: (a, total) => `اية ${a}/${total}`,
+  belumSiapLastActive: (date) => `اكتيف تراخير: ${date}`,
+  belumSiapSimulasi: (name) => `سيمولاسي ${name}`,
+  belumSiapLukisan: "لوكيسن بيبس (دراف ترسيمڤن)",
+  belumSiapMewarna: (name) => `موارنا: ${name}`,
+  belumSiapPct: (pct) => `${pct}% سياڤ`,
   nameBlocked: "نام ايت مڠندوڠي ڤرکاتاان يڠ تيدق سسواي. جوم ݢونا نام يڠ بااءيق.",
 };
 

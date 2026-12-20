@@ -17,16 +17,38 @@ import {
 import type { CutiProgress } from "../src/api";
 import {
   COLOUR_PAGES,
+  PALETTE_NAMED,
   applyFill,
+  colourNameFor,
   fillValue,
   fillWithHistory,
   filledCount,
+  isPageComplete,
+  magicFillFor,
   parseFill,
   resetFill,
   serializePageSvg,
   stampPoints,
   undoFill,
 } from "../src/mewarna-data";
+import { belumSiapSummaryLine, buildBelumSiap } from "../src/belum-siap";
+import type { Progress } from "../src/api";
+import {
+  DEFAULT_LAYERS,
+  brushAlpha,
+  brushWidth,
+  floodFillPixels,
+  hexToRgba,
+  mergePlan,
+  mirrorX,
+  moveLayer,
+  pushHistory,
+  redoHistory,
+  smoothPoint,
+  toggleLayer,
+  undoHistory,
+  type DrawHistory,
+} from "../src/lukis-data";
 import { checkText } from "../src/filter-data";
 import { offlineAnswer, rumiToJawi } from "../src/chat-data";
 
@@ -170,6 +192,166 @@ describe("Mewarna & Lukis — logik isian", () => {
     expect(stampPoints("star").length).toBe(10);
     expect(stampPoints("heart").length).toBe(8);
     expect(stampPoints("flower").length).toBe(12);
+  });
+
+  test("palet 24+ warna bernama termasuk tona kulit dan kilau", () => {
+    expect(PALETTE_NAMED.length).toBeGreaterThanOrEqual(24);
+    expect(PALETTE_NAMED.filter((c) => c.name.ms.startsWith("Kulit")).length).toBeGreaterThanOrEqual(4);
+    expect(PALETTE_NAMED.some((c) => c.pattern === "sparkle" && c.name.ms.includes("Emas"))).toBe(true);
+    expect(PALETTE_NAMED.some((c) => c.pattern === "sparkle" && c.name.ms.includes("Perak"))).toBe(true);
+    expect(colourNameFor("#0e7a4f", "ms")).toBe("Hijau zamrud");
+    expect(colourNameFor("#e63946", "ms")).toBe("Merah");
+    const sparkle = fillValue("sparkle", "#d4af37");
+    expect(parseFill(sparkle)).toEqual({ pattern: "sparkle", colour: "#d4af37" });
+    const svg = serializePageSvg(COLOUR_PAGES[0]!, { kubah: sparkle });
+    expect(svg).toContain('id="pat-sparkle-d4af37"');
+  });
+
+  test("Warna Ajaib mengisi semua kawasan setiap halaman", () => {
+    for (const page of COLOUR_PAGES) {
+      const magic = magicFillFor(page.id);
+      expect(isPageComplete(page.id, magic)).toBe(true);
+      for (const v of Object.values(magic)) expect(parseFill(v)).not.toBeNull();
+    }
+    expect(isPageComplete("masjid", {})).toBe(false);
+  });
+});
+
+describe("Latihan Belum Siap", () => {
+  const base = {
+    cuti: { doneMissions: {}, activeMission: null, dailyDone: {}, dailyBonusDates: [], bonusStars: 0, activeDates: [], certDate: null },
+    upkk: { subjects: {}, topics: {}, latihanPlays: 0, simBest: null, simPlays: 0, simPass: 0 },
+    hafazan: { surah: {}, doa: {} },
+    seni: { artworks: [], colourDrafts: {}, drawDraft: null },
+    latihDraft: null,
+    simDraft: null,
+  } as unknown as Progress;
+
+  test("misi separuh jalan muncul dengan peratus, siap keluar senarai", () => {
+    const mission = CUTI_MISSIONS.find((m) => m.id === "w2d3")!;
+    const p = {
+      ...base,
+      cuti: {
+        ...base.cuti,
+        activeMission: { missionId: mission.id, stepIdx: 1, correct: 3, total: 4, results: [], baselineSimPlays: 0, startedDate: "2026-12-21" },
+      },
+    } as Progress;
+    const items = buildBelumSiap(p);
+    const misi = items.find((i) => i.kind === "misi");
+    expect(misi).toBeDefined();
+    expect(misi!.week).toBe(2);
+    expect(misi!.day).toBe(3);
+    expect(misi!.pct).toBe(Math.round((1 / mission.steps.length) * 100));
+    expect(misi!.date).toBe("2026-12-21");
+    const done = { ...p, cuti: { ...p.cuti, activeMission: null, doneMissions: { [mission.id]: { date: "2026-12-21", stars: 3, correct: 8, total: 8 } } } } as Progress;
+    expect(buildBelumSiap(done).find((i) => i.kind === "misi")).toBeUndefined();
+  });
+
+  test("hafazan sedang, topik bawah 60%, draf mewarna dan lukisan", () => {
+    const p = {
+      ...base,
+      hafazan: { surah: { "al-fil": { status: "sedang", repeats: 2, best: 0, lastAyat: 3 } }, doa: {} },
+      upkk: { ...base.upkk, topics: { "akidah/rukun-iman": { correct: 2, total: 5, last: "2026-12-20" }, "sirah/hijrah": { correct: 9, total: 10 } } },
+      seni: {
+        artworks: [],
+        colourDrafts: { masjid: { fills: { kubah: "#0e7a4f", pintu: "#e63946" }, date: "2026-12-21" } },
+        drawDraft: { layers: { latar: "", lukisan: "data:,x", cap: "" }, strokes: 3, date: "2026-12-21" },
+      },
+      simDraft: { subject: "akidah", seed: 42, answers: [1, null, 0], written: ["", "", ""], selfMarks: [null, null, null], secondsLeft: 4000, date: "2026-12-21" },
+      latihDraft: { subject: "sirah", topic: "hijrah", answered: 4, total: 10, date: "2026-12-21" },
+    } as unknown as Progress;
+    const items = buildBelumSiap(p);
+    const kinds = items.map((i) => i.kind);
+    expect(kinds).toContain("hafazan");
+    expect(kinds).toContain("topik");
+    expect(kinds).toContain("mewarna");
+    expect(kinds).toContain("lukisan");
+    expect(kinds).toContain("simulasi");
+    expect(kinds).toContain("latihan");
+    const haf = items.find((i) => i.kind === "hafazan")!;
+    expect(haf.ayat).toBe(3);
+    expect(haf.ayatTotal).toBe(5);
+    expect(items.find((i) => i.kind === "topik")!.pct).toBe(40);
+    expect(items.filter((i) => i.kind === "topik").length).toBe(1); // topik 90% tidak masuk
+    const line = belumSiapSummaryLine(items);
+    expect(line).toContain("Belum siap:");
+    expect(line).toContain("Hafazan Al-Fil (ayat 3/5)");
+  });
+
+  test("halaman mewarna lengkap keluar senarai", () => {
+    const p = {
+      ...base,
+      seni: { artworks: [], colourDrafts: { masjid: { fills: magicFillFor("masjid"), date: "2026-12-21" } }, drawDraft: null },
+    } as unknown as Progress;
+    expect(buildBelumSiap(p).find((i) => i.kind === "mewarna")).toBeUndefined();
+  });
+});
+
+describe("Lukis Bebas mini ibis Paint — logik", () => {
+  test("kelegapan dan lebaran berus", () => {
+    expect(brushAlpha("pen", 100)).toBe(1);
+    expect(brushAlpha("water", 100)).toBeLessThan(brushAlpha("pen", 100));
+    expect(brushAlpha("marker", 50)).toBeCloseTo(0.275);
+    expect(brushWidth("water", 10)).toBeGreaterThan(brushWidth("pen", 10));
+  });
+
+  test("penstabil melicinkan titik, cermin simetri", () => {
+    const prev = { x: 0, y: 0 };
+    const raw = { x: 100, y: 50 };
+    expect(smoothPoint(prev, raw, false)).toEqual(raw);
+    const smoothed = smoothPoint(prev, raw, true);
+    expect(smoothed.x).toBeLessThan(100);
+    expect(smoothed.x).toBeGreaterThan(0);
+    expect(mirrorX(100, 900)).toBe(800);
+    expect(mirrorX(450, 900)).toBe(450);
+  });
+
+  test("lapisan: susun semula, tunjuk/sembunyi, pelan gabungan", () => {
+    let layers = DEFAULT_LAYERS;
+    expect(mergePlan(layers)).toEqual(["latar", "lukisan", "cap"]);
+    layers = moveLayer(layers, "cap", "down");
+    expect(layers.map((l) => l.id)).toEqual(["latar", "cap", "lukisan"]);
+    layers = moveLayer(layers, "cap", "up");
+    expect(layers.map((l) => l.id)).toEqual(["latar", "lukisan", "cap"]);
+    layers = moveLayer(layers, "latar", "down");
+    expect(layers.map((l) => l.id)).toEqual(["latar", "lukisan", "cap"]);
+    layers = toggleLayer(layers, "cap");
+    expect(mergePlan(layers)).toEqual(["latar", "lukisan"]);
+  });
+
+  test("sejarah undur/buat semula had 20 langkah", () => {
+    let h: DrawHistory<number> = { past: [], present: 0, future: [] };
+    for (let i = 1; i <= 25; i++) h = pushHistory(h, i);
+    expect(h.present).toBe(25);
+    expect(h.past.length).toBe(20);
+    h = undoHistory(h);
+    expect(h.present).toBe(24);
+    h = undoHistory(h);
+    expect(h.present).toBe(23);
+    h = redoHistory(h);
+    expect(h.present).toBe(24);
+    h = pushHistory(h, 99);
+    expect(h.future.length).toBe(0);
+    expect(redoHistory(h).present).toBe(99);
+  });
+
+  test("baldi isi mengisi kawasan tertutup sahaja", () => {
+    const w = 10, hgt = 10;
+    const data = new Uint8ClampedArray(w * hgt * 4);
+    // Latar putih, dinding hitam menegak di x=5.
+    for (let i = 0; i < w * hgt; i++) {
+      data[i * 4] = 255; data[i * 4 + 1] = 255; data[i * 4 + 2] = 255; data[i * 4 + 3] = 255;
+    }
+    for (let y = 0; y < hgt; y++) {
+      const idx = (y * w + 5) * 4;
+      data[idx] = 0; data[idx + 1] = 0; data[idx + 2] = 0; data[idx + 3] = 255;
+    }
+    const filled = floodFillPixels(data, w, hgt, 1, 1, hexToRgba("#e63946"));
+    expect(filled).toBe(50); // 5 lajur kiri x 10 baris
+    const rightIdx = (1 * w + 8) * 4;
+    expect(data[rightIdx]).toBe(255); // kanan dinding tidak terisi
+    const again = floodFillPixels(data, w, hgt, 1, 1, hexToRgba("#e63946"));
+    expect(again).toBe(0); // warna sama — tiada kerja
   });
 });
 

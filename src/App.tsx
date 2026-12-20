@@ -1166,6 +1166,9 @@ export function App() {
   const [view, setView] = useState<View>("peta");
   const [simActive, setSimActive] = useState(false);
   const [latihJump, setLatihJump] = useState<{ subject: string; topic: string } | null>(null);
+  const [simResume, setSimResume] = useState(false);
+  const [hafazanJump, setHafazanJump] = useState<string | undefined>(undefined);
+  const [seniJump, setSeniJump] = useState<{ tab: "mewarna" | "lukis"; pageId?: string } | null>(null);
   const [playing, setPlaying] = useState<Playing>(null);
   const [result, setResult] = useState<ResultState>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -1554,15 +1557,15 @@ export function App() {
             onNavigate={(v) => setView(v as View)}
           />
         )}
-        {view === "seni" && <SeniView progress={progress} persist={persist} lang={lang} />}
+        {view === "seni" && <SeniView progress={progress} persist={persist} lang={lang} initialTab={seniJump?.tab} initialPage={seniJump?.pageId} />}
         {view === "ai" && <ChatView progress={progress} persist={persist} lang={lang} simActive={simActive} />}
         {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
         {view === "akhlak" && <AkhlakView progress={progress} persist={persist} lang={lang} />}
         {view === "tiru" && <TiruView progress={progress} persist={persist} lang={lang} />}
         {view === "latih" && (
-          <LatihView progress={progress} persist={persist} lang={lang} initialSubject={latihJump?.subject} initialTopic={latihJump?.topic} onSimStateChange={setSimActive} />
+          <LatihView progress={progress} persist={persist} lang={lang} initialSubject={latihJump?.subject} initialTopic={latihJump?.topic} onSimStateChange={setSimActive} resumeSim={simResume} />
         )}
-        {view === "hafazan" && <HafazanView progress={progress} persist={persist} lang={lang} />}
+        {view === "hafazan" && <HafazanView progress={progress} persist={persist} lang={lang} initialSurah={hafazanJump} />}
         {view === "amali" && <AmaliView progress={progress} persist={persist} lang={lang} />}
         {view === "tajwid" && <TajwidView progress={progress} persist={persist} lang={lang} />}
         {view === "laporan" && (
@@ -1572,8 +1575,22 @@ export function App() {
             playerName={session.displayName}
             starsTotal={starsTotal}
             onJumpTopic={(subject, topic) => {
+              setSimResume(false);
               setLatihJump({ subject, topic });
               setView("latih");
+            }}
+            onResumeCuti={() => setView("cuti")}
+            onResumeSim={() => {
+              setSimResume(true);
+              setView("latih");
+            }}
+            onJumpHafazan={(surahId) => {
+              setHafazanJump(surahId);
+              setView("hafazan");
+            }}
+            onJumpSeni={(tab, pageId) => {
+              setSeniJump({ tab, pageId });
+              setView("seni");
             }}
           />
         )}

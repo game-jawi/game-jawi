@@ -407,6 +407,7 @@ export function CutiView({
           total: 0,
           results: [],
           baselineSimPlays: progress.upkk.simPlays,
+          startedDate: todayISO(),
         },
       },
     });

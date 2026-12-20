@@ -276,15 +276,57 @@ export function colourPageById(id: string): ColourPage | undefined {
 }
 
 // ── Palet & corak ───────────────────────────────────────────────────────────
-export const PALETTE: string[] = [
-  "#e63946", "#f4845f", "#f2a541", "#ffd60a", "#8ac926", "#2b8a3e",
-  "#0e7a4f", "#1098ad", "#1971c2", "#3b5bdb", "#7048e8", "#b197fc",
-  "#e0657a", "#f783ac", "#8d6e63", "#495057",
+export interface NamedColour {
+  hex: string;
+  name: TriText;
+  pattern?: FillPattern;
+}
+
+// Palet besar mesra kanak-kanak: 30 warna termasuk tona kulit dan
+// isian kilau emas/perak. Nama warna ditunjuk (dan disebut) semasa dipilih.
+export const PALETTE_NAMED: NamedColour[] = [
+  { hex: "#e63946", name: { ms: "Merah", en: "Red", jw: "ميره" } },
+  { hex: "#ff6b81", name: { ms: "Merah jambu", en: "Pink", jw: "ميره جمبو" } },
+  { hex: "#f4845f", name: { ms: "Oren lembut", en: "Soft orange", jw: "اورين لمبوت" } },
+  { hex: "#f76707", name: { ms: "Oren", en: "Orange", jw: "اورين" } },
+  { hex: "#ffd60a", name: { ms: "Kuning", en: "Yellow", jw: "کونيڠ" } },
+  { hex: "#f2c94c", name: { ms: "Kuning emas", en: "Golden yellow", jw: "کونيڠ امس" } },
+  { hex: "#b8e986", name: { ms: "Hijau muda", en: "Light green", jw: "هيجاو مودا" } },
+  { hex: "#51cf66", name: { ms: "Hijau", en: "Green", jw: "هيجاو" } },
+  { hex: "#0e7a4f", name: { ms: "Hijau zamrud", en: "Emerald green", jw: "هيجاو زمرود" } },
+  { hex: "#1098ad", name: { ms: "Toska", en: "Teal", jw: "توسکا" } },
+  { hex: "#4dabf7", name: { ms: "Biru muda", en: "Light blue", jw: "بيرو مودا" } },
+  { hex: "#1971c2", name: { ms: "Biru", en: "Blue", jw: "بيرو" } },
+  { hex: "#1c3d8f", name: { ms: "Biru tua", en: "Dark blue", jw: "بيرو توا" } },
+  { hex: "#7048e8", name: { ms: "Ungu", en: "Purple", jw: "اوڠو" } },
+  { hex: "#b197fc", name: { ms: "Ungu muda", en: "Light purple", jw: "اوڠو مودا" } },
+  { hex: "#e0657a", name: { ms: "Ros", en: "Rose", jw: "روس" } },
+  { hex: "#f783ac", name: { ms: "Jambu", en: "Light pink", jw: "جمبو" } },
+  { hex: "#d9a066", name: { ms: "Coklat muda", en: "Light brown", jw: "چوکلة مودا" } },
+  { hex: "#8d6e63", name: { ms: "Coklat", en: "Brown", jw: "چوکلة" } },
+  { hex: "#5d4037", name: { ms: "Coklat tua", en: "Dark brown", jw: "چوکلة توا" } },
+  { hex: "#fff3d6", name: { ms: "Krim", en: "Cream", jw: "کريم" } },
+  { hex: "#ffffff", name: { ms: "Putih", en: "White", jw: "ڤوتيه" } },
+  { hex: "#495057", name: { ms: "Kelabu", en: "Grey", jw: "کلابو" } },
+  { hex: "#212529", name: { ms: "Hitam", en: "Black", jw: "هيتم" } },
+  { hex: "#ffe0bd", name: { ms: "Kulit cerah", en: "Fair skin", jw: "کوليت چره" } },
+  { hex: "#f1c27d", name: { ms: "Kulit sawo matang", en: "Warm skin", jw: "کوليت ساوو ماتڠ" } },
+  { hex: "#c68642", name: { ms: "Kulit perang", en: "Brown skin", jw: "کوليت ڤرڠ" } },
+  { hex: "#8d5524", name: { ms: "Kulit gelap", en: "Deep skin", jw: "کوليت ݢلڤ" } },
+  { hex: "#d4af37", name: { ms: "Emas berkilau", en: "Sparkling gold", jw: "امس برکيلاو" }, pattern: "sparkle" },
+  { hex: "#c0c0c0", name: { ms: "Perak berkilau", en: "Sparkling silver", jw: "ڤيرق برکيلاو" }, pattern: "sparkle" },
 ];
 
-export type FillPattern = "none" | "dots" | "stars" | "geo";
+export const PALETTE: string[] = PALETTE_NAMED.map((c) => c.hex);
 
-export const FILL_PATTERNS: FillPattern[] = ["none", "dots", "stars", "geo"];
+export function colourNameFor(hex: string, lang: Lang): string {
+  const found = PALETTE_NAMED.find((c) => c.hex === hex);
+  return found ? tri(found.name, lang) : hex;
+}
+
+export type FillPattern = "none" | "dots" | "stars" | "geo" | "sparkle";
+
+export const FILL_PATTERNS: FillPattern[] = ["none", "dots", "stars", "geo", "sparkle"];
 
 // Nilai isian disimpan sebagai "#rrggbb" (penuh) atau
 // "pattern:<corak>:#rrggbb" supaya boleh disimpan dalam kemajuan.
@@ -322,6 +364,9 @@ function patternDefSvg(pattern: FillPattern, colour: string): string {
   }
   if (pattern === "stars") {
     return `<pattern id="${id}" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#ffffff"/><path d="M11 3 L13.2 8.6 L19 9 L14.6 12.4 L16 18 L11 15 L6 18 L7.4 12.4 L3 9 L8.8 8.6 Z" fill="${colour}"/></pattern>`;
+  }
+  if (pattern === "sparkle") {
+    return `<pattern id="${id}" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${colour}"/><path d="M6 2 L7.2 5.8 L11 7 L7.2 8.2 L6 12 L4.8 8.2 L1 7 L4.8 5.8 Z" fill="#ffffff" opacity="0.9"/><path d="M18 13 L18.9 15.9 L22 16.8 L18.9 17.7 L18 20.6 L17.1 17.7 L14 16.8 L17.1 15.9 Z" fill="#fff8d6" opacity="0.95"/><circle cx="17" cy="5" r="1.6" fill="#ffffff" opacity="0.85"/><circle cx="5" cy="19" r="1.3" fill="#ffffff" opacity="0.8"/></pattern>`;
   }
   return `<pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ffffff"/><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="none" stroke="${colour}" stroke-width="2.4"/></pattern>`;
 }
@@ -366,6 +411,93 @@ export function resetFill(h: FillHistory): FillHistory {
 
 export function filledCount(fills: Record<string, string>): number {
   return Object.keys(fills).length;
+}
+
+// ── Warna Ajaib: cadangan warna harmoni setiap kawasan ─────────────────────
+// Untuk kanak-kanak kecil: satu sentuhan mengisi seluruh gambar dengan
+// warna yang serasi; selepas itu mana-mana kawasan boleh ditukar.
+const SPARKLE_GOLD = fillValue("sparkle", "#d4af37");
+const SPARKLE_SILVER = fillValue("sparkle", "#c0c0c0");
+
+export const MAGIC_FILLS: Record<string, Record<string, string>> = {
+  masjid: {
+    langit: "#4dabf7", bulan: SPARKLE_GOLD, kubah: SPARKLE_GOLD, "kubah-atas": "#d4af37",
+    drum: "#0e7a4f", "menara-kiri": "#fff3d6", "menara-kiri-atas": "#0e7a4f",
+    "menara-kanan": "#fff3d6", "menara-kanan-atas": "#0e7a4f", badan: "#fff3d6",
+    pintu: "#8d6e63", "tingkap-kiri": "#f2c94c", "tingkap-kanan": "#f2c94c", tanah: "#51cf66",
+  },
+  kaabah: {
+    langit: "#1c3d8f", "bintang-1": SPARKLE_GOLD, "bintang-2": SPARKLE_GOLD, atas: "#495057",
+    depan: "#212529", sisi: "#495057", "kiswah-depan": SPARKLE_GOLD, "kiswah-sisi": SPARKLE_GOLD,
+    pintu: "#d4af37", tanah: "#f1c27d",
+  },
+  fanous: {
+    latar: "#1c3d8f", cahaya: "#ffd60a", gelang: "#d4af37", penutup: "#d4af37",
+    "kaca-atas": "#f76707", "kaca-kiri": "#e63946", "kaca-kanan": "#7048e8", api: "#ffd60a",
+    dasar: "#d4af37", jumbai: "#e63946", "bintang-kiri": SPARKLE_GOLD, "bintang-kanan": SPARKLE_GOLD,
+  },
+  "bulan-bintang": {
+    langit: "#1c3d8f", bulan: SPARKLE_GOLD, "bintang-besar": "#ffd60a", "bintang-1": "#fff3d6",
+    "bintang-2": "#fff3d6", "bintang-3": "#fff3d6", "awan-1": "#ffffff", "awan-2": "#ffffff",
+  },
+  kurma: {
+    langit: "#4dabf7", matahari: "#ffd60a", "pelepah-1": "#51cf66", "pelepah-2": "#0e7a4f",
+    "pelepah-3": "#51cf66", "pelepah-4": "#0e7a4f", "pelepah-5": "#51cf66", "buah-kiri": "#f76707",
+    "buah-kanan": "#e63946", "batang-1": "#8d6e63", "batang-2": "#d9a066", "batang-3": "#8d6e63",
+    tanah: "#f1c27d",
+  },
+  sejadah: {
+    latar: "#f1c27d", sejadah: "#0e7a4f", bingkai: "#d4af37", mihrab: "#1098ad",
+    "mihrab-dalam": "#fff3d6", lampu: SPARKLE_GOLD, "motif-kiri": "#e63946", "motif-kanan": "#e63946",
+    rumbai: "#d4af37",
+  },
+  ketupat: {
+    latar: "#fff3d6", reben: "#e63946", atas: "#51cf66", kiri: "#0e7a4f", kanan: "#51cf66",
+    tengah: "#ffd60a", bawah: "#0e7a4f", "ekor-kiri": "#51cf66", "ekor-kanan": "#51cf66",
+    "bintang-1": SPARKLE_GOLD, "bintang-2": SPARKLE_GOLD,
+  },
+  "sampul-raya": {
+    latar: "#b8e986", sampul: "#0e7a4f", penutup: "#0e7a4f", jalur: SPARKLE_GOLD,
+    bulan: "#ffd60a", bintang: "#ffd60a", meterai: SPARKLE_GOLD, "duit-1": "#f2c94c", "duit-2": "#f2c94c",
+  },
+  "wau-bulan": {
+    langit: "#4dabf7", "sayap-atas": "#e63946", badan: "#ffd60a", motif: "#7048e8",
+    "motif-bintang": SPARKLE_GOLD, "ekor-1": "#e63946", "ekor-2": "#f76707", "ekor-3": "#ffd60a",
+    awan: "#ffffff", bintang: "#ffd60a",
+  },
+  kompang: {
+    latar: "#fff3d6", bingkai: "#8d6e63", kulit: "#f1c27d", "motif-tengah": "#e63946",
+    "hiasan-atas": "#0e7a4f", "hiasan-bawah": "#d4af37", "hiasan-kiri": "#d4af37",
+    "hiasan-kanan": "#0e7a4f", "bintang-1": SPARKLE_GOLD, "bintang-2": SPARKLE_GOLD,
+  },
+  bismillah: {
+    latar: "#1c3d8f", "bingkai-luar": "#d4af37", "bingkai-dalam": "#0e7a4f", panel: "#fff3d6",
+    "sudut-kiri-atas": SPARKLE_GOLD, "sudut-kanan-atas": SPARKLE_GOLD,
+    "sudut-kiri-bawah": SPARKLE_GOLD, "sudut-kanan-bawah": SPARKLE_GOLD, kaligrafi: "#0e7a4f",
+  },
+  geometri: {
+    latar: "#1c3d8f", "bintang-tengah": SPARKLE_GOLD, "bulatan-tengah": "#e63946",
+    "kelopak-atas": "#1098ad", "kelopak-bawah": "#1098ad", "kelopak-kiri": "#7048e8",
+    "kelopak-kanan": "#7048e8", "sudut-1": "#ffd60a", "sudut-2": "#ffd60a",
+    "sudut-3": "#ffd60a", "sudut-4": "#ffd60a",
+  },
+};
+
+export function magicFillFor(pageId: string): Record<string, string> {
+  const page = colourPageById(pageId);
+  if (!page) return {};
+  const curated = MAGIC_FILLS[pageId] ?? {};
+  const out: Record<string, string> = {};
+  for (const region of page.regions) {
+    out[region.id] = curated[region.id] ?? "#ffd60a";
+  }
+  return out;
+}
+
+export function isPageComplete(pageId: string, fills: Record<string, string>): boolean {
+  const page = colourPageById(pageId);
+  if (!page) return false;
+  return page.regions.every((r) => fills[r.id] !== undefined);
 }
 
 // ── Siri SVG untuk eksport PNG / cetak ──────────────────────────────────────

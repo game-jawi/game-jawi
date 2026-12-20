@@ -32,6 +32,7 @@ export interface TiruProgress {
 export interface TopicStat {
   correct: number;
   total: number;
+  last?: string;
 }
 
 export interface UpkkProgress {
@@ -46,7 +47,7 @@ export interface UpkkProgress {
 export type HafazanStatus = "belum" | "sedang" | "hafal";
 
 export interface HafazanProgress {
-  surah: Record<string, { status: HafazanStatus; repeats: number; best: number }>;
+  surah: Record<string, { status: HafazanStatus; repeats: number; best: number; lastAyat?: number }>;
   doa: Record<string, { status: HafazanStatus; repeats: number }>;
 }
 
@@ -74,6 +75,7 @@ export interface CutiActiveMission {
   total: number;
   results: { subject: string; topic: string; correct: boolean }[];
   baselineSimPlays: number;
+  startedDate?: string;
 }
 
 export interface CutiProgress {
@@ -99,6 +101,26 @@ export interface Artwork {
 
 export interface SeniProgress {
   artworks: Artwork[];
+  colourDrafts: Record<string, { fills: Record<string, string>; date: string }>;
+  drawDraft: { layers: Record<string, string>; strokes: number; date: string } | null;
+}
+
+export interface LatihDraft {
+  subject: string;
+  topic: string;
+  answered: number;
+  total: number;
+  date: string;
+}
+
+export interface SimDraft {
+  subject: string;
+  seed: number;
+  answers: (number | string[] | null)[];
+  written: string[];
+  selfMarks: (number | null)[];
+  secondsLeft: number;
+  date: string;
 }
 
 export const SENI_MAX_ARTWORKS = 20;
@@ -126,6 +148,8 @@ export interface Progress {
   cuti: CutiProgress;
   seni: SeniProgress;
   chatTopics: ChatTopicLog[];
+  latihDraft: LatihDraft | null;
+  simDraft: SimDraft | null;
 }
 
 export interface Session {
@@ -179,8 +203,10 @@ const freshProgress = (): Progress => ({
   hafazan: { surah: {}, doa: {} },
   sessions: [],
   cuti: freshCuti(),
-  seni: { artworks: [] },
+  seni: { artworks: [], colourDrafts: {}, drawDraft: null },
   chatTopics: [],
+  latihDraft: null,
+  simDraft: null,
 });
 
 // Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
@@ -212,8 +238,12 @@ function normalizeProgress(p: Partial<Progress> | undefined): Progress {
       artworks: Array.isArray(p.seni?.artworks)
         ? p.seni.artworks.filter((a) => a && typeof a.dataUrl === "string").slice(0, SENI_MAX_ARTWORKS)
         : [],
+      colourDrafts: p.seni?.colourDrafts && typeof p.seni.colourDrafts === "object" ? p.seni.colourDrafts : {},
+      drawDraft: p.seni?.drawDraft && typeof p.seni.drawDraft === "object" ? p.seni.drawDraft : null,
     },
     chatTopics: Array.isArray(p.chatTopics) ? p.chatTopics.slice(-30) : [],
+    latihDraft: p.latihDraft && typeof p.latihDraft === "object" ? p.latihDraft : null,
+    simDraft: p.simDraft && typeof p.simDraft === "object" ? p.simDraft : null,
   };
 }
 

@@ -36,6 +36,7 @@ import {
   tri,
   weekProgress,
 } from "./cuti-data";
+import { belumSiapSummaryLine, buildBelumSiap, type BelumSiapItem } from "./belum-siap";
 import { BACKEND_BASE } from "./chat-data";
 
 type Persist = (p: Progress) => void;
@@ -83,7 +84,7 @@ export function recordDrill(
     subjects[r.subject] = { correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1 };
     const key = `${r.subject}/${r.topic}`;
     const tp = topics[key] ?? { correct: 0, total: 0 };
-    topics[key] = { correct: tp.correct + (r.correct ? 1 : 0), total: tp.total + 1 };
+    topics[key] = { correct: tp.correct + (r.correct ? 1 : 0), total: tp.total + 1, last: todayISO() };
   }
   const log: SessionLog = {
     date: todayISO(),
@@ -160,6 +161,7 @@ function DrillPlayer({
   jawiMode = false,
   onDone,
   onQuit,
+  onProgress,
 }: {
   title: string;
   questions: DrillQ[];
@@ -168,6 +170,7 @@ function DrillPlayer({
   jawiMode?: boolean;
   onDone: (results: { subject: string; topic: string; correct: boolean }[]) => void;
   onQuit: () => void;
+  onProgress?: (answeredCount: number, total: number) => void;
 }) {
   const t = STR[lang];
   const [idx, setIdx] = useState(0);
@@ -182,6 +185,11 @@ function DrillPlayer({
 
   const q = questions[idx];
   const shuffledItems = useMemo(() => (q?.items ? shuffle(q.items, idx + 11) : []), [q, idx]);
+
+  useEffect(() => {
+    onProgress?.(answered.filter(Boolean).length, questions.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answered]);
 
   const finishSim = () => {
     if (doneRef.current) return;
@@ -442,6 +450,8 @@ function ExamPlayer({
   jawiMode,
   onDone,
   onQuit,
+  initial,
+  onProgress,
 }: {
   subject: UpkkSubjectId;
   paper: PaperItem[];
@@ -449,15 +459,22 @@ function ExamPlayer({
   jawiMode: boolean;
   onDone: (marks: number, results: { subject: string; topic: string; correct: boolean }[]) => void;
   onQuit: () => void;
+  initial?: { answers: (number | string[] | null)[]; written: string[]; selfMarks: (number | null)[]; secondsLeft: number };
+  onProgress?: (d: { answers: (number | string[] | null)[]; written: string[]; selfMarks: (number | null)[]; secondsLeft: number }) => void;
 }) {
   const t = STR[lang];
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<(number | string[] | null)[]>(() => paper.map(() => null));
-  const [written, setWritten] = useState<string[]>(() => paper.map(() => ""));
+  const [answers, setAnswers] = useState<(number | string[] | null)[]>(() => initial?.answers ?? paper.map(() => null));
+  const [written, setWritten] = useState<string[]>(() => initial?.written ?? paper.map(() => ""));
   const [revealed, setRevealed] = useState<boolean[]>(() => paper.map(() => false));
-  const [selfMarks, setSelfMarks] = useState<(number | null)[]>(() => paper.map(() => null));
-  const [secondsLeft, setSecondsLeft] = useState(75 * 60);
+  const [selfMarks, setSelfMarks] = useState<(number | null)[]>(() => initial?.selfMarks ?? paper.map(() => null));
+  const [secondsLeft, setSecondsLeft] = useState(initial?.secondsLeft ?? 75 * 60);
   const doneRef = useRef(false);
+
+  useEffect(() => {
+    onProgress?.({ answers, written, selfMarks, secondsLeft });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, written, selfMarks]);
 
   const item = paper[idx];
   const shuffledItems = useMemo(() => (item?.items ? shuffle(item.items, idx + 11) : []), [item, idx]);
@@ -663,6 +680,7 @@ export function LatihView({
   initialSubject,
   initialTopic,
   onSimStateChange,
+  resumeSim,
 }: {
   progress: Progress;
   persist: Persist;
@@ -670,12 +688,13 @@ export function LatihView({
   initialSubject?: string;
   initialTopic?: string;
   onSimStateChange?: (active: boolean) => void;
+  resumeSim?: boolean;
 }) {
   const t = STR[lang];
   const [subject, setSubject] = useState<UpkkSubjectId | null>((initialSubject as UpkkSubjectId) ?? null);
   const [topic, setTopic] = useState<string>(initialTopic ?? "all");
   const [playing, setPlaying] = useState<{ mode: "latihan" | "simulasi"; questions: DrillQ[]; title: string } | null>(null);
-  const [exam, setExam] = useState<{ subject: UpkkSubjectId; paper: PaperItem[] } | null>(null);
+  const [exam, setExam] = useState<{ subject: UpkkSubjectId; paper: PaperItem[]; seed: number; initial?: { answers: (number | string[] | null)[]; written: string[]; selfMarks: (number | null)[]; secondsLeft: number } } | null>(null);
   const [jawiMode, setJawiMode] = useState(false);
   const [result, setResult] = useState<{ results: { subject: string; topic: string; correct: boolean }[]; sim: boolean; marks?: number } | null>(null);
 
@@ -697,12 +716,42 @@ export function LatihView({
     const pool = upkkQuestionsFor(subject, topic === "all" ? undefined : topic);
     const qs = shuffle(pool, Date.now() % 100000).slice(0, 10).map(toDrill);
     const subj = UPKK_SUBJECTS.find((s) => s.id === subject);
+    persist({ ...progress, latihDraft: { subject, topic, answered: 0, total: qs.length, date: todayISO() } });
     setPlaying({ mode: "latihan", questions: qs, title: subj ? subjLabel(subj, lang) : "" });
   };
 
-  const startSim = (subj: UpkkSubjectId) => {
-    setExam({ subject: subj, paper: buildUpkkPaper(subj, Date.now() % 100000) });
+  const startSim = (subj: UpkkSubjectId, resume?: boolean) => {
+    const draft = resume ? progress.simDraft : null;
+    const seed = draft && draft.subject === subj ? draft.seed : Date.now() % 100000;
+    const paper = buildUpkkPaper(subj, seed);
+    persist({
+      ...progress,
+      simDraft: {
+        subject: subj,
+        seed,
+        answers: draft?.answers ?? paper.map(() => null),
+        written: draft?.written ?? paper.map(() => ""),
+        selfMarks: draft?.selfMarks ?? paper.map(() => null),
+        secondsLeft: draft?.secondsLeft ?? 75 * 60,
+        date: todayISO(),
+      },
+    });
+    setExam({
+      subject: subj,
+      paper,
+      seed,
+      initial: draft
+        ? { answers: draft.answers, written: draft.written, selfMarks: draft.selfMarks, secondsLeft: draft.secondsLeft }
+        : undefined,
+    });
   };
+
+  useEffect(() => {
+    if (resumeSim && progress.simDraft && !exam) {
+      startSim(progress.simDraft.subject as UpkkSubjectId, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeSim]);
 
   const doneExam = (marks: number, results: { subject: string; topic: string; correct: boolean }[]) => {
     const total = exam?.paper.reduce((a, i) => a + i.marks, 0) ?? 70;
@@ -718,6 +767,7 @@ export function LatihView({
         simBest: Math.max(next.upkk.simBest ?? 0, pct),
       },
     };
+    next = { ...next, simDraft: null };
     persist(next);
     sfxComplete();
     setExam(null);
@@ -727,7 +777,7 @@ export function LatihView({
   const done = (results: { subject: string; topic: string; correct: boolean }[]) => {
     const c = results.filter((r) => r.correct).length;
     let next = recordDrill(progress, results, "latihan", c * 5);
-    next = { ...next, upkk: { ...next.upkk, latihanPlays: next.upkk.latihanPlays + 1 } };
+    next = { ...next, latihDraft: null, upkk: { ...next.upkk, latihanPlays: next.upkk.latihanPlays + 1 } };
     persist(next);
     sfxComplete();
     setPlaying(null);
@@ -743,6 +793,13 @@ export function LatihView({
         jawiMode={jawiMode || exam.subject === "jawi"}
         onDone={doneExam}
         onQuit={() => setExam(null)}
+        initial={exam.initial}
+        onProgress={(d) =>
+          persist({
+            ...progress,
+            simDraft: { subject: exam.subject, seed: exam.seed, answers: d.answers, written: d.written, selfMarks: d.selfMarks, secondsLeft: d.secondsLeft, date: todayISO() },
+          })
+        }
       />
     );
   }
@@ -756,6 +813,9 @@ export function LatihView({
         jawiMode={jawiMode}
         onDone={done}
         onQuit={() => setPlaying(null)}
+        onProgress={(answeredCount, total) => {
+          if (subject) persist({ ...progress, latihDraft: { subject, topic, answered: answeredCount, total, date: todayISO() } });
+        }}
       />
     );
   }
@@ -885,11 +945,31 @@ function toDrill(q: UpkkQuestion): DrillQ {
 }
 
 // ── Hafazan ─────────────────────────────────────────────────────────────────
-export function HafazanView({ progress, persist, lang }: { progress: Progress; persist: Persist; lang: Lang }) {
+export function HafazanView({ progress, persist, lang, initialSurah }: { progress: Progress; persist: Persist; lang: Lang; initialSurah?: string }) {
   const t = STR[lang];
   const [tab, setTab] = useState<"surah" | "doa">("surah");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(initialSurah ?? null);
   const [mode, setMode] = useState<"dengar" | "lengkap" | "susun" | "semak">("dengar");
+
+  useEffect(() => {
+    if (initialSurah) {
+      setTab("surah");
+      setOpenId(initialSurah);
+    }
+  }, [initialSurah]);
+
+  const onAyatReached = (id: string, n: number) => {
+    const cur = progress.hafazan.surah[id] ?? { status: "belum" as const, repeats: 0, best: 0 };
+    const reached = Math.max(cur.lastAyat ?? 0, n);
+    if (reached === (cur.lastAyat ?? 0) && cur.status !== "belum") return;
+    persist({
+      ...progress,
+      hafazan: {
+        ...progress.hafazan,
+        surah: { ...progress.hafazan.surah, [id]: { ...cur, status: cur.status === "hafal" ? "hafal" : "sedang", lastAyat: reached } },
+      },
+    });
+  };
 
   const surah = openId ? surahById(openId) : undefined;
   const hafalCount = SURAHS.filter((s) => progress.hafazan.surah[s.id]?.status === "hafal").length;
@@ -952,10 +1032,10 @@ export function HafazanView({ progress, persist, lang }: { progress: Progress; p
             </button>
           ))}
         </div>
-        {mode === "dengar" && <HafazanDengar surah={surah} progress={progress} addRepeat={addRepeat} lang={lang} />}
-        {mode === "lengkap" && <HafazanLengkap surah={surah} progress={progress} persist={persist} lang={lang} />}
-        {mode === "susun" && <HafazanSusun surah={surah} progress={progress} persist={persist} lang={lang} />}
-        {mode === "semak" && <HafazanSemak surah={surah} setStatus={setStatus} lang={lang} />}
+        {mode === "dengar" && <HafazanDengar surah={surah} progress={progress} addRepeat={addRepeat} lang={lang} onAyatReached={onAyatReached} />}
+        {mode === "lengkap" && <HafazanLengkap surah={surah} progress={progress} persist={persist} lang={lang} onAyatReached={onAyatReached} />}
+        {mode === "susun" && <HafazanSusun surah={surah} progress={progress} persist={persist} lang={lang} onAyatReached={onAyatReached} />}
+        {mode === "semak" && <HafazanSemak surah={surah} setStatus={setStatus} lang={lang} onAyatReached={onAyatReached} />}
       </div>
     );
   }
@@ -1021,9 +1101,13 @@ export function HafazanView({ progress, persist, lang }: { progress: Progress; p
   );
 }
 
-function HafazanDengar({ surah, progress, addRepeat, lang }: { surah: Surah; progress: Progress; addRepeat: (id: string) => void; lang: Lang }) {
+function HafazanDengar({ surah, progress, addRepeat, lang, onAyatReached }: { surah: Surah; progress: Progress; addRepeat: (id: string) => void; lang: Lang; onAyatReached?: (id: string, n: number) => void }) {
   const t = STR[lang];
   const reps = progress.hafazan.surah[surah.id]?.repeats ?? 0;
+  useEffect(() => {
+    onAyatReached?.(surah.id, surah.ayatCount);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [surah.id]);
   return (
     <div className="mt-3 grid gap-3">
       {surah.ayat.map((a, i) => (
@@ -1046,10 +1130,14 @@ function HafazanDengar({ surah, progress, addRepeat, lang }: { surah: Surah; pro
   );
 }
 
-function HafazanLengkap({ surah, progress, persist, lang }: { surah: Surah; progress: Progress; persist: Persist; lang: Lang }) {
+function HafazanLengkap({ surah, progress, persist, lang, onAyatReached }: { surah: Surah; progress: Progress; persist: Persist; lang: Lang; onAyatReached?: (id: string, n: number) => void }) {
   const t = STR[lang];
   const [hide, setHide] = useState<"word" | "half" | "full">("word");
   const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    onAyatReached?.(surah.id, idx + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx]);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
@@ -1162,9 +1250,13 @@ function HafazanLengkap({ surah, progress, persist, lang }: { surah: Surah; prog
   );
 }
 
-function HafazanSusun({ surah, progress, persist, lang }: { surah: Surah; progress: Progress; persist: Persist; lang: Lang }) {
+function HafazanSusun({ surah, progress, persist, lang, onAyatReached }: { surah: Surah; progress: Progress; persist: Persist; lang: Lang; onAyatReached?: (id: string, n: number) => void }) {
   const t = STR[lang];
   const [order, setOrder] = useState<number[]>([]);
+  useEffect(() => {
+    if (order.length > 0) onAyatReached?.(surah.id, order.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [order]);
   const [checked, setChecked] = useState(false);
   const shuffledIdx = useMemo(() => shuffle(surah.ayat.map((_, i) => i), surah.id.length * 13 + 5), [surah]);
   const correct = order.length === surah.ayatCount && order.every((v, i) => v === i);
@@ -1241,7 +1333,7 @@ function HafazanSusun({ surah, progress, persist, lang }: { surah: Surah; progre
   );
 }
 
-function HafazanSemak({ surah, setStatus, lang }: { surah: Surah; setStatus: (id: string, s: "sedang" | "hafal") => void; lang: Lang }) {
+function HafazanSemak({ surah, setStatus, lang, onAyatReached }: { surah: Surah; setStatus: (id: string, s: "sedang" | "hafal") => void; lang: Lang; onAyatReached?: (id: string, n: number) => void }) {
   const t = STR[lang];
   const [revealed, setRevealed] = useState(0);
   const first = surah.ayat[0];
@@ -1263,7 +1355,7 @@ function HafazanSemak({ surah, setStatus, lang }: { surah: Surah; setStatus: (id
             {t.hafazanReveal} ({t.hafazanAyatOf(revealed + 2, surah.ayatCount)})
           </button>
         )}
-        <button onClick={() => setStatus(surah.id, "hafal")} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white">
+        <button onClick={() => { onAyatReached?.(surah.id, surah.ayatCount); setStatus(surah.id, "hafal"); }} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white">
           {t.hafazanMarkHafal}
         </button>
         <button onClick={() => setStatus(surah.id, "sedang")} className="font-display rounded-2xl border border-[var(--border)] bg-white px-4 py-3 text-base font-bold">
@@ -1580,12 +1672,20 @@ export function LaporanView({
   playerName,
   starsTotal,
   onJumpTopic,
+  onResumeCuti,
+  onResumeSim,
+  onJumpHafazan,
+  onJumpSeni,
 }: {
   progress: Progress;
   lang: Lang;
   playerName: string;
   starsTotal: number;
   onJumpTopic: (subject: string, topic: string) => void;
+  onResumeCuti?: () => void;
+  onResumeSim?: () => void;
+  onJumpHafazan?: (surahId: string) => void;
+  onJumpSeni?: (tab: "mewarna" | "lukis", pageId?: string) => void;
 }) {
   const t = STR[lang];
   const [copied, setCopied] = useState(false);
@@ -1635,6 +1735,24 @@ export function LaporanView({
     return s ? subjLabel(s, lang) : id;
   };
 
+  const belumSiap = buildBelumSiap(progress);
+  const belumSiapLabel = (it: BelumSiapItem): string => {
+    if (it.kind === "misi") return `${t.belumSiapMission(it.week ?? 0, it.day ?? 0)}: ${it.label}`;
+    if (it.kind === "hafazan") return `Hafazan ${it.label} (${t.belumSiapAyat(it.ayat ?? 0, it.ayatTotal ?? 0)})`;
+    if (it.kind === "simulasi") return t.belumSiapSimulasi(it.label);
+    if (it.kind === "lukisan") return t.belumSiapLukisan;
+    if (it.kind === "mewarna") return t.belumSiapMewarna(it.label);
+    return it.label;
+  };
+  const belumSiapAction = (it: BelumSiapItem) => {
+    if (it.kind === "misi") onResumeCuti?.();
+    else if (it.kind === "simulasi") onResumeSim?.();
+    else if (it.kind === "hafazan" && it.surahId) onJumpHafazan?.(it.surahId);
+    else if (it.kind === "mewarna") onJumpSeni?.("mewarna", it.pageId);
+    else if (it.kind === "lukisan") onJumpSeni?.("lukis");
+    else if (it.subject && it.topic) onJumpTopic(it.subject, it.topic);
+  };
+
   const summaryText = [
     `Laporan Game Jawi — ${playerName}`,
     ...UPKK_SUBJECTS.map((s) => {
@@ -1651,6 +1769,7 @@ export function LaporanView({
     progress.chatTopics.length
       ? `Topik e-UPKK AI terkini: ${[...new Set(progress.chatTopics.slice(-5).map((c) => c.topic))].join("; ")}`
       : "",
+    belumSiapSummaryLine(belumSiap) ?? "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -1758,6 +1877,32 @@ export function LaporanView({
           );
         })}
       </div>
+
+      <h3 className="font-display mt-5 text-lg font-bold">{t.laporanBelumSiap}</h3>
+      <p className="mt-1 text-sm text-[var(--dim)]">{t.belumSiapIntro}</p>
+      {belumSiap.length === 0 ? (
+        <p className="mt-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold">{t.belumSiapEmpty}</p>
+      ) : (
+        <div className="mt-2 grid gap-2">
+          {belumSiap.map((it) => (
+            <div key={it.key} className="rounded-2xl border border-[var(--border)] bg-white px-4 py-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold">{belumSiapLabel(it)}</span>
+                <button onClick={() => belumSiapAction(it)} className="shrink-0 rounded-full bg-[var(--accent)] px-3 py-1.5 text-sm font-bold text-white">
+                  {t.sambungBtn}
+                </button>
+              </div>
+              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[var(--sand)]">
+                <div className="h-full bg-[var(--gold)] transition-all" style={{ width: `${it.pct}%` }} />
+              </div>
+              <p className="mt-1 text-xs font-semibold text-[var(--dim)]">
+                {t.belumSiapPct(it.pct)}
+                {it.date ? ` · ${t.belumSiapLastActive(it.date)}` : ""}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <h3 className="font-display mt-5 text-lg font-bold">{t.laporanWeak}</h3>
       {weak.length === 0 ? (

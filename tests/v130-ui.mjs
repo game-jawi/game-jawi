@@ -157,6 +157,34 @@ const accounts1 = JSON.parse(window.localStorage.getItem("game-jawi-accounts-v1"
 const prog1 = accounts1["penguji130"].progress;
 check("kemajuan misi tersimpan", !!prog1.cuti.doneMissions.w1d1 && prog1.cuti.doneMissions.w1d1.stars >= 1);
 
+// Latihan Belum Siap: misi separuh jalan → Laporan → Sambung → siap → keluar senarai
+clickText("Kembali ke Program Cuti Sekolah");
+await sleep(400);
+clickText("Mula misi");
+await sleep(400);
+check("misi kedua dibuka", bodyHas("Langkah 1 daripada"));
+// Jawab satu soalan sahaja — misi kekal separuh jalan
+const firstOpt = [...quizRoot().querySelectorAll("button")][0];
+clickEl(firstOpt);
+await sleep(300);
+clickText("Laporan");
+await sleep(500);
+check("belum siap: misi separuh jalan dipapar", bodyHas("Latihan Belum Siap") && bodyHas("Misi Minggu 1 Hari 2"));
+check("belum siap: peratus dan tarikh", bodyHas("% siap") && bodyHas("Aktif terakhir"));
+const sambungMisi = buttons().find((b) => b.textContent.trim() === "Sambung");
+clickEl(sambungMisi);
+await sleep(500);
+check("sambung kembali ke langkah misi seterusnya", bodyHas("Langkah 1 daripada"));
+for (let i = 0; i < 8 && !bodyHas("Misi siap!"); i++) {
+  if (quizRoot()) await answerQuiz();
+  else if (bodyHas("Saya dah buat — teruskan")) clickText("Saya dah buat — teruskan");
+  await sleep(400);
+}
+check("misi kedua siap selepas sambung", bodyHas("Misi siap!"));
+clickText("Laporan");
+await sleep(500);
+check("misi siap keluar daripada belum siap", !bodyHas("Misi Minggu 1 Hari 2"));
+
 // Mewarna: isi, undur, simpan, galeri
 clickText("Mewarna & Lukis");
 await sleep(400);
@@ -171,6 +199,19 @@ check("sentuh kawasan mengisi warna", kubahPath().getAttribute("fill") !== "#fff
 clickText("Undur");
 await sleep(200);
 check("undur memulihkan warna asal", kubahPath().getAttribute("fill") === "#ffffff");
+// Palet bernama: pilih Hijau zamrud → nama warna ditunjuk
+const zamrudBtn = buttons().find((b) => b.getAttribute("aria-label") === "Hijau zamrud");
+clickEl(zamrudBtn);
+await sleep(200);
+check("nama warna ditunjuk semasa pilih", bodyHas("Warna dipilih: Hijau zamrud"));
+check("palet 24+ warna", buttons().filter((b) => b.getAttribute("aria-label") && b.style.backgroundColor).length >= 24);
+// Warna Ajaib: semua kawasan terisi + pujian
+clickText("Warna Ajaib");
+await sleep(300);
+const allFilled = [...editorSvg().querySelectorAll(":scope > path")].every((p) => p.getAttribute("fill") !== "#ffffff");
+check("Warna Ajaib mengisi semua kawasan", allFilled);
+check("kubah emas berkilau (corak kilau)", ([...editorSvg().querySelectorAll(":scope > path")][2].getAttribute("fill") || "").includes("pat-sparkle"));
+check("pujian Cantiknya muncul", bodyHas("Cantiknya!"));
 clickEl(kubahPath());
 await sleep(200);
 clickText("Simpan dalam Hasil Saya");
@@ -180,6 +221,32 @@ check("hasil disimpan", bodyHas("Disimpan dalam Hasil Saya"));
 clickText("Hasil Saya");
 await sleep(300);
 check("galeri memaparkan hasil", document.querySelectorAll("img").length >= 1 && bodyHas("1 hasil tersimpan"));
+
+// Lukis Bebas mini ibis Paint: berus, lapisan, simetri, undur/buat semula, simpan
+clickText("Lukis Bebas");
+await sleep(400);
+check("alat lukis lengkap", bodyHas("Pen") && bodyHas("Penanda") && bodyHas("Warna Air") && bodyHas("Krayon") && bodyHas("Sembur") && bodyHas("Baldi Isi") && bodyHas("Penitis Warna"));
+const crayonBtn = buttons().find((b) => b.textContent.includes("Krayon"));
+clickEl(crayonBtn);
+await sleep(200);
+check("tukar berus krayon", crayonBtn.getAttribute("aria-pressed") === "true");
+const symBtn = buttons().find((b) => b.textContent.includes("Cermin kiri-kanan"));
+clickEl(symBtn);
+await sleep(200);
+check("simetri dihidupkan", symBtn.getAttribute("aria-pressed") === "true");
+check("panel lapisan 3 lapisan", bodyHas("Lapisan") && bodyHas("Latar") && bodyHas("Lukisan") && bodyHas("Cap"));
+const hideBtn = buttons().find((b) => b.textContent.trim() === "Sembunyi");
+clickEl(hideBtn);
+await sleep(200);
+check("lapisan boleh disembunyikan", buttons().some((b) => b.textContent.trim() === "Papar"));
+const redoBtn = buttons().find((b) => b.textContent.includes("Buat semula"));
+check("buat semula lumpuh pada awal", redoBtn.disabled === true);
+clickText("Simpan dalam Hasil Saya");
+await sleep(600);
+check("lukisan disimpan (lapisan digabung)", bodyHas("Disimpan dalam Hasil Saya"));
+clickText("Hasil Saya");
+await sleep(300);
+check("galeri kini 2 hasil", bodyHas("2 hasil tersimpan"));
 
 // e-UPKK AI: logo kosong, cip, jawapan luar talian, penapis
 clickText("e-UPKK AI");
@@ -208,11 +275,22 @@ check("kunci simulasi: AI berehat", bodyHas("Simulasi sedang berjalan — AI ber
 const lockedInput = [...document.querySelectorAll("input")].find((i) => i.placeholder.includes("Tulis soalan"));
 check("kunci simulasi: input dilumpuhkan", lockedInput.disabled === true);
 
+// Belum siap: simulasi belum dihantar → Sambung menyambung kertas sama
+clickText("Laporan");
+await sleep(500);
+check("belum siap: simulasi dipapar", bodyHas("Simulasi Sirah"));
+const sambungSim = buttons().find((b) => b.textContent.trim() === "Sambung" && b.closest("div")?.textContent.includes("Simulasi"));
+clickEl(sambungSim ?? buttons().find((b) => b.textContent.trim() === "Sambung"));
+await sleep(600);
+check("sambung simulasi membuka kertas semula", bodyHas("Bahagian A") || bodyHas("Soalan")); 
+
 // Sijil: benih semua misi siap, muat semula
 const accounts2 = JSON.parse(window.localStorage.getItem("game-jawi-accounts-v1"));
 const missionIds = ["w1d1","w1d2","w1d3","w1d4","w1d5","w2d1","w2d2","w2d3","w2d4","w2d5","w3d1","w3d2","w3d3","w3d4","w3d5","w4d1","w4d2","w4d3","w4d4","w4d5"];
 for (const id of missionIds) accounts2["penguji130"].progress.cuti.doneMissions[id] = { date: "2026-12-21", stars: 3, correct: 8, total: 8 };
 accounts2["penguji130"].progress.cuti.certDate = "2026-12-21";
+accounts2["penguji130"].progress.hafazan.surah["al-fil"] = { status: "sedang", repeats: 1, best: 0, lastAyat: 3 };
+accounts2["penguji130"].progress.seni.colourDrafts = { fanous: { fills: { api: "#ffd60a", penutup: "#d4af37" }, date: "2026-12-21" } };
 const seed = {
   "game-jawi-accounts-v1": JSON.stringify(accounts2),
   "game-jawi-token": window.localStorage.getItem("game-jawi-token"),
@@ -240,6 +318,8 @@ await sleep(600);
 check("laporan: kemajuan cuti mingguan", visibleText(doc2).includes("20 daripada 20 misi siap"));
 check("laporan: hasil seni", visibleText(doc2).includes("1 karya tersimpan"));
 check("laporan: topik sembang AI", visibleText(doc2).includes("Tajwid: Nun Sakinah"));
+check("laporan belum siap: hafazan Al-Fil ayat 3/5", visibleText(doc2).includes("Hafazan Al-Fil (ayat 3/5)"));
+check("laporan belum siap: mewarna separuh siap", visibleText(doc2).includes("Mewarna: Tanglung Ramadan"));
 
 console.log(`\n${pass} PASS, ${fail} FAIL`);
 process.exit(fail ? 1 : 0);
