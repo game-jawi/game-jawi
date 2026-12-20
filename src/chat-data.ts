@@ -2,7 +2,7 @@
 //
 // Dua laluan jawapan:
 // 1. Akaun disambung: POST {BACKEND_BASE}/api/ai-chat (sesi akaun
-//    akaun.upkk.cloud) — AI penuh.
+//    my.upkk.cloud) — AI penuh.
 // 2. Luar talian / belum log masuk: jawapan daripada bank tempatan
 //    (penerangan topik + soalan latihan daripada bank UPKK, hafazan,
 //    tajwid dan ejaan Jawi sedia ada) + nota bahawa sembang AI penuh
@@ -17,7 +17,7 @@ import { UPKK_SUBJECTS, upkkQuestionsFor, type UpkkSubjectId } from "./upkk-data
 import { SURAHS } from "./hafazan-data";
 import { checkText } from "./filter-data";
 
-export const BACKEND_BASE = "https://akaun.upkk.cloud";
+export const BACKEND_BASE = "https://my.upkk.cloud";
 export const CHAT_API_PATH = "/api/ai-chat";
 
 export const STARTER_CHIPS: TriText[] = [
@@ -287,9 +287,9 @@ export function offlineAnswer(text: string, lang: Lang): ChatReply {
 
 // Nota mod luar talian (ditunjuk sekali dalam UI apabila tiada akaun).
 export const OFFLINE_NOTE: TriText = {
-  ms: "Mod luar talian: jawapan daripada bank tempatan Game Jawi. Sembang AI penuh aktif dengan akaun percuma di akaun.upkk.cloud.",
-  en: "Offline mode: answers come from the local Game Jawi bank. Full AI chat activates with a free account at akaun.upkk.cloud.",
-  jw: "مود لوار تاليان: جاواڤن درڤد بڠک تمڤتن Game Jawi. سمبڠ AI ڤنوه اکتيف دڠن اکاون ڤرچوما د akaun.upkk.cloud.",
+  ms: "Mod luar talian: jawapan daripada bank tempatan Game Jawi. Sembang AI penuh aktif dengan akaun percuma di my.upkk.cloud.",
+  en: "Offline mode: answers come from the local Game Jawi bank. Full AI chat activates with a free account at my.upkk.cloud.",
+  jw: "مود لوار تاليان: جاواڤن درڤد بڠک تمڤتن Game Jawi. سمبڠ AI ڤنوه اکتيف دڠن اکاون ڤرچوما د my.upkk.cloud.",
 };
 
 export const SIM_LOCK_TEXT: TriText = {

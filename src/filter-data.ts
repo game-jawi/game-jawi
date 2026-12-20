@@ -1,5 +1,5 @@
 // Penapis perkataan tidak baik (Game Jawi v1.3.0) — tapisan awal di
-// peranti yang mencerminkan peraturan backend akaun.upkk.cloud:
+// peranti yang mencerminkan peraturan backend my.upkk.cloud:
 // senarai BM/EN + penormalan leetspeak. Input yang disekat tidak
 // dihantar; kanak-kanak ditunjukkan mesej lembut "Jom guna perkataan
 // yang baik". Senarai ini dikongsi semangatnya dengan senarai backend

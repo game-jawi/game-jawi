@@ -1,5 +1,5 @@
 // e-UPKK AI (Game Jawi v1.3.0) — UI sembang tutor mesra kanak-kanak.
-// Akaun disambung: POST /api/ai-chat di akaun.upkk.cloud.
+// Akaun disambung: POST /api/ai-chat di my.upkk.cloud.
 // Luar talian: jawapan bank tempatan + nota akaun percuma.
 // Semasa simulasi berjalan, AI berehat (kunci simulasi).
 // Semua input melalui penapis perkataan sebelum dihantar.
