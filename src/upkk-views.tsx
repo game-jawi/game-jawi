@@ -6,8 +6,11 @@ import { sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
 import {
   UPKK_SUBJECTS,
   UPKK_QUESTIONS,
-  buildUpkkSimulation,
+  WRITTEN_SUBJECTS,
+  buildUpkkPaper,
+  gradeBand,
   upkkQuestionsFor,
+  type PaperItem,
   type UpkkQuestion,
   type UpkkSubjectId,
 } from "./upkk-data";
@@ -86,8 +89,44 @@ export function recordDrill(
   };
 }
 
-function speakArabic(text: string) {
-  try {
+// Transliterasi Rumi → Jawi anggaran (untuk Mod Jawab Jawi). Perkataan yang
+// sudah dalam skrip Arab/Jawi dikekalkan. Ejaan anggaran — tujuan latihan
+// membaca Jawi, bukan ejaan rasmi.
+const JAWI_DIGRAPH: [string, string][] = [
+  ["ng", "ڠ"], ["ny", "ڽ"], ["sy", "ش"], ["kh", "خ"], ["gh", "غ"], ["dz", "ذ"], ["ts", "ث"],
+];
+const JAWI_LETTER: Record<string, string> = {
+  a: "ا", b: "ب", c: "چ", d: "د", e: "ي", f: "ف", g: "ݢ", h: "ه", i: "ي", j: "ج", k: "ک",
+  l: "ل", m: "م", n: "ن", o: "و", p: "ڤ", q: "ق", r: "ر", s: "س", t: "ت", u: "و", v: "ۏ",
+  w: "و", x: "کس", y: "ي", z: "ز",
+};
+export function rumiToJawi(text: string): string {
+  return text
+    .split(/(\s+)/)
+    .map((word) => {
+      if (!word.trim() || /[\u0600-\u06FF]/.test(word)) return word;
+      let w = word.toLowerCase();
+      let suffix = "";
+      const m = w.match(/^(.*?)([.,!?;:…()«»"']*)$/);
+      if (m) { w = m[1] ?? w; suffix = m[2] ?? ""; }
+      let out = "";
+      let i = 0;
+      while (i < w.length) {
+        const two = w.slice(i, i + 2);
+        const dg = JAWI_DIGRAPH.find(([d]) => d === two);
+        if (dg) { out += dg[1]; i += 2; continue; }
+        const ch = w[i] ?? "";
+        // 'a' di tengah perkataan sering digugurkan dalam Jawi
+        if (ch === "a" && i > 0 && i < w.length - 1 && !/[aeiou]/.test(w[i - 1] ?? "")) { i++; continue; }
+        out += JAWI_LETTER[ch] ?? ch;
+        i++;
+      }
+      return out + suffix;
+    })
+    .join("");
+}
+
+function speakArabic(text: string) {  try {
     const synth = window.speechSynthesis;
     if (!synth) return;
     synth.cancel();
@@ -108,6 +147,7 @@ function DrillPlayer({
   questions,
   mode,
   lang,
+  jawiMode = false,
   onDone,
   onQuit,
 }: {
@@ -115,6 +155,7 @@ function DrillPlayer({
   questions: DrillQ[];
   mode: "latihan" | "simulasi";
   lang: Lang;
+  jawiMode?: boolean;
   onDone: (results: { subject: string; topic: string; correct: boolean }[]) => void;
   onQuit: () => void;
 }) {
@@ -216,7 +257,9 @@ function DrillPlayer({
       </p>
 
       <div className="mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
-        <p className="text-base leading-relaxed font-semibold whitespace-pre-line">{q.prompt}</p>
+        <p className="text-base leading-relaxed font-semibold whitespace-pre-line" dir={jawiMode ? "rtl" : undefined} lang={jawiMode ? "ms-Arab" : undefined}>
+          {jawiMode ? rumiToJawi(q.prompt) : q.prompt}
+        </p>
 
         {q.items ? (
           <div className="mt-4">
@@ -278,7 +321,7 @@ function DrillPlayer({
                   }`}
                 >
                   <span className="mr-2 font-bold text-[var(--dim)]">{"ABCD"[i]}.</span>
-                  {opt}
+                  <span dir={jawiMode ? "rtl" : undefined} lang={jawiMode ? "ms-Arab" : undefined}>{jawiMode ? rumiToJawi(opt) : opt}</span>
                 </button>
               );
             })}
@@ -355,17 +398,19 @@ function ResultCard({
   results,
   lang,
   extra,
+  pctOverride,
   onBack,
 }: {
   title: string;
   results: { subject: string; topic: string; correct: boolean }[];
   lang: Lang;
   extra?: string;
+  pctOverride?: number;
   onBack: () => void;
 }) {
   const t = STR[lang];
   const c = results.filter((r) => r.correct).length;
-  const pct = results.length ? Math.round((c / results.length) * 100) : 0;
+  const pct = pctOverride ?? (results.length ? Math.round((c / results.length) * 100) : 0);
   return (
     <div className="pop-in mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-sm">
       <p className="font-display text-lg font-bold text-[var(--dim)]">{title}</p>
@@ -374,6 +419,227 @@ function ResultCard({
       {extra && <p className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm leading-relaxed">{extra}</p>}
       <button onClick={onBack} className="font-display mt-5 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white">
         {t.backBtn}
+      </button>
+    </div>
+  );
+}
+
+// ── Pemain kertas bertulis UPKK (75 minit, 70 markah, Bahagian A–D) ────────
+function ExamPlayer({
+  subject,
+  paper,
+  lang,
+  jawiMode,
+  onDone,
+  onQuit,
+}: {
+  subject: UpkkSubjectId;
+  paper: PaperItem[];
+  lang: Lang;
+  jawiMode: boolean;
+  onDone: (marks: number, results: { subject: string; topic: string; correct: boolean }[]) => void;
+  onQuit: () => void;
+}) {
+  const t = STR[lang];
+  const [idx, setIdx] = useState(0);
+  const [answers, setAnswers] = useState<(number | string[] | null)[]>(() => paper.map(() => null));
+  const [written, setWritten] = useState<string[]>(() => paper.map(() => ""));
+  const [revealed, setRevealed] = useState<boolean[]>(() => paper.map(() => false));
+  const [selfMarks, setSelfMarks] = useState<(number | null)[]>(() => paper.map(() => null));
+  const [secondsLeft, setSecondsLeft] = useState(75 * 60);
+  const doneRef = useRef(false);
+
+  const item = paper[idx];
+  const shuffledItems = useMemo(() => (item?.items ? shuffle(item.items, idx + 11) : []), [item, idx]);
+  const totalMarks = paper.reduce((a, i) => a + i.marks, 0);
+  const answeredCount = paper.filter((it, i) => (it.kind === "short" ? selfMarks[i] !== null : answers[i] !== null && answers[i] !== undefined)).length;
+
+  const submit = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    let marks = 0;
+    const results = paper.map((it, i) => {
+      if (it.kind === "short") {
+        const m = selfMarks[i] ?? 0;
+        marks += m;
+        return { subject, topic: it.topic, correct: m === 2 };
+      }
+      const a = answers[i];
+      const correct = it.items
+        ? Array.isArray(a) && a.length === it.items.length && a.every((v, j) => v === it.items![j])
+        : a === it.answer;
+      if (correct) marks += it.marks;
+      return { subject, topic: it.topic, correct };
+    });
+    onDone(marks, results);
+  };
+
+  useEffect(() => {
+    if (secondsLeft <= 0) {
+      submit();
+      return;
+    }
+    const id = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secondsLeft]);
+
+  if (!item) return null;
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+  const sectionMarks = paper.filter((i) => i.section === item.section).reduce((a, i) => a + i.marks, 0);
+  const sectionIdx = paper.filter((i, j) => i.section === item.section && j <= idx).length;
+  const sectionTotal = paper.filter((i) => i.section === item.section).length;
+  const txt = (s: string) => (jawiMode ? rumiToJawi(s) : s);
+
+  const setAns = (v: number | string[]) => {
+    const next = [...answers];
+    next[idx] = v;
+    setAnswers(next);
+    sfxTap();
+  };
+
+  return (
+    <div className="mt-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-xl font-bold">
+          {t.simSection(item.section)} · {sectionIdx}/{sectionTotal}
+        </h2>
+        <span className="rounded-full bg-[var(--sand)] px-3 py-1 text-sm font-bold" aria-label={t.timeLeftAria}>
+          ⏱ {mm}:{ss}
+        </span>
+      </div>
+      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--sand)]" role="progressbar" aria-label={t.progressAria} aria-valuenow={idx + 1} aria-valuemax={paper.length}>
+        <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${((idx + 1) / paper.length) * 100}%` }} />
+      </div>
+      <p className="mt-1 text-xs font-semibold text-[var(--dim)]">
+        {idx + 1} / {paper.length} · {t.simMarks(item.marks, sectionMarks)} · {t.simAnswered(answeredCount, paper.length)}
+      </p>
+
+      <div className="mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <p className="text-base leading-relaxed font-semibold whitespace-pre-line" dir={jawiMode ? "rtl" : undefined} lang={jawiMode ? "ms-Arab" : undefined}>
+          {txt(item.prompt)}
+        </p>
+
+        {item.kind === "short" ? (
+          <div className="mt-4">
+            <textarea
+              value={written[idx] ?? ""}
+              onChange={(e) => {
+                const next = [...written];
+                next[idx] = e.target.value;
+                setWritten(next);
+              }}
+              placeholder={t.simWriteAnswer}
+              rows={3}
+              className="w-full rounded-2xl border border-[var(--border)] bg-white px-4 py-3 text-base"
+              aria-label={t.simWriteAnswer}
+            />
+            {!revealed[idx] ? (
+              <button
+                onClick={() => {
+                  const next = [...revealed];
+                  next[idx] = true;
+                  setRevealed(next);
+                }}
+                className="font-display mt-3 w-full rounded-2xl bg-[var(--gold)] px-4 py-3 text-base font-bold text-[#4a3200]"
+              >
+                {t.simShowSkema}
+              </button>
+            ) : (
+              <div className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm leading-relaxed">
+                <p className="font-bold">{t.simSkema}</p>
+                <p className="mt-1">{item.skema}</p>
+                <p className="mt-3 font-bold">{t.simSelfMark}</p>
+                <div className="mt-2 grid gap-2">
+                  {[t.simMark0, t.simMark1, t.simMark2].map((label, m) => (
+                    <button
+                      key={m}
+                      onClick={() => {
+                        const next = [...selfMarks];
+                        next[idx] = m;
+                        setSelfMarks(next);
+                        sfxTap();
+                      }}
+                      aria-pressed={selfMarks[idx] === m}
+                      className={`rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-semibold ${selfMarks[idx] === m ? "border-[var(--accent)] bg-emerald-50" : "border-[var(--border)] bg-white"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : item.items ? (
+          <div className="mt-4">
+            <p className="text-sm text-[var(--dim)]">{t.orderHint}</p>
+            <div className="mt-2 flex flex-wrap gap-2" aria-label={t.tileChoicesAria}>
+              {shuffledItems.map((it2) => {
+                const cur = (answers[idx] as string[] | null) ?? [];
+                const used = cur.includes(it2);
+                return (
+                  <button
+                    key={it2}
+                    disabled={used}
+                    onClick={() => setAns([...cur, it2])}
+                    className={`rounded-2xl border px-3 py-2 text-sm font-semibold ${used ? "border-[var(--border)] bg-[var(--sand)] opacity-40" : "border-[var(--border)] bg-white"}`}
+                  >
+                    <span dir={jawiMode ? "rtl" : undefined} lang={jawiMode ? "ms-Arab" : undefined}>{txt(it2)}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-3 min-h-10 rounded-2xl bg-[var(--sand)] px-3 py-2 text-sm" aria-label={t.yourAnswerAria}>
+              {((answers[idx] as string[] | null) ?? []).map((o, i) => (
+                <span key={i} className="mr-2 inline-block rounded-full bg-white px-2 py-0.5 font-semibold">
+                  {i + 1}. {txt(o)}
+                </span>
+              ))}
+            </div>
+            <button onClick={() => setAns([])} className="mt-2 text-sm font-bold text-[var(--coral)]">
+              {t.orderClear}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-2">
+            {(item.options ?? []).map((opt, i) => (
+              <button
+                key={i}
+                onClick={() => setAns(i)}
+                aria-pressed={answers[idx] === i}
+                className={`rounded-2xl border-2 px-4 py-3 text-left text-base font-semibold ${answers[idx] === i ? "border-[var(--accent)] bg-emerald-50" : "border-[var(--border)] bg-white"}`}
+              >
+                <span className="mr-2 font-bold text-[var(--dim)]">{"ABCD"[i]}.</span>
+                <span dir={jawiMode ? "rtl" : undefined} lang={jawiMode ? "ms-Arab" : undefined}>{txt(opt)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button onClick={() => setIdx(Math.max(0, idx - 1))} disabled={idx === 0} className="font-display rounded-2xl border border-[var(--border)] bg-white px-4 py-3 text-base font-bold disabled:opacity-40">
+          ←
+        </button>
+        {idx === paper.length - 1 ? (
+          <button onClick={submit} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-base font-bold text-white">
+            {t.simSubmit}
+          </button>
+        ) : (
+          <button onClick={() => setIdx(idx + 1)} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-base font-bold text-white">
+            {t.nextBtn}
+          </button>
+        )}
+      </div>
+      {idx < paper.length - 1 && (
+        <button onClick={submit} className="font-display mt-2 w-full rounded-2xl bg-[var(--gold)] px-4 py-3 text-base font-bold text-[#4a3200]">
+          {t.simSubmit} ({t.simAnswered(answeredCount, paper.length)})
+        </button>
+      )}
+      <p className="mt-2 text-center text-xs text-[var(--dim)]">{t.simMarks(totalMarks, totalMarks)}</p>
+      <button onClick={onQuit} className="mt-1 w-full text-sm font-bold text-[var(--dim)]" aria-label={t.quitAria}>
+        {t.quit}
       </button>
     </div>
   );
@@ -397,7 +663,9 @@ export function LatihView({
   const [subject, setSubject] = useState<UpkkSubjectId | null>((initialSubject as UpkkSubjectId) ?? null);
   const [topic, setTopic] = useState<string>(initialTopic ?? "all");
   const [playing, setPlaying] = useState<{ mode: "latihan" | "simulasi"; questions: DrillQ[]; title: string } | null>(null);
-  const [result, setResult] = useState<{ results: { subject: string; topic: string; correct: boolean }[]; sim: boolean } | null>(null);
+  const [exam, setExam] = useState<{ subject: UpkkSubjectId; paper: PaperItem[] } | null>(null);
+  const [jawiMode, setJawiMode] = useState(false);
+  const [result, setResult] = useState<{ results: { subject: string; topic: string; correct: boolean }[]; sim: boolean; marks?: number } | null>(null);
 
   useEffect(() => {
     if (initialSubject) setSubject(initialSubject as UpkkSubjectId);
@@ -412,32 +680,52 @@ export function LatihView({
     setPlaying({ mode: "latihan", questions: qs, title: subj ? subjLabel(subj, lang) : "" });
   };
 
-  const startSim = () => {
-    const qs = buildUpkkSimulation(Date.now() % 100000).map(toDrill);
-    setPlaying({ mode: "simulasi", questions: qs, title: t.latihModeSim });
+  const startSim = (subj: UpkkSubjectId) => {
+    setExam({ subject: subj, paper: buildUpkkPaper(subj, Date.now() % 100000) });
   };
 
-  const done = (results: { subject: string; topic: string; correct: boolean }[]) => {
-    const isSim = playing?.mode === "simulasi";
-    const c = results.filter((r) => r.correct).length;
-    const pct = results.length ? Math.round((c / results.length) * 100) : 0;
-    let next = recordDrill(progress, results, isSim ? "simulasi" : "latihan", c * 5);
+  const doneExam = (marks: number, results: { subject: string; topic: string; correct: boolean }[]) => {
+    const total = exam?.paper.reduce((a, i) => a + i.marks, 0) ?? 70;
+    const pct = total ? Math.round((marks / total) * 100) : 0;
+    const band = gradeBand(pct);
+    let next = recordDrill(progress, results, "simulasi", marks);
     next = {
       ...next,
       upkk: {
         ...next.upkk,
-        latihanPlays: next.upkk.latihanPlays + (isSim ? 0 : 1),
-        simPlays: next.upkk.simPlays + (isSim ? 1 : 0),
-        simPass: next.upkk.simPass + (isSim && pct >= 70 ? 1 : 0),
-        simBest: isSim ? Math.max(next.upkk.simBest ?? 0, pct) : next.upkk.simBest,
+        simPlays: next.upkk.simPlays + 1,
+        simPass: next.upkk.simPass + (band.pass ? 1 : 0),
+        simBest: Math.max(next.upkk.simBest ?? 0, pct),
       },
     };
     persist(next);
     sfxComplete();
-    setPlaying(null);
-    setResult({ results, sim: isSim });
+    setExam(null);
+    setResult({ results, sim: true, marks });
   };
 
+  const done = (results: { subject: string; topic: string; correct: boolean }[]) => {
+    const c = results.filter((r) => r.correct).length;
+    let next = recordDrill(progress, results, "latihan", c * 5);
+    next = { ...next, upkk: { ...next.upkk, latihanPlays: next.upkk.latihanPlays + 1 } };
+    persist(next);
+    sfxComplete();
+    setPlaying(null);
+    setResult({ results, sim: false });
+  };
+
+  if (exam) {
+    return (
+      <ExamPlayer
+        subject={exam.subject}
+        paper={exam.paper}
+        lang={lang}
+        jawiMode={jawiMode || exam.subject === "jawi"}
+        onDone={doneExam}
+        onQuit={() => setExam(null)}
+      />
+    );
+  }
   if (playing) {
     return (
       <DrillPlayer
@@ -445,6 +733,7 @@ export function LatihView({
         questions={playing.questions}
         mode={playing.mode}
         lang={lang}
+        jawiMode={jawiMode}
         onDone={done}
         onQuit={() => setPlaying(null)}
       />
@@ -452,13 +741,19 @@ export function LatihView({
   }
   if (result) {
     const c = result.results.filter((r) => r.correct).length;
-    const pct = result.results.length ? Math.round((c / result.results.length) * 100) : 0;
+    const pct = result.sim && result.marks !== undefined ? Math.round((result.marks / 70) * 100) : result.results.length ? Math.round((c / result.results.length) * 100) : 0;
+    const band = gradeBand(pct);
     return (
       <ResultCard
         title={result.sim ? t.latihModeSim : t.latihDone}
         results={result.results}
         lang={lang}
-        extra={result.sim ? (pct >= 70 ? t.simPass : t.simFail) : undefined}
+        pctOverride={result.sim ? pct : undefined}
+        extra={
+          result.sim
+            ? `${t.simMarks(result.marks ?? 0, 70)} · ${t.simGrade(band.grade)} — ${band.pass ? t.simPass : t.simFail}`
+            : undefined
+        }
         onBack={() => setResult(null)}
       />
     );
@@ -525,12 +820,37 @@ export function LatihView({
         </div>
       )}
 
+      <div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="font-display text-base font-bold">{t.jawiMode}</p>
+            <p className="text-xs text-[var(--dim)]">{t.jawiModeDesc}</p>
+          </div>
+          <button
+            onClick={() => setJawiMode(!jawiMode)}
+            aria-pressed={jawiMode}
+            className={`font-display shrink-0 rounded-full px-4 py-2 text-sm font-bold ${jawiMode ? "bg-[var(--accent)] text-white" : "bg-[var(--sand)]"}`}
+          >
+            {jawiMode ? "جاوي ✓" : "Rumi"}
+          </button>
+        </div>
+      </div>
+
       <div className="mt-4 rounded-3xl bg-[var(--accent-dark)] p-5 text-white shadow">
         <p className="font-display text-xl font-bold">{t.latihModeSim}</p>
         <p className="mt-1 text-sm text-emerald-100">{t.latihModeSimDesc}</p>
-        <button onClick={startSim} className="font-display mt-3 w-full rounded-2xl bg-[var(--gold)] px-4 py-3 text-lg font-bold text-[#4a3200]">
-          {t.latihStart}
-        </button>
+        <p className="mt-3 text-sm font-bold">{t.simPaperPick}</p>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {WRITTEN_SUBJECTS.map((sid) => {
+            const s = UPKK_SUBJECTS.find((x) => x.id === sid);
+            return (
+              <button key={sid} onClick={() => startSim(sid)} className="font-display rounded-2xl bg-[var(--gold)] px-3 py-2.5 text-sm font-bold text-[#4a3200]">
+                {s ? subjLabel(s, lang) : sid}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-xs text-emerald-100">{t.simPaperDesc}</p>
       </div>
     </div>
   );
@@ -1249,6 +1569,12 @@ export function LaporanView({
 }) {
   const t = STR[lang];
   const [copied, setCopied] = useState(false);
+  const now = new Date();
+  const nextExam =
+    now.getTime() > new Date(now.getFullYear(), 10, 5, 23, 59).getTime()
+      ? new Date(now.getFullYear() + 1, 10, 2)
+      : new Date(now.getFullYear(), 10, 2);
+  const daysLeft = Math.max(0, Math.ceil((nextExam.getTime() - now.getTime()) / 86400000));
 
   const subjectPct = (id: string) => {
     const s = progress.upkk.subjects[id];
@@ -1306,6 +1632,21 @@ export function LaporanView({
   return (
     <div className="mt-4 print-area">
       <h2 className="font-display text-2xl font-bold">{t.laporanTitle}</h2>
+      <div className="mt-4 rounded-3xl bg-[var(--accent-dark)] p-5 text-white shadow">
+        <p className="font-display text-lg font-bold">⏳ {t.laporanCountdown}</p>
+        <p className="mt-1 text-3xl font-extrabold">{t.laporanCountdownDays(daysLeft)}</p>
+        <p className="mt-1 text-sm text-emerald-100">
+          {nextExam.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric" })} –{" "}
+          {new Date(nextExam.getFullYear(), 10, 5).toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric" })}
+        </p>
+        <p className="font-display mt-4 text-base font-bold">{t.laporanCalendar}</p>
+        <ul className="mt-2 space-y-1.5 text-sm text-emerald-50">
+          <li>📅 {t.calPchi}</li>
+          <li>📅 {t.calQuran}</li>
+          <li>📅 {t.calWritten}</li>
+        </ul>
+        <p className="mt-2 text-xs text-emerald-200">{t.calNote}</p>
+      </div>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{t.laporanIntro}</p>
       <p className="mt-1 text-sm font-bold">{playerName}</p>
 

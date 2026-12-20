@@ -6,7 +6,7 @@
 
 import { AKHLAK_SCENARIO_QUESTIONS, AKHLAK_TRAITS } from "./akhlak-data";
 
-export type UpkkSubjectId = "quran" | "aqidah" | "ibadah" | "sirah" | "adab" | "jawi" | "arab" | "amali";
+export type UpkkSubjectId = "quran" | "aqidah" | "ibadah" | "sirah" | "adab" | "jawi" | "arab" | "amali" | "pchi";
 
 export interface UpkkSubject { id: UpkkSubjectId; label: string; labelEn: string; labelJw: string; color: string; topics: { id: string; label: string }[] }
 
@@ -43,10 +43,11 @@ export const UPKK_SUBJECTS: UpkkSubject[] = [
     { id: "adab-kawan", label: "Adab terhadap Kawan" },
     { id: "adab-alam", label: "Adab terhadap Alam" },
   ] },
-  { id: "jawi", label: "Jawi", labelEn: "Jawi Script", labelJw: "جاوي", color: "#f08c00", topics: [
+  { id: "jawi", label: "Jawi dan Khat", labelEn: "Jawi & Calligraphy", labelJw: "جاوي دان خط", color: "#f08c00", topics: [
     { id: "huruf", label: "Huruf Jawi" },
     { id: "ejaan", label: "Ejaan Jawi" },
     { id: "baca-tulis", label: "Baca & Tulis Jawi" },
+    { id: "khat", label: "Khat (Riq'ah, Thuluth, Naskh, Diwani)" },
   ] },
   { id: "arab", label: "Bahasa Arab", labelEn: "Arabic", labelJw: "بهاس عرب", color: "#1098ad", topics: [
     { id: "vocab-badan", label: "Kosa Kata: Anggota Badan" },
@@ -59,6 +60,14 @@ export const UPKK_SUBJECTS: UpkkSubject[] = [
     { id: "rukun-solat", label: "Rukun Solat" },
     { id: "bacaan", label: "Bacaan dalam Solat" },
     { id: "batal-solat", label: "Perkara Membatalkan Solat" },
+  ] },
+  { id: "pchi", label: "Penghayatan Cara Hidup Islam", labelEn: "Islamic Way of Life (PCHI)", labelJw: "ڤڠحياتن چارا هيدوڤ اسلام", color: "#0ca678", topics: [
+    { id: "adab-harian", label: "Adab Harian" },
+    { id: "solat-berjemaah", label: "Solat Berjemaah" },
+    { id: "puasa-zakat", label: "Puasa & Zakat Fitrah" },
+    { id: "adab-masjid", label: "Adab di Masjid" },
+    { id: "kebersihan", label: "Kebersihan" },
+    { id: "tolong-menolong", label: "Tolong-Menolong" },
   ] },
 ];
 
@@ -132,6 +141,21 @@ const AQIDAH: Seed[] = [
   ["malaikat-rasul", "mcq", "Sifat wajib bagi rasul yang bermaksud benar ialah…", ["Siddiq", "Amanah", "Tabligh", "Fatanah"], 0, "Siddiq bermaksud rasul itu benar dalam perkataan dan perbuatan."],
   ["rukun-iman", "mcq", "Kitab terakhir yang diturunkan Allah ialah…", ["Al-Quran", "Taurat", "Injil", "Zabur"], 0, "Al-Quran ialah kitab terakhir, diturunkan kepada Nabi Muhammad SAW."],
   ["sifat-allah", "mcq", "Allah bersifat Ilmu bermaksud…", ["Allah Maha Mengetahui segala sesuatu", "Allah Maha Berkuasa", "Allah Maha Mendengar", "Allah Maha Melihat"], 0, "Ilmu bermaksud Allah Maha Mengetahui segala yang nyata dan tersembunyi."],
+  ["rukun-iman", "mcq", "Beriman kepada kitab-kitab Allah bermaksud…", ["yakin Allah menurunkan kitab sebagai panduan hidup manusia", "membaca kitab cerita sahaja", "menyimpan kitab di rak tanpa membacanya", "percaya kepada kitab ramalan"], 0, "Kita yakin Allah menurunkan kitab kepada para rasul sebagai panduan, dan al-Quran ialah kitab yang terakhir."],
+  ["rukun-iman", "mcq", "Beriman kepada hari kiamat bermaksud yakin bahawa…", ["semua manusia akan dibangkitkan dan dihisab amalannya", "dunia ini kekal selama-lamanya", "manusia tidak akan mati", "amalan manusia tidak akan dihisab"], 0, "Pada hari kiamat, manusia dibangkitkan semula dan setiap amalan akan dihisab oleh Allah."],
+  ["rukun-islam", "mcq", "Mengucap dua kalimah syahadah bermaksud menyaksikan bahawa…", ["tiada Tuhan melainkan Allah dan Nabi Muhammad itu pesuruh Allah", "Allah itu ada dua", "Nabi Muhammad itu Tuhan", "solat itu tidak wajib"], 0, "Syahadah ialah pengakuan bahawa tiada Tuhan yang berhak disembah melainkan Allah dan Nabi Muhammad SAW ialah pesuruh Allah."],
+  ["sifat-allah", "mcq", "Allah bersifat Sama' bermaksud…", ["Allah Maha Mendengar", "Allah Maha Melihat", "Allah Maha Berkuasa", "Allah Maha Hidup"], 0, "Sama' bermaksud Allah Maha Mendengar segala sesuatu tanpa batas."],
+  ["sifat-allah", "mcq", "Allah bersifat Basar bermaksud…", ["Allah Maha Mendengar", "Allah Maha Melihat segala sesuatu", "Allah Maha Mengetahui", "Allah Maha Berkehendak"], 1, "Basar bermaksud Allah Maha Melihat segala yang nyata dan tersembunyi."],
+  ["sifat-allah", "mcq", "Allah bersifat Kalam bermaksud…", ["Allah Maha Berfirman", "Allah tidak berkata-kata", "Allah memerlukan lidah untuk berkata-kata", "Allah berkata-kata seperti manusia"], 0, "Kalam bermaksud Allah Maha Berfirman; firman-Nya tidak sama dengan percakapan makhluk."],
+  ["malaikat-rasul", "mcq", "Malaikat diciptakan oleh Allah daripada…", ["cahaya", "api", "tanah", "air"], 0, "Nabi SAW menyatakan malaikat diciptakan daripada cahaya. (Riwayat Muslim)"],
+  ["malaikat-rasul", "mcq", "Sifat wajib bagi rasul yang bermaksud bijaksana ialah…", ["Siddiq", "Amanah", "Tabligh", "Fatanah"], 3, "Fatanah bermaksud rasul itu bijaksana dalam menyampaikan dakwah."],
+  ["rukun-iman", "fill", "Rukun Iman yang keenam ialah beriman kepada qada dan ____.", ["qadar", "malaikat", "kitab", "rasul"], 0, "Rukun Iman keenam ialah beriman kepada qada dan qadar, ketentuan Allah yang baik dan buruk."],
+  ["sifat-allah", "fill", "Sifat Allah yang bermaksud Maha Berkehendak ialah ____.", ["Iradat", "Qudrat", "Sama'", "Basar"], 0, "Iradat bermaksud Allah Maha Berkehendak; segala sesuatu berlaku dengan kehendak-Nya."],
+  ["malaikat-rasul", "fill", "Malaikat penjaga syurga bernama Malaikat ____.", ["Ridwan", "Malik", "Munkar", "Nakir"], 0, "Malaikat Ridwan ialah penjaga syurga, manakala Malaikat Malik penjaga neraka."],
+  ["sifat-allah", "match", "Pilih padanan sifat Allah dengan maksudnya yang BETUL:", ["Hayat — Allah Maha Hidup", "Sama' — Allah Maha Melihat", "Basar — Allah Maha Mendengar", "Ilmu — Allah Maha Berkuasa"], 0, "Hayat bermaksud Allah Maha Hidup dan tidak akan mati selama-lamanya."],
+  ["malaikat-rasul", "match", "Pilih padanan malaikat dengan tugasnya yang BETUL:", ["Munkar dan Nakir — menyoal manusia di alam kubur", "Ridwan — mencabut nyawa", "Malik — menyampaikan wahyu", "Mikail — menjaga syurga"], 0, "Malaikat Munkar dan Nakir menyoal manusia di alam kubur."],
+  ["malaikat-rasul", "order", "Susun sifat wajib bagi rasul mengikut susunan yang dipelajari:", ["Siddiq", "Amanah", "Tabligh", "Fatanah"], -1, "Empat sifat wajib rasul: Siddiq (benar), Amanah (jujur), Tabligh (menyampaikan) dan Fatanah (bijaksana)."],
+  ["rukun-iman", "order", "Susun kitab-kitab Allah mengikut urutan penurunannya:", ["Taurat", "Zabur", "Injil", "Al-Quran"], -1, "Kitab Taurat diturunkan kepada Nabi Musa, Zabur kepada Nabi Daud, Injil kepada Nabi Isa, dan al-Quran kepada Nabi Muhammad SAW."],
 ];
 
 const IBADAH: Seed[] = [
@@ -161,6 +185,21 @@ const IBADAH: Seed[] = [
   ["haji", "mcq", "Yang manakah rukun haji?", ["Wukuf di Arafah", "Melontar jamrah sahaja tanpa wukuf", "Membeli cenderamata", "Ziarah kubur"], 0, "Rukun haji termasuk niat ihram, wukuf di Arafah, tawaf, saie, bercukur atau bergunting, dan tertib."],
   ["haji", "match", "Padankan istilah haji dengan maksudnya yang betul:", ["Tawaf — mengelilingi Kaabah sebanyak tujuh kali", "Saie — mengelilingi Kaabah", "Wukuf — berlari antara Safa dan Marwah", "Ihram — melontar batu"], 0, "Tawaf ialah mengelilingi Kaabah sebanyak tujuh pusingan."],
   ["haji", "mcq", "Saie ialah berjalan dan berlari-lari anak di antara…", ["Bukit Safa dan Bukit Marwah", "Makkah dan Madinah", "Arafah dan Mina", "Kaabah dan Masjid Nabawi"], 0, "Saie dilakukan di antara Safa dan Marwah sebanyak tujuh kali."],
+  ["wudhu", "mcq", "Air yang sah digunakan untuk berwudhu ialah…", ["air mutlak seperti air paip dan air sungai yang bersih", "air kopi", "air sabun yang pekat", "air yang telah berubah bau dan rasanya"], 0, "Wudhu mesti menggunakan air mutlak yang suci dan menyucikan."],
+  ["solat", "mcq", "Solat Asar mempunyai berapa rakaat?", ["2 rakaat", "3 rakaat", "4 rakaat", "5 rakaat"], 2, "Solat Asar ialah empat rakaat."],
+  ["solat", "mcq", "Yang manakah syarat wajib solat?", ["Berakal", "Kaya", "Mempunyai kenderaan", "Tinggal berhampiran masjid"], 0, "Syarat wajib solat ialah Islam, baligh dan berakal."],
+  ["puasa", "mcq", "Orang yang sakit dan tidak mampu berpuasa dibenarkan…", ["berbuka dan menggantikan puasanya pada hari lain", "terus tidak berpuasa tanpa qada", "berpuasa separuh hari sahaja", "makan pada waktu siang tanpa sebab"], 0, "Orang sakit yang tidak mampu berpuasa boleh berbuka dan wajib mengqada puasanya. (Surah Al-Baqarah, ayat 184)"],
+  ["puasa", "mcq", "Malam Lailatul Qadar terdapat pada…", ["sepuluh malam terakhir bulan Ramadan", "malam pertama Ramadan", "malam 1 Syawal", "malam 10 Zulhijjah"], 0, "Lailatul Qadar dicari pada sepuluh malam terakhir Ramadan; malam itu lebih baik daripada seribu bulan. (Surah Al-Qadr, ayat 3)"],
+  ["zakat", "mcq", "Kadar zakat harta yang wajib dikeluarkan ialah…", ["2.5 peratus", "5 peratus", "10 peratus", "20 peratus"], 0, "Kadar zakat harta ialah 2.5 peratus apabila cukup nisab dan haul."],
+  ["haji", "mcq", "Melontar jamrah semasa haji dilakukan di…", ["Mina", "Arafah", "Muzdalifah", "Madinah"], 0, "Melontar jamrah dilakukan di Mina pada hari-hari Tasyrik."],
+  ["haji", "mcq", "Pakaian ihram bagi lelaki ialah…", ["dua helai kain putih yang tidak berjahit", "baju dan seluar biasa", "jubah berwarna-warni", "pakaian berjahit yang kemas"], 0, "Lelaki berihram memakai dua helai kain putih yang tidak berjahit."],
+  ["wudhu", "fill", "Menyapu sebahagian ____ dengan air ialah rukun wudhu.", ["kepala", "tangan", "kaki", "muka"], 0, "Rukun wudhu termasuk menyapu sebahagian kepala dengan air."],
+  ["solat", "fill", "Takbir pertama yang memulakan solat dipanggil ____.", ["Takbiratulihram", "takbir raya", "salam", "iktidal"], 0, "Takbiratulihram ialah takbir pertama yang mengharamkan perkara di luar solat."],
+  ["zakat", "fill", "Zakat harta wajib apabila cukup nisab dan cukup ____, iaitu setahun pemilikan.", ["haul", "sebulan", "seminggu", "sehari"], 0, "Haul bermaksud genap setahun harta dimiliki sebelum zakat dikeluarkan."],
+  ["solat", "match", "Pilih padanan solat fardu dengan waktunya yang BETUL:", ["Zuhur — selepas matahari tergelincir", "Subuh — selepas matahari terbenam", "Maghrib — pada waktu fajar", "Isyak — pada waktu tengah hari"], 0, "Waktu Zuhur bermula selepas matahari tergelincir dari tengah langit."],
+  ["haji", "match", "Pilih padanan istilah haji yang BETUL:", ["Mina — tempat melontar jamrah", "Arafah — tempat tawaf", "Safa — tempat wukuf", "Muzdalifah — tempat saie"], 0, "Mina ialah tempat jemaah haji melontar jamrah."],
+  ["puasa", "order", "Susun perjalanan puasa Ramadan dalam sehari mengikut urutan:", ["Makan sahur", "Berniat puasa sebelum Subuh", "Menahan diri sepanjang siang hari", "Berbuka puasa apabila masuk Maghrib"], -1, "Puasa bermula dengan sahur dan niat sebelum Subuh, menahan diri pada siang hari, dan berbuka ketika Maghrib."],
+  ["haji", "order", "Susun rukun haji mengikut tertib:", ["Niat ihram", "Wukuf di Arafah", "Tawaf", "Saie", "Bercukur atau bergunting"], -1, "Rukun haji dilakukan dengan tertib bermula niat ihram hingga bercukur atau bergunting."],
 ];
 
 const SIRAH: Seed[] = [
@@ -190,6 +229,21 @@ const SIRAH: Seed[] = [
   ["wafat", "mcq", "Nabi Muhammad SAW wafat di kota…", ["Madinah", "Makkah", "Taif", "Tabuk"], 0, "Nabi SAW wafat di Madinah pada tahun 11 Hijrah."],
   ["wafat", "order", "Susun peristiwa akhir hayat Nabi Muhammad SAW mengikut urutan:", ["Nabi SAW menunaikan Haji Wada", "Nabi SAW menyampaikan khutbah terakhir di Arafah", "Nabi SAW kembali ke Madinah", "Nabi SAW wafat di Madinah"], -1, "Haji Wada dan khutbah terakhir berlaku sebelum Baginda kembali ke Madinah dan wafat di sana."],
   ["wafat", "match", "Padankan peristiwa dengan penerangannya yang betul:", ["Haji Wada — haji terakhir Nabi Muhammad SAW", "Haji Wada — peperangan terakhir Nabi SAW", "Fathu Makkah — haji terakhir Nabi SAW", "Hijrah — kewafatan Nabi SAW"], 0, "Haji Wada ialah haji terakhir Nabi SAW pada tahun 10 Hijrah."],
+  ["kelahiran", "mcq", "Nabi Muhammad SAW dilahirkan pada tarikh…", ["12 Rabiulawal Tahun Gajah", "1 Muharam Tahun Gajah", "27 Rejab Tahun Gajah", "10 Zulhijjah Tahun Gajah"], 0, "Nabi SAW dilahirkan pada 12 Rabiulawal Tahun Gajah di Makkah."],
+  ["kelahiran", "mcq", "Semasa remaja, Nabi Muhammad SAW mengikut Abu Talib berniaga ke negeri…", ["Syam", "Yaman", "Parsi", "Habasyah"], 0, "Nabi SAW mengembara ke Syam bersama Abu Talib untuk berniaga."],
+  ["kenabian", "mcq", "Dakwah Nabi Muhammad SAW pada peringkat awal dilakukan secara…", ["sembunyi-sembunyi", "terbuka kepada semua penduduk Makkah", "melalui peperangan", "melalui surat kepada raja-raja"], 0, "Pada peringkat awal, dakwah dilakukan secara sembunyi-sembunyi kepada orang terdekat."],
+  ["kenabian", "mcq", "Tahun Dukacita ('Amul Huzn) ialah tahun wafatnya…", ["Khadijah binti Khuwailid dan Abu Talib", "Abdul Muttalib dan Abdullah", "Hamzah dan Abu Bakar", "Aminah dan Halimah"], 0, "Tahun Dukacita ialah tahun Nabi SAW kehilangan isteri Baginda, Khadijah, dan bapa saudaranya, Abu Talib."],
+  ["hijrah", "mcq", "Pada malam hijrah, sahabat yang tidur di tempat tidur Nabi Muhammad SAW ialah…", ["Ali bin Abi Talib", "Umar bin al-Khattab", "Uthman bin Affan", "Bilal bin Rabah"], 0, "Ali bin Abi Talib tidur di tempat Nabi SAW dan memulangkan barang amanah orang Makkah."],
+  ["hijrah", "mcq", "Piagam Madinah ialah perjanjian yang…", ["menjadi asas perpaduan dan keamanan penduduk Madinah", "memulakan peperangan dengan Makkah", "menamatkan hijrah", "membina Kaabah"], 0, "Piagam Madinah menyatukan penduduk Madinah dan menjadi asas kehidupan bermasyarakat di sana."],
+  ["ghazwah", "mcq", "Bilangan tentera Islam dalam Perang Badar ialah seramai…", ["313 orang", "100 orang", "1000 orang", "3000 orang"], 0, "Tentera Islam dalam Perang Badar seramai 313 orang menentang tentera Quraisy yang lebih ramai."],
+  ["ghazwah", "mcq", "Bapa saudara Nabi Muhammad SAW yang syahid dalam Perang Uhud ialah…", ["Hamzah bin Abdul Muttalib", "Abu Talib", "Abbas bin Abdul Muttalib", "Abu Lahab"], 0, "Hamzah bin Abdul Muttalib syahid dalam Perang Uhud dan digelar penghulu para syuhada."],
+  ["kelahiran", "fill", "Datuk Nabi Muhammad SAW bernama Abdul ____.", ["Muttalib", "Rahman", "Aziz", "Karim"], 0, "Datuk Nabi SAW ialah Abdul Muttalib, penjaga Kaabah di Makkah."],
+  ["kenabian", "fill", "Nabi Muhammad SAW berkahwin dengan ____ ketika Baginda berumur 25 tahun.", ["Khadijah binti Khuwailid", "Aisyah binti Abu Bakar", "Hafsah binti Umar", "Fatimah binti Muhammad"], 0, "Nabi SAW berkahwin dengan Khadijah binti Khuwailid pada usia 25 tahun."],
+  ["wafat", "fill", "Nabi Muhammad SAW wafat ketika berumur ____ tahun.", ["63", "40", "50", "70"], 0, "Nabi SAW wafat di Madinah pada usia 63 tahun, pada tahun 11 Hijrah."],
+  ["ghazwah", "match", "Pilih padanan peperangan dengan tahun berlakunya yang BETUL:", ["Perang Badar — tahun 2 Hijrah", "Perang Uhud — tahun 2 Hijrah", "Perang Khandak — tahun 3 Hijrah", "Perang Badar — tahun 5 Hijrah"], 0, "Perang Badar berlaku pada tahun 2 Hijrah, Uhud pada 3 Hijrah dan Khandak pada 5 Hijrah."],
+  ["hijrah", "match", "Pilih padanan tempat dengan peristiwanya yang BETUL:", ["Quba — masjid pertama dibina dalam Islam", "Gua Hira — tempat Nabi SAW bersembunyi semasa hijrah", "Gua Thur — tempat wahyu pertama diturunkan", "Madinah — tempat Nabi SAW dilahirkan"], 0, "Masjid Quba diasaskan semasa hijrah dan ialah masjid pertama dalam sejarah Islam."],
+  ["kenabian", "order", "Susun peristiwa hidup Nabi Muhammad SAW mengikut urutan:", ["Dilahirkan di Makkah", "Disusukan oleh Halimah as-Sa'diyah", "Berkahwin dengan Khadijah binti Khuwailid", "Menerima wahyu pertama di Gua Hira"], -1, "Nabi SAW dilahirkan di Makkah, disusukan Halimah, berkahwin dengan Khadijah, kemudian menerima wahyu pada usia 40 tahun."],
+  ["ghazwah", "order", "Susun peristiwa berikut mengikut urutan tahun berlakunya:", ["Perang Badar", "Perang Uhud", "Perang Khandak", "Fathu Makkah"], -1, "Badar pada 2 Hijrah, Uhud pada 3 Hijrah, Khandak pada 5 Hijrah dan Fathu Makkah pada 8 Hijrah."],
 ];
 
 const ADAB_FRESH: Seed[] = [
@@ -207,6 +261,21 @@ const ADAB_FRESH: Seed[] = [
   ["adab-kawan", "match", "Padankan akhlak terhadap kawan dengan maksudnya yang betul:", ["Pemaaf — memaafkan kesalahan kawan dan tidak berdendam", "Pemurah — suka mengambil barang kawan", "Jujur — suka menipu kawan", "Amanah — menyebarkan rahsia kawan"], 0, "Pemaaf ialah akhlak yang dipuji Allah. (Surah Ali Imran, ayat 134)"],
   ["adab-alam", "mcq", "Apabila nampak sampah di kawasan sekolah, sikap yang terpuji ialah…", ["kutip dan buang ke dalam tong sampah", "sepak sampah itu", "biarkan sahaja", "pijak sampah itu"], 0, "Menjaga kebersihan alam ialah tanggungjawab kita dan Allah melarang membuat kerosakan di bumi. (Surah Al-A'raf, ayat 56)"],
   ["adab-alam", "mcq", "Sikap yang terpuji terhadap haiwan ialah…", ["beri makan dan air serta tidak menyakitinya", "balik batu ke arahnya", "tarik ekornya", "kurung dalam tempat gelap"], 0, "Berbuat baik kepada haiwan diberi pahala oleh Allah. (Riwayat Bukhari & Muslim)"],
+  ["adab-allah", "mcq", "Apabila kita membuat kesalahan, sikap yang terpuji ialah…", ["segera bertaubat dan memohon ampun kepada Allah", "menyembunyikan kesalahan itu", "menyalahkan kawan", "mengulangi kesalahan itu"], 0, "Allah mengasihi orang yang bertaubat dan memohon ampun atas kesalahannya. (Surah Al-Baqarah, ayat 222)"],
+  ["adab-allah", "mcq", "Ikhlas bermaksud beramal…", ["kerana Allah semata-mata", "kerana mahu dipuji orang", "kerana mengharapkan hadiah", "kerana takut dimarahi kawan"], 0, "Ikhlas ialah melakukan amalan kerana Allah semata-mata, bukan kerana pujian manusia."],
+  ["adab-ibubapa", "mcq", "Selepas solat, amalan terpuji terhadap ibu bapa ialah…", ["mendoakan kesejahteraan dan keampunan untuk mereka", "terus bermain tanpa menoleh", "meminta wang belanja", "tidur sepanjang hari"], 0, "Mendoakan ibu bapa ialah tanda bakti dan kasih sayang anak kepada mereka."],
+  ["adab-ibubapa", "mcq", "Ibu sedang memasak dan kelihatan letih. Apakah sikap yang terpuji?", ["Membantu ibu menyediakan bahan dan membasuh pinggan", "Meminta ibu memasak makanan lain", "Bermain dengan kuat di dapur", "Mengganggu ibu semasa memasak"], 0, "Membantu ibu bapa di rumah ialah bakti yang disayangi Allah."],
+  ["adab-guru", "mcq", "Murid yang menghormati guru akan…", ["mendengar nasihat guru dan tidak melawan kata-katanya", "bercakap kasar dengan guru", "mengejek guru di belakangnya", "mengabaikan arahan guru"], 0, "Menghormati dan mentaati guru dalam perkara baik ialah adab menuntut ilmu."],
+  ["adab-kawan", "mcq", "Kawan kamu terlupa membawa pensel. Sikap yang terpuji ialah…", ["meminjamkan pensel kepadanya", "mengejeknya", "menyembunyikan pensel kamu", "menyuruhnya pulang ke rumah"], 0, "Berkongsi dan membantu kawan yang memerlukan ialah akhlak terpuji."],
+  ["adab-kawan", "mcq", "Sikap terhadap kawan yang dilarang dalam Islam ialah…", ["mengejek dan memanggil kawan dengan gelaran yang buruk", "berkongsi makanan dengan kawan", "menziarahi kawan yang sakit", "membantu kawan yang susah"], 0, "Allah melarang orang beriman mengejek dan memanggil orang lain dengan gelaran yang buruk. (Surah Al-Hujurat, ayat 11)"],
+  ["adab-alam", "mcq", "Sikap terpuji menjaga alam sekitar di sekolah ialah…", ["menanam pokok dan menyiram tanaman", "mematahkan ranting pokok", "membuang sampah ke dalam longkang", "memijak rumput hiasan"], 0, "Menanam dan menjaga pokok ialah amalan yang memberi pahala dan manfaat kepada manusia serta haiwan."],
+  ["adab-allah", "fill", "Apabila melihat keindahan ciptaan Allah, kita mengucapkan ____.", ["Subhanallah", "astaghfirullah sahaja", "alhamdulillah sahaja tanpa kagum", "tidak perlu berkata apa-apa"], 0, "Subhanallah bermaksud Maha Suci Allah, diucapkan apabila kita kagum dengan ciptaan-Nya."],
+  ["adab-ibubapa", "fill", "Redha Allah terletak pada redha ____.", ["ibu bapa", "kawan", "jiran", "guru"], 0, "Nabi SAW menyatakan redha Allah terletak pada redha ibu bapa. (Riwayat Tirmizi)"],
+  ["adab-kawan", "fill", "Senyuman kita kepada kawan ialah ____.", ["sedekah", "dosa", "perbuatan sia-sia", "tanda sombong"], 0, "Nabi SAW menyatakan senyuman kepada saudara kita ialah sedekah. (Riwayat Tirmizi)"],
+  ["adab-ibubapa", "match", "Pilih padanan adab terhadap ibu bapa yang BETUL:", ["Mendengar nasihat ibu bapa — tanda taat dan hormat", "Berkata kasar — tanda taat", "Mengabaikan panggilan ibu — tanda hormat", "Membantah kata ibu bapa — tanda bakti"], 0, "Mendengar dan mengikut nasihat ibu bapa ialah tanda taat dan hormat."],
+  ["adab-alam", "match", "Pilih padanan adab terhadap alam yang BETUL:", ["Menjaga sungai — tidak membuang sampah ke dalamnya", "Menjaga pokok — mematahkan rantingnya", "Menjaga haiwan — menyakitinya", "Menjaga kebersihan — membuang sampah merata-rata"], 0, "Menjaga sungai dengan tidak membuang sampah ialah adab terhadap alam."],
+  ["adab-allah", "order", "Susun langkah bertaubat mengikut tertib:", ["Menyesali kesalahan yang dilakukan", "Berhenti melakukan kesalahan itu", "Berazam tidak mengulanginya lagi", "Memohon ampun kepada Allah"], -1, "Taubat bermula dengan menyesali kesalahan, berhenti melakukannya, berazam tidak mengulanginya, dan memohon ampun kepada Allah."],
+  ["adab-kawan", "order", "Susun adab apabila bertemu kawan mengikut tertib:", ["Memberi salam", "Senyum kepada kawan", "Berjabat tangan dengan sopan", "Bertanya khabar kawan"], -1, "Bertemu kawan dimulakan dengan salam dan senyuman, kemudian berjabat tangan dan bertanya khabar."],
 ];
 
 // Soalan situasi akhlak yang dipetakan ke subjek Adab (topik mengikut kategori sifat)
@@ -341,6 +410,21 @@ const ARAB: Seed[] = [
   ["vocab-nombor", "order", "Susun nombor Arab dari 6 hingga 10:", ["ستة", "سبعة", "ثمانية", "تسعة", "عشرة"], -1, "Nombor 6 hingga 10: sittah, sab'ah, thamaniyah, tis'ah, 'asharah."],
   ["vocab-nombor", "mcq", "Perkataan عشرة bermaksud nombor…", ["10", "9", "8", "7"], 0, "عشرة ('asharah) bermaksud sepuluh."],
   ["vocab-nombor", "mcq", "Perkataan ثلاثة bermaksud nombor…", ["3", "2", "4", "5"], 0, "ثلاثة (thalathah) bermaksud tiga."],
+  ["vocab-badan", "mcq", "Perkataan قلب bermaksud…", ["hati", "kepala", "mata", "telinga"], 0, "قلب (qalb) bermaksud hati."],
+  ["vocab-badan", "mcq", "Perkataan رجل bermaksud…", ["kaki", "tangan", "rambut", "hidung"], 0, "رجل (rijl) bermaksud kaki."],
+  ["vocab-badan", "mcq", "Perkataan فم bermaksud…", ["mulut", "hidung", "mata", "telinga"], 0, "فم (fam) bermaksud mulut."],
+  ["vocab-sekolah", "mcq", "Perkataan فصل bermaksud…", ["kelas", "sekolah", "perpustakaan", "kantin"], 0, "فصل (fasl) bermaksud kelas."],
+  ["vocab-sekolah", "mcq", "Perkataan سبورة bermaksud…", ["papan hitam", "kerusi", "meja", "beg"], 0, "سبورة (saburah) bermaksud papan hitam."],
+  ["vocab-sekolah", "mcq", "Perkataan كرسي bermaksud…", ["kerusi", "buku", "pen", "pintu"], 0, "كرسي (kursi) bermaksud kerusi."],
+  ["vocab-keluarga", "mcq", "Perkataan أخت bermaksud…", ["saudara perempuan", "saudara lelaki", "ibu", "nenek"], 0, "أخت (ukht) bermaksud saudara perempuan."],
+  ["vocab-keluarga", "mcq", "Perkataan ابن bermaksud…", ["anak lelaki", "anak perempuan", "bapa", "datuk"], 0, "ابن (ibn) bermaksud anak lelaki."],
+  ["vocab-badan", "fill", "Perkataan Arab bagi 'gigi' ialah ____.", ["سن", "لسان", "شعر", "عين"], 0, "سن (sinn) bermaksud gigi."],
+  ["vocab-sekolah", "fill", "Perkataan Arab bagi 'pintu' ialah ____.", ["باب", "نافذة", "كرسي", "سبورة"], 0, "باب (bab) bermaksud pintu."],
+  ["vocab-keluarga", "fill", "Perkataan Arab bagi 'emak saudara sebelah ibu' ialah ____.", ["خالة", "عمة", "جدة", "أخت"], 0, "خالة (khalah) bermaksud emak saudara sebelah ibu."],
+  ["vocab-badan", "match", "Pilih padanan perkataan Arab anggota badan yang BETUL:", ["لسان — lidah", "قلب — kaki", "رجل — hati", "فم — hidung"], 0, "لسان (lisan) bermaksud lidah."],
+  ["vocab-sekolah", "match", "Pilih padanan perkataan Arab di sekolah yang BETUL:", ["نافذة — tingkap", "باب — kerusi", "فصل — buku", "سبورة — beg"], 0, "نافذة (nafizah) bermaksud tingkap."],
+  ["vocab-nombor", "order", "Susun nombor Arab dari 11 hingga 15:", ["أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر"], -1, "Nombor 11 hingga 15: ahada 'ashar, ithna 'ashar, thalathata 'ashar, arba'ata 'ashar, khamsata 'ashar."],
+  ["vocab-badan", "order", "Susun anggota badan berikut dari atas ke bawah:", ["رأس", "عين", "أنف", "فم", "رجل"], -1, "Dari atas ke bawah: رأس (kepala), عين (mata), أنف (hidung), فم (mulut), رجل (kaki)."],
 ];
 
 const AMALI: Seed[] = [
@@ -372,6 +456,53 @@ const AMALI: Seed[] = [
   ["rukun-solat", "mcq", "Tuma'ninah dalam solat bermaksud…", ["tenang seketika pada setiap rukun solat", "bergerak dengan cepat", "membaca dengan kuat", "solat tanpa bacaan"], 0, "Tuma'ninah ialah berhenti tenang seketika pada setiap rukun supaya solat sempurna."],
 ];
 
+// ── PCHI (UPKK 08 — penilaian berterusan Jun–Sep) ──────────────────────────
+const PCHI: Seed[] = [
+  ["adab-harian", "mcq", "Sebelum makan, kita disunatkan membaca…", ["Bismillah dan doa makan", "doa tidur", "doa keluar tandas", "surah Al-Fatihah sahaja"], 0, "Kita membaca Bismillah dan doa makan serta makan dengan tangan kanan."],
+  ["adab-harian", "mcq", "Apabila berjumpa guru di koridor sekolah, adab yang baik ialah…", ["berlari tanpa menoleh", "memberi salam dan senyum", "bermain telefon", "bercakap dengan kuat"], 1, "Memberi salam dan senyum ialah adab bertemu orang, dan senyuman itu sedekah. (Riwayat Tirmizi)"],
+  ["adab-harian", "fill", "Sebelum tidur, kita membaca doa dan ayat ______.", ["Al-Kursi", "Al-Fil", "An-Nasr", "Al-Kawthar"], 0, "Ayat Kursi dibaca sebelum tidur sebagai perlindungan Allah sepanjang malam."],
+  ["adab-harian", "mcq", "Apabila bangun tidur, perkara pertama yang kita ucapkan ialah…", ["Alhamdulillah yang menghidupkan kami selepas mematikan kami", "selamat malam", "terima kasih kawan", "Bismillah untuk makan"], 0, "Doa bangun tidur memuji Allah yang menghidupkan kita semula selepas tidur."],
+  ["adab-harian", "match", "Padankan adab masuk tandas yang betul.", ["Masuk dengan kaki kiri dan membaca doa", "Masuk dengan kaki kanan tanpa doa", "Berlari masuk", "Membaca doa makan"], 0, "Adab masuk tandas: masuk dengan kaki kiri, membaca doa, dan keluar dengan kaki kanan."],
+  ["adab-harian", "order", "Susun adab makan mengikut urutan yang baik.", ["Cuci tangan", "Baca Bismillah dan doa makan", "Makan dengan tangan kanan", "Baca doa selepas makan"], -1, "Adab makan: cuci tangan, baca doa, makan dengan tangan kanan, kemudian doa selepas makan."],
+  ["solat-berjemaah", "mcq", "Solat berjemaah lebih utama daripada solat bersendirian sebanyak…", ["5 darjat", "10 darjat", "27 darjat", "100 darjat"], 2, "Solat berjemaah lebih utama 27 darjat daripada solat bersendirian. (Riwayat Bukhari & Muslim)"],
+  ["solat-berjemaah", "mcq", "Semasa solat berjemaah, makmum mesti…", ["mendahului imam", "mengikut pergerakan imam", "bercakap dengan kawan", "solat mengikut masa sendiri"], 1, "Makmum wajib mengikut imam dan tidak mendahului pergerakan imam."],
+  ["solat-berjemaah", "fill", "Orang yang melaungkan azan dipanggil ______.", ["bilal", "imam", "makmum", "khatib"], 0, "Bilal ialah orang yang melaungkan azan memanggil orang solat."],
+  ["solat-berjemaah", "mcq", "Saf solat berjemaah hendaklah…", ["renggang dan bengkok", "lurus dan rapat", "mengikut suka hati", "berdiri di belakang imam jauh-jauh"], 1, "Saf yang lurus dan rapat ialah kesempurnaan solat berjemaah."],
+  ["solat-berjemaah", "match", "Padankan maksud iqamat.", ["Seruan memanggil orang datang ke masjid", "Seruan tanda solat berjemaah akan bermula", "Bacaan dalam solat", "Doa selepas solat"], 1, "Iqamat ialah seruan kedua tanda solat berjemaah akan bermula."],
+  ["puasa-zakat", "mcq", "Puasa Ramadan wajib ke atas orang Islam yang…", ["baligh, berakal dan mampu", "kanak-kanak kecil", "orang yang sakit teruk", "musafir sahaja"], 0, "Puasa Ramadan wajib ke atas orang Islam yang baligh, berakal dan mampu berpuasa."],
+  ["puasa-zakat", "mcq", "Perkara yang membatalkan puasa ialah…", ["tidur", "makan dengan sengaja pada siang hari", "mandi", "berkumur tanpa menelan air"], 1, "Makan atau minum dengan sengaja pada siang hari membatalkan puasa."],
+  ["puasa-zakat", "fill", "Makan sebelum fajar semasa Ramadan dipanggil ______.", ["sahur", "iftar", "moreh", "sahur raya"], 0, "Sahur ialah makan sebelum fajar dan ia sunat serta ada keberkatan."],
+  ["puasa-zakat", "mcq", "Zakat fitrah wajib dikeluarkan sebelum…", ["solat Aidilfitri", "solat Aidiladha", "masuk Ramadan", "tengah malam Syawal"], 0, "Zakat fitrah dikeluarkan sebelum solat Aidilfitri supaya fakir miskin dapat menyambut raya."],
+  ["puasa-zakat", "mcq", "Zakat fitrah dibayar dengan…", ["beras atau makanan asasi (atau nilai wang mengikut ketetapan)", "baju baru", "buah-buahan sahaja", "mainan"], 0, "Zakat fitrah ialah segantang makanan asasi seperti beras, atau nilai wang mengikut ketetapan pihak berkuasa agama."],
+  ["puasa-zakat", "order", "Susun amalan Ramadan mengikut masa.", ["Makan sahur", "Berpuasa pada siang hari", "Berbuka puasa (iftar)", "Solat tarawih"], -1, "Hari Ramadan bermula dengan sahur, berpuasa siang hari, berbuka ketika Maghrib, kemudian solat tarawih."],
+  ["adab-masjid", "mcq", "Apabila masuk masjid, kita melangkah dengan kaki…", ["kiri", "kanan", "mana-mana tanpa doa", "melompat"], 1, "Adab masuk masjid: langkah kaki kanan dan membaca doa masuk masjid."],
+  ["adab-masjid", "mcq", "Selepas masuk masjid, disunatkan solat…", ["tahiyatul masjid dua rakaat", "solat jenazah", "solat gerhana", "solat istikharah"], 0, "Solat tahiyatul masjid dua rakaat disunatkan sebelum duduk di masjid."],
+  ["adab-masjid", "fill", "Keluar dari masjid melangkah dengan kaki ______.", ["kiri", "kanan", "kedua-dua sekali", "tidak kisah"], 0, "Kita keluar masjid dengan kaki kiri dan membaca doa keluar masjid."],
+  ["adab-masjid", "mcq", "Adab di masjid yang betul ialah…", ["bermain dan berlari di saf", "bercakap dengan kuat", "menjaga kebersihan dan tidak mengganggu orang solat", "makan di dalam saf"], 2, "Masjid ialah rumah Allah; kita menjaga kebersihan, ketenangan dan tidak mengganggu jemaah."],
+  ["kebersihan", "mcq", "Kebersihan dalam Islam ialah…", ["tidak penting", "sebahagian daripada iman", "hanya untuk orang kaya", "hanya di masjid"], 1, "Kebersihan ialah sebahagian daripada iman. (Riwayat Muslim)"],
+  ["kebersihan", "mcq", "Selepas menggunakan tandas, kita mesti…", ["terus bermain", "membersihkan diri (istinjak) dan mencuci tangan", "menyentuh makanan", "tidur"], 1, "Istinjak dan mencuci tangan menjaga kebersihan diri dan kesihatan."],
+  ["kebersihan", "fill", "Kita menggosok gigi dengan ______ untuk menjaga kebersihan mulut.", ["berus gigi dan ubat gigi", "kain kering", "air sahaja tanpa gosok", "sabun mandi"], 0, "Menggosok gigi dengan berus dan ubat gigi (atau siwak) menjaga kebersihan mulut."],
+  ["kebersihan", "order", "Susun langkah mencuci tangan yang betul.", ["Basahkan tangan", "Letak sabun dan gosok tapak serta celah jari", "Bilas dengan air bersih", "Lap tangan hingga kering"], -1, "Cuci tangan dengan sabun, gosok semua bahagian, bilas dan keringkan."],
+  ["tolong-menolong", "mcq", "Kawan kamu terjatuh di padang sekolah. Tindakan yang terpuji ialah…", ["ketawa", "membantu dia bangun dan bertanya khabar", "terus berlari", "mengambil gambarnya"], 1, "Tolong-menolong dalam kebaikan ialah perintah Allah. (Surah Al-Ma'idah, ayat 2)"],
+  ["tolong-menolong", "mcq", "Jiran kamu seorang nenek yang membawa beg pasar yang berat. Kamu patut…", ["membiarkannya", "menawarkan bantuan mengangkat beg", "meminta upah dahulu", "menyembunyikan begnya"], 1, "Membantu orang tua ialah akhlak terpuji dan disayangi Allah."],
+  ["tolong-menolong", "match", "Padankan perbuatan tolong-menolong di rumah.", ["Membantu ibu membasuh pinggan", "Membiarkan adik menangis", "Membuang sampah merata-rata", "Merampas mainan adik"], 0, "Membantu ibu bapa di rumah ialah tolong-menolong yang dituntut dalam Islam."],
+  ["tolong-menolong", "fill", "Allah menyuruh kita tolong-menolong dalam ______ dan takwa.", ["kebaikan", "kejahatan", "permusuhan", "kemalasan"], 0, "Allah menyuruh tolong-menolong dalam kebaikan dan takwa. (Surah Al-Ma'idah, ayat 2)"],
+];
+
+// ── Khat (UPKK 05 Jawi dan Khat) ───────────────────────────────────────────
+const KHAT: Seed[] = [
+  ["khat", "mcq", "Khat yang paling sesuai untuk tulisan harian dan catatan pantas ialah khat…", ["Riq'ah", "Thuluth", "Diwani", "Kufi"], 0, "Khat Riq'ah ialah tulisan harian yang ringkas dan pantas ditulis."],
+  ["khat", "mcq", "Khat yang besar, berhias dan sering digunakan pada kubah serta dinding masjid ialah khat…", ["Riq'ah", "Thuluth", "Naskh", "Diwani"], 1, "Khat Thuluth ialah khat hiasan yang besar dan indah, sering pada kubah dan dinding masjid."],
+  ["khat", "mcq", "Khat yang jelas dan mudah dibaca, digunakan untuk menulis mushaf al-Quran ialah khat…", ["Diwani", "Thuluth", "Naskh", "Riq'ah"], 2, "Khat Naskh jelas dan mudah dibaca, digunakan untuk penyalinan mushaf al-Quran."],
+  ["khat", "mcq", "Khat Diwani berasal dari istana pemerintahan…", ["Abbasiyah di Baghdad", "Uthmaniyah (Turki)", "Andalusia", "Mamluk di Mesir"], 1, "Khat Diwani berkembang di istana Uthmaniyah untuk dokumen rasmi diraja."],
+  ["khat", "fill", "Khat ______ mempunyai huruf yang melengkung dan bertindih dengan hiasan yang rumit.", ["Diwani", "Riq'ah", "Naskh", "Kufi"], 0, "Khat Diwani terkenal dengan lengkungan dan hiasan yang rumit serta bertindih."],
+  ["khat", "match", "Padankan khat Thuluth dengan ciri-cirinya.", ["Huruf tegak besar dan berhias", "Tulisan catatan harian yang ringkas", "Huruf bersegi dan geometri", "Tulisan istana yang melengkung"], 0, "Thuluth: huruf tegak, besar dan berhias."],
+  ["khat", "mcq", "Khat Kufi dikenali dengan bentuk huruf yang…", ["melengkung lembut", "bersegi dan geometri", "sangat kecil", "condong ke kanan"], 1, "Khat Kufi berbentuk bersegi dan geometri, antara khat tertua."],
+  ["khat", "order", "Susun khat daripada yang paling ringkas untuk tulisan harian kepada yang paling berhias.", ["Riq'ah", "Naskh", "Thuluth", "Diwani"], -1, "Riq'ah paling ringkas untuk harian, Naskh jelas untuk bacaan, Thuluth dan Diwani lebih berhias."],
+  ["ejaan", "mcq", "Ejaan Jawi yang betul bagi perkataan \"sekolah\" ialah…", ["سكوله", "سكولاه", "سيكوله", "سكولهة"], 0, "\"Sekolah\" dieja سكوله dalam Jawi."],
+  ["baca-tulis", "fill", "Perkataan \"مدرسة\" dalam tulisan Jawi bermaksud ______.", ["madrasah (sekolah agama)", "masjid", "pasar", "perpustakaan"], 0, "مدرسة dibaca \"madrasah\", iaitu sekolah agama."],
+];
+
 export const UPKK_QUESTIONS: UpkkQuestion[] = [
   ...expand("quran", QURAN),
   ...expand("aqidah", AQIDAH),
@@ -380,9 +511,14 @@ export const UPKK_QUESTIONS: UpkkQuestion[] = [
   ...expand("adab", ADAB_FRESH),
   ...ADAB_MAPPED,
   ...expand("jawi", JAWI_FRESH),
+  ...KHAT.map(([topic, kind, prompt, opts, answer, explain], i): UpkkQuestion => {
+    const base = { id: `jawi-khat-${i + 1}`, subject: "jawi" as UpkkSubjectId, topic, kind, prompt, explain };
+    return kind === "order" ? { ...base, items: [...opts] } : { ...base, options: [...opts], answer };
+  }),
   ...JAWI_TRAIT_QS,
   ...expand("arab", ARAB),
   ...expand("amali", AMALI),
+  ...expand("pchi", PCHI),
 ];
 
 export function upkkQuestionsFor(subject: UpkkSubjectId, topic?: string): UpkkQuestion[] {
@@ -434,4 +570,101 @@ export const UPKK_COUNTS: Record<UpkkSubjectId, number> = {
   jawi: UPKK_QUESTIONS.filter((q) => q.subject === "jawi").length,
   arab: UPKK_QUESTIONS.filter((q) => q.subject === "arab").length,
   amali: UPKK_QUESTIONS.filter((q) => q.subject === "amali").length,
+  pchi: UPKK_QUESTIONS.filter((q) => q.subject === "pchi").length,
 };
+
+// ── Kertas bertulis UPKK (format JAKIM: 75 minit, 70 markah, Bahagian A–D) ──
+export const WRITTEN_SUBJECTS: UpkkSubjectId[] = ["aqidah", "adab", "sirah", "ibadah", "jawi", "arab"];
+
+export interface PaperItem {
+  section: "A" | "B" | "C" | "D";
+  kind: "two" | "betulsalah" | "mcq" | "fill" | "match" | "order" | "short";
+  subject: UpkkSubjectId;
+  topic: string;
+  prompt: string;
+  options?: string[];
+  answer?: number;
+  items?: string[];
+  skema?: string;
+  marks: number;
+}
+
+export function gradeBand(pct: number): { grade: string; pass: boolean } {
+  if (pct >= 80) return { grade: "A", pass: true };
+  if (pct >= 65) return { grade: "B", pass: true };
+  if (pct >= 50) return { grade: "C", pass: true };
+  if (pct >= 40) return { grade: "D", pass: false };
+  return { grade: "E", pass: false };
+}
+
+export function buildUpkkPaper(subject: UpkkSubjectId, seed: number): PaperItem[] {
+  const pool = seededShuffle(upkkQuestionsFor(subject), seed);
+  const mcqs = pool.filter((q) => q.kind === "mcq" && q.options && q.answer !== undefined);
+  const fills = pool.filter((q) => q.kind === "fill" && q.options && q.answer !== undefined);
+  const matches = pool.filter((q) => q.kind === "match" && q.options && q.answer !== undefined);
+  const orders = pool.filter((q) => q.kind === "order" && q.items);
+  const items: PaperItem[] = [];
+  const usedPrompts = new Set<string>();
+  const take = (list: UpkkQuestion[], n: number, allowReuse = false): UpkkQuestion[] => {
+    const out: UpkkQuestion[] = [];
+    for (const q of list) {
+      if (out.length >= n) break;
+      if (!allowReuse && usedPrompts.has(q.prompt)) continue;
+      out.push(q);
+      if (!allowReuse) usedPrompts.add(q.prompt);
+    }
+    return out;
+  };
+  // Bahagian A (10 markah): 5 pilih 1-dari-2 + 5 Betul/Salah, 1 markah setiap satu
+  const aSrc = take(mcqs, 10);
+  aSrc.slice(0, 5).forEach((q, i) => {
+    const correct = q.options![q.answer!];
+    const wrong = q.options!.find((_, j) => j !== q.answer) ?? "";
+    const opts = seededShuffle([correct, wrong], seed + i * 17);
+    items.push({ section: "A", kind: "two", subject, topic: q.topic, prompt: q.prompt, options: opts, answer: opts.indexOf(correct), marks: 1 });
+  });
+  aSrc.slice(5, 10).forEach((q, i) => {
+    const isTrue = i % 2 === 0;
+    const opt = isTrue ? q.options![q.answer!] : (q.options!.find((_, j) => j !== q.answer) ?? "");
+    const stem = q.prompt.replace(/…$/, "").replace(/\?$/, "");
+    items.push({
+      section: "A",
+      kind: "betulsalah",
+      subject,
+      topic: q.topic,
+      prompt: `Betul atau Salah: ${stem} ${opt}.`,
+      options: ["Betul", "Salah"],
+      answer: isTrue ? 0 : 1,
+      marks: 1,
+    });
+  });
+  // Bahagian B (10 markah): 10 MCQ 4 pilihan
+  take([...mcqs, ...fills, ...matches], 10).forEach((q) => {
+    items.push({ section: "B", kind: "mcq", subject, topic: q.topic, prompt: q.prompt, options: q.options, answer: q.answer, marks: 1 });
+  });
+  // Bahagian C (30 markah): 15 soalan × 2 markah (isi tempat kosong / padanan / susun)
+  const cPool = [...fills, ...matches, ...orders, ...mcqs];
+  take(cPool, 15).forEach((q) => {
+    if (q.kind === "order") {
+      items.push({ section: "C", kind: "order", subject, topic: q.topic, prompt: q.prompt, items: q.items, marks: 2 });
+    } else {
+      items.push({ section: "C", kind: q.kind === "fill" ? "fill" : q.kind === "match" ? "match" : "fill", subject, topic: q.topic, prompt: q.prompt, options: q.options, answer: q.answer, marks: 2 });
+    }
+  });
+  // Bahagian D (20 markah): 10 jawapan pendek, 2 markah — semak sendiri dengan skema.
+  // Bank soalan terhad: D menggunakan semula batang soalan sebagai tugasan
+  // menulis jawapan sendiri (kemahiran berbeza daripada memilih jawapan).
+  const dPool = take([...mcqs, ...fills], 10, true);
+  dPool.forEach((q) => {
+    items.push({
+      section: "D",
+      kind: "short",
+      subject,
+      topic: q.topic,
+      prompt: q.prompt.replace(/…$/, "…"),
+      skema: `Jawapan: ${q.options?.[q.answer ?? 0] ?? ""}. ${q.explain}`,
+      marks: 2,
+    });
+  });
+  return items;
+}

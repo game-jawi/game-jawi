@@ -301,6 +301,29 @@ export interface Dict {
   laporanHafazan: string;
   laporanSim: string;
   backBtn: string;
+  simPaperPick: string;
+  simPaperDesc: string;
+  simSection: (s: string) => string;
+  simMarks: (m: number, t: number) => string;
+  simGrade: (g: string) => string;
+  simWriteAnswer: string;
+  simShowSkema: string;
+  simSkema: string;
+  simSelfMark: string;
+  simMark0: string;
+  simMark1: string;
+  simMark2: string;
+  simSubmit: string;
+  simAnswered: (a: number, t: number) => string;
+  jawiMode: string;
+  jawiModeDesc: string;
+  laporanCountdown: string;
+  laporanCountdownDays: (d: number) => string;
+  laporanCalendar: string;
+  calPchi: string;
+  calQuran: string;
+  calWritten: string;
+  calNote: string;
 }
 
 const ms: Dict = {
@@ -538,7 +561,7 @@ const ms: Dict = {
   latihModeLatihan: "Latihan",
   latihModeLatihanDesc: "Tanpa masa · penerangan terus · boleh cuba lagi",
   latihModeSim: "Simulasi UPKK",
-  latihModeSimDesc: "40 soalan · 60 minit · semua subjek · lulus 70%",
+  latihModeSimDesc: "Kertas bertulis sebenar: 75 minit · 70 markah · Bahagian A–D",
   latihAllTopics: "Semua topik",
   latihQuestions: (n) => `${n} soalan`,
   latihStart: "Mula",
@@ -610,6 +633,29 @@ const ms: Dict = {
   laporanHafazan: "Hafazan",
   laporanSim: "Simulasi UPKK",
   backBtn: "Kembali",
+  simPaperPick: "Pilih kertas bertulis",
+  simPaperDesc: "Format JAKIM: 75 minit · 70 markah · Bahagian A (10) · B (10) · C (30) · D (20). Gred: A ≥80% · B ≥65% · C ≥50% · D ≥40% · E <40%. Lulus = C ke atas.",
+  simSection: (s) => `Bahagian ${s}`,
+  simMarks: (m, t) => `${m} / ${t} markah`,
+  simGrade: (g) => `Gred ${g}`,
+  simWriteAnswer: "Tulis jawapan kamu di sini (dalam Jawi seperti peperiksaan sebenar, atau Rumi untuk latihan)",
+  simShowSkema: "Tunjuk Skema Jawapan",
+  simSkema: "Skema jawapan",
+  simSelfMark: "Tanda markah kamu sendiri dengan jujur:",
+  simMark0: "0 — salah / tiada jawapan",
+  simMark1: "1 — sebahagian betul",
+  simMark2: "2 — betul dan lengkap",
+  simSubmit: "Hantar Kertas",
+  simAnswered: (a, t) => `${a} / ${t} dijawab`,
+  jawiMode: "Mod Jawab Jawi",
+  jawiModeDesc: "Soalan dan pilihan dipaparkan dalam tulisan Jawi — seperti kertas UPKK sebenar.",
+  laporanCountdown: "Kiraan Detik UPKK",
+  laporanCountdownDays: (d) => `${d} hari lagi ke kertas bertulis UPKK (anggaran)`,
+  laporanCalendar: "Kalendar Komponen UPKK",
+  calPchi: "PCHI & Amali Solat (berterusan): Jun – Sep",
+  calQuran: "Al-Quran — bacaan (UPKK 01): Sep – Okt",
+  calWritten: "Kertas bertulis (Akidah, Sirah, Adab, Jawi & Khat, Bahasa Arab, Ibadah): awal Nov",
+  calNote: "Tarikh anggaran mengikut corak jadual JAKIM (kertas bertulis 2026: 2–5 Nov 2026). Semak jadual rasmi JAKIM untuk tarikh tepat.",
 };
 
 const en: Dict = {
@@ -845,7 +891,7 @@ const en: Dict = {
   latihModeLatihan: "Practice",
   latihModeLatihanDesc: "No timer · instant explanations · retry gently",
   latihModeSim: "UPKK Simulation",
-  latihModeSimDesc: "40 questions · 60 minutes · all subjects · pass 70%",
+  latihModeSimDesc: "Real written paper: 75 minutes · 70 marks · Sections A–D",
   latihAllTopics: "All topics",
   latihQuestions: (n) => `${n} questions`,
   latihStart: "Start",
@@ -917,6 +963,29 @@ const en: Dict = {
   laporanHafazan: "Memorisation",
   laporanSim: "UPKK Simulation",
   backBtn: "Back",
+  simPaperPick: "Choose a written paper",
+  simPaperDesc: "JAKIM format: 75 minutes · 70 marks · Section A (10) · B (10) · C (30) · D (20). Grades: A ≥80% · B ≥65% · C ≥50% · D ≥40% · E <40%. Pass = C and above.",
+  simSection: (s) => `Section ${s}`,
+  simMarks: (m, t) => `${m} / ${t} marks`,
+  simGrade: (g) => `Grade ${g}`,
+  simWriteAnswer: "Write your answer here (in Jawi like the real exam, or Rumi for practice)",
+  simShowSkema: "Show Marking Scheme",
+  simSkema: "Marking scheme",
+  simSelfMark: "Mark yourself honestly:",
+  simMark0: "0 — wrong / no answer",
+  simMark1: "1 — partly correct",
+  simMark2: "2 — correct and complete",
+  simSubmit: "Submit Paper",
+  simAnswered: (a, t) => `${a} / ${t} answered`,
+  jawiMode: "Answer in Jawi Mode",
+  jawiModeDesc: "Questions and options shown in Jawi script — like the real UPKK paper.",
+  laporanCountdown: "UPKK Countdown",
+  laporanCountdownDays: (d) => `${d} days to the UPKK written papers (estimated)`,
+  laporanCalendar: "UPKK Component Calendar",
+  calPchi: "PCHI & Practical Prayer (continuous): Jun – Sep",
+  calQuran: "Quran — recitation (UPKK 01): Sep – Oct",
+  calWritten: "Written papers (Creed, Biography, Manners, Jawi & Khat, Arabic, Worship): early Nov",
+  calNote: "Estimated dates following the JAKIM schedule pattern (2026 written papers: 2–5 Nov 2026). Check the official JAKIM schedule for exact dates.",
 };
 
 const jw: Dict = {
@@ -1151,7 +1220,7 @@ const jw: Dict = {
   latihModeLatihan: "لاتيهن",
   latihModeLatihanDesc: "تنڤا ماسا · ڤنرڠن تروس · بوليه چوبا لاݢي",
   latihModeSim: "سيمولاسي UPKK",
-  latihModeSimDesc: "40 سوءالن · 60 مينيت · سموا سوبجيک · لولوس 70%",
+  latihModeSimDesc: "کرتس برتوليس سبنر: 75 مينيت · 70 مرکه · بهاݢين A–D",
   latihAllTopics: "سموا توڤيق",
   latihQuestions: (n) => `${n} سوءالن`,
   latihStart: "مولا",
@@ -1223,6 +1292,29 @@ const jw: Dict = {
   laporanHafazan: "حفظن",
   laporanSim: "سيمولاسي UPKK",
   backBtn: "کمبالي",
+  simPaperPick: "ڤيليه کرتس برتوليس",
+  simPaperDesc: "فورمت JAKIM: 75 مينيت · 70 مرکه · بهاݢين A (10) · B (10) · C (30) · D (20). ݢريد: A ≥80% · B ≥65% · C ≥50% · D ≥40% · E <40%.",
+  simSection: (s) => `بهاݢين ${s}`,
+  simMarks: (m, t) => `${m} / ${t} مرکه`,
+  simGrade: (g) => `ݢريد ${g}`,
+  simWriteAnswer: "توليس جاوڤن کامو دسيني",
+  simShowSkema: "تونجوق سکيما جاوڤن",
+  simSkema: "سکيما جاوڤن",
+  simSelfMark: "تندا مرکه کامو سنديري دڠن جوجور:",
+  simMark0: "0 — ساله",
+  simMark1: "1 — سبهاݢين بتول",
+  simMark2: "2 — بتول دان لڠکڤ",
+  simSubmit: "هنتر کرتس",
+  simAnswered: (a, t) => `${a} / ${t} دجاوب`,
+  jawiMode: "مود جاوب جاوي",
+  jawiModeDesc: "سوءالن دان ڤيليهن دڤاڤرکن دالم توليسن جاوي.",
+  laporanCountdown: "کيرأن دتيق UPKK",
+  laporanCountdownDays: (d) => `${d} هاري لاݢي ک کرتس برتوليس UPKK (اڠݢرن)`,
+  laporanCalendar: "کاليندر کومڤونن UPKK",
+  calPchi: "PCHI & عملي صلاة: جون – سيڤتيمبر",
+  calQuran: "القرءان — باچأن: سيڤتيمبر – اوکتوبر",
+  calWritten: "کرتس برتوليس: اول نوۏيمبر",
+  calNote: "تاريخ اڠݢرن مڠيکوت چورق جدوال JAKIM (2026: 2–5 نوۏيمبر 2026).",
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };
