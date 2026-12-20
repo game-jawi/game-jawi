@@ -21,7 +21,7 @@
   "name": "game-jawi",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png dist/ && printf 'upkk.cloud' > dist/CNAME",
+    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png landing/icon-maskable-512.png landing/og-image.jpg dist/ && printf 'upkk.cloud' > dist/CNAME",
     "dev": "vite",
     "preview": "vite preview"
   },
