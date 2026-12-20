@@ -27,6 +27,35 @@ export interface TiruProgress {
   garisan: number;
 }
 
+export interface TopicStat {
+  correct: number;
+  total: number;
+}
+
+export interface UpkkProgress {
+  subjects: Record<string, TopicStat>;
+  topics: Record<string, TopicStat>; // kunci: "<subject>/<topic>"
+  latihanPlays: number;
+  simBest: number | null;
+  simPlays: number;
+  simPass: number;
+}
+
+export type HafazanStatus = "belum" | "sedang" | "hafal";
+
+export interface HafazanProgress {
+  surah: Record<string, { status: HafazanStatus; repeats: number; best: number }>;
+  doa: Record<string, { status: HafazanStatus; repeats: number }>;
+}
+
+export interface SessionLog {
+  date: string; // ISO yyyy-mm-dd
+  mode: string;
+  subject?: string;
+  correct: number;
+  total: number;
+}
+
 export interface Progress {
   coins: number;
   stars: Record<string, number>;
@@ -37,6 +66,9 @@ export interface Progress {
   lang: "ms" | "en" | "jw";
   akhlak: AkhlakProgress;
   tiru: Record<string, TiruProgress>;
+  upkk: UpkkProgress;
+  hafazan: HafazanProgress;
+  sessions: SessionLog[];
 }
 
 export interface Session {
@@ -76,6 +108,9 @@ const freshProgress = (): Progress => ({
   lang: "ms",
   akhlak: freshAkhlak(),
   tiru: {},
+  upkk: { subjects: {}, topics: {}, latihanPlays: 0, simBest: null, simPlays: 0, simPass: 0 },
+  hafazan: { surah: {}, doa: {} },
+  sessions: [],
 });
 
 // Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
@@ -89,6 +124,12 @@ function normalizeProgress(p: Partial<Progress> | undefined): Progress {
     avatar: { ...base.avatar, ...(p.avatar ?? {}) },
     akhlak: { ...freshAkhlak(), ...(p.akhlak ?? {}) },
     tiru: p.tiru ?? {},
+    upkk: { ...base.upkk, ...(p.upkk ?? {}) },
+    hafazan: {
+      surah: p.hafazan?.surah ?? {},
+      doa: p.hafazan?.doa ?? {},
+    },
+    sessions: Array.isArray(p.sessions) ? p.sessions.slice(-200) : [],
   };
 }
 

@@ -30,6 +30,7 @@ type AkhlakQuestion,
 type AkhlakTrait,
 } from "./akhlak-data";
 import { TIRU_GROUPS, TIRU_ITEMS, type TiruGroup, type TiruItem } from "./tiru-data";
+import { LatihView, HafazanView, AmaliView, TajwidView, LaporanView } from "./upkk-views";
 
 // Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
 const FIELDS = {
@@ -1142,7 +1143,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "masjid" | "akhlak" | "tiru" | "kedai" | "huruf" | "silibus";
+type View = "peta" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "laporan" | "kedai" | "huruf" | "silibus";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1155,6 +1156,7 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [booted, setBooted] = useState(false);
   const [view, setView] = useState<View>("peta");
+  const [latihJump, setLatihJump] = useState<{ subject: string; topic: string } | null>(null);
   const [playing, setPlaying] = useState<Playing>(null);
   const [result, setResult] = useState<ResultState>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -1474,6 +1476,11 @@ export function App() {
             ["masjid", t.navMasjid],
             ["akhlak", t.navAkhlak],
             ["tiru", t.navTiru],
+            ["latih", t.navLatih],
+            ["hafazan", t.navHafazan],
+            ["amali", t.navAmali],
+            ["tajwid", t.navTajwid],
+            ["laporan", t.navLaporan],
             ["kedai", t.navKedai],
             ["huruf", t.navHuruf],
             ["silibus", t.navSilibus],
@@ -1512,6 +1519,24 @@ export function App() {
         {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
         {view === "akhlak" && <AkhlakView progress={progress} persist={persist} lang={lang} />}
         {view === "tiru" && <TiruView progress={progress} persist={persist} lang={lang} />}
+        {view === "latih" && (
+          <LatihView progress={progress} persist={persist} lang={lang} initialSubject={latihJump?.subject} initialTopic={latihJump?.topic} />
+        )}
+        {view === "hafazan" && <HafazanView progress={progress} persist={persist} lang={lang} />}
+        {view === "amali" && <AmaliView progress={progress} persist={persist} lang={lang} />}
+        {view === "tajwid" && <TajwidView progress={progress} persist={persist} lang={lang} />}
+        {view === "laporan" && (
+          <LaporanView
+            progress={progress}
+            lang={lang}
+            playerName={session.displayName}
+            starsTotal={starsTotal}
+            onJumpTopic={(subject, topic) => {
+              setLatihJump({ subject, topic });
+              setView("latih");
+            }}
+          />
+        )}
         {view === "kedai" && <ShopView progress={progress} persist={persist} lang={lang} />}
         {view === "huruf" && <HurufView lang={lang} />}
         {view === "silibus" && <SilibusView lang={lang} />}

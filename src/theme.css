@@ -504,3 +504,10 @@
     min-height: 2.25rem;
   }
 }
+
+/* Cetakan Laporan Ibu Bapa: hanya kawasan laporan dicetak. */
+@media print {
+  header, nav, .print\:hidden { display: none !important; }
+  body { background: #fff !important; }
+  .print-area { color: #000; }
+}

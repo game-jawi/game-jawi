@@ -51,6 +51,11 @@ export interface Dict {
   navMasjid: string;
   navAkhlak: string;
   navTiru: string;
+  navLatih: string;
+  navHafazan: string;
+  navAmali: string;
+  navTajwid: string;
+  navLaporan: string;
   saveError: string;
   avatarAria: string;
   // Quiz
@@ -217,6 +222,85 @@ export interface Dict {
   tiruPraise0: string;
   tiruMascotIntro: string;
   tiruCanvasAria: (label: string) => string;
+  // v1.2.0 — Latih Tubi, Hafazan, Amali, Tajwid, Laporan
+  latihTitle: string;
+  latihIntro: string;
+  latihPickSubject: string;
+  latihModeLatihan: string;
+  latihModeLatihanDesc: string;
+  latihModeSim: string;
+  latihModeSimDesc: string;
+  latihAllTopics: string;
+  latihQuestions: (n: number) => string;
+  latihStart: string;
+  latihDone: string;
+  latihScore: (c: number, t: number, pct: number) => string;
+  simPass: string;
+  simFail: string;
+  simBest: (n: number) => string;
+  simTimeUp: string;
+  orderHint: string;
+  orderCheck: string;
+  orderClear: string;
+  hafazanTitle: string;
+  hafazanIntro: string;
+  hafazanSurah: string;
+  hafazanDoa: string;
+  hafazanDengar: string;
+  hafazanLengkap: string;
+  hafazanSusun: string;
+  hafazanSemak: string;
+  hafazanListen: string;
+  hafazanRepeat: (n: number) => string;
+  hafazanRepeatBtn: string;
+  hafazanHideWord: string;
+  hafazanHideHalf: string;
+  hafazanHideFull: string;
+  hafazanNextAyat: string;
+  hafazanReveal: string;
+  hafazanMarkHafal: string;
+  hafazanMarkSedang: string;
+  statusBelum: string;
+  statusSedang: string;
+  statusHafal: string;
+  hafazanAyatOf: (i: number, n: number) => string;
+  hafazanDoneLine: (h: number, t: number) => string;
+  amaliTitle: string;
+  amaliIntro: string;
+  amaliWudhu: string;
+  amaliRukun: string;
+  amaliBacaan: string;
+  amaliBetul: string;
+  amaliSort: string;
+  amaliRukunWudhu: string;
+  amaliSunatWudhu: string;
+  amaliBatalWudhu: string;
+  amaliSyaratSah: string;
+  amaliBatalSolat: string;
+  tajwidTitle: string;
+  tajwidIntro: string;
+  tajwidMakhraj: string;
+  tajwidNun: string;
+  tajwidMad: string;
+  tajwidQalqalah: string;
+  tajwidLetters: string;
+  tajwidHow: string;
+  laporanTitle: string;
+  laporanIntro: string;
+  laporanMastery: string;
+  laporanWeak: string;
+  laporanNoWeak: string;
+  laporanRepeatTopic: string;
+  laporanSessions: string;
+  laporanWeek: (n: number) => string;
+  laporanStars: string;
+  laporanPrint: string;
+  laporanCopy: string;
+  laporanCopied: string;
+  laporanNoData: string;
+  laporanHafazan: string;
+  laporanSim: string;
+  backBtn: string;
 }
 
 const ms: Dict = {
@@ -259,6 +343,11 @@ const ms: Dict = {
   navMasjid: "Masjid",
   navAkhlak: "Akhlak",
   navTiru: "Tiru Jawi",
+  navLatih: "Latih Tubi",
+  navHafazan: "Hafazan",
+  navAmali: "Amali Solat",
+  navTajwid: "Tajwid",
+  navLaporan: "Laporan",
   saveError: "Progress gagal disimpan ke akaun. Semak internet dan cuba main semula.",
   avatarAria: "Avatar pemain",
   quit: "✕ Keluar",
@@ -443,6 +532,84 @@ const ms: Dict = {
   tiruPraise0: "Tidak mengapa — cuba lagi perlahan-lahan, kamu boleh!",
   tiruMascotIntro: "Jom menulis Jawi! Sambung titik 1, 2, 3 dengan jari kamu. Perlahan-lahan ya.",
   tiruCanvasAria: (label) => `Kanvas menulis ${label}`,
+  latihTitle: "Latih Tubi UPKK",
+  latihIntro: "Berlatih ikut subjek UPKK. Mod Latihan santai tanpa masa — baca penerangan setiap soalan. Mod Simulasi macam peperiksaan sebenar: 60 minit, semua subjek bercampur, lulus 70%.",
+  latihPickSubject: "Pilih subjek",
+  latihModeLatihan: "Latihan",
+  latihModeLatihanDesc: "Tanpa masa · penerangan terus · boleh cuba lagi",
+  latihModeSim: "Simulasi UPKK",
+  latihModeSimDesc: "40 soalan · 60 minit · semua subjek · lulus 70%",
+  latihAllTopics: "Semua topik",
+  latihQuestions: (n) => `${n} soalan`,
+  latihStart: "Mula",
+  latihDone: "Latihan siap!",
+  latihScore: (c, t, pct) => `${c} daripada ${t} betul (${pct}%)`,
+  simPass: "Tahniah — LULUS! Kamu bersedia untuk UPKK.",
+  simFail: "Belum lulus — semak topik lemah di Laporan dan berlatih lagi. Kamu boleh!",
+  simBest: (n) => `Markah simulasi terbaik: ${n}%`,
+  simTimeUp: "Masa tamat!",
+  orderHint: "Tekan kad mengikut urutan yang betul.",
+  orderCheck: "Semak Urutan",
+  orderClear: "Padam",
+  hafazanTitle: "Hafazan Surah & Doa",
+  hafazanIntro: "Hafal surah lazim dan doa harian sedikit demi sedikit. Dengar, ikut, lengkapkan ayat, susun ayat, kemudian semak hafazan kamu.",
+  hafazanSurah: "Surah Lazim",
+  hafazanDoa: "Doa Harian",
+  hafazanDengar: "Dengar & Ikut",
+  hafazanLengkap: "Lengkapkan Ayat",
+  hafazanSusun: "Susun Ayat",
+  hafazanSemak: "Semak Hafazan",
+  hafazanListen: "Dengar",
+  hafazanRepeat: (n) => `Ulang: ${n} kali`,
+  hafazanRepeatBtn: "Saya dah ulang",
+  hafazanHideWord: "Sembunyi perkataan akhir",
+  hafazanHideHalf: "Sembunyi separuh ayat",
+  hafazanHideFull: "Sembunyi ayat penuh",
+  hafazanNextAyat: "Ayat seterusnya ialah?",
+  hafazanReveal: "Tunjuk jawapan",
+  hafazanMarkHafal: "Saya dah hafal ✓",
+  hafazanMarkSedang: "Sedang menghafal",
+  statusBelum: "Belum mula",
+  statusSedang: "Sedang hafal",
+  statusHafal: "Hafal ✓",
+  hafazanAyatOf: (i, n) => `Ayat ${i} daripada ${n}`,
+  hafazanDoneLine: (h, t) => `${h} daripada ${t} surah telah hafal`,
+  amaliTitle: "Amali Solat",
+  amaliIntro: "Belajar wudhu dan solat langkah demi langkah: susun tertib, kenal rukun dan sunat, baca bacaan solat, dan betulkan kesilapan.",
+  amaliWudhu: "Tertib Wudhu",
+  amaliRukun: "Rukun Solat 13",
+  amaliBacaan: "Bacaan Solat",
+  amaliBetul: "Betulkan Kesilapan",
+  amaliSort: "Rukun, Sunat & Batal",
+  amaliRukunWudhu: "Rukun Wudhu (6)",
+  amaliSunatWudhu: "Sunat Wudhu",
+  amaliBatalWudhu: "Perkara Membatalkan Wudhu",
+  amaliSyaratSah: "Syarat Sah Solat",
+  amaliBatalSolat: "Perkara Membatalkan Solat",
+  tajwidTitle: "Tajwid",
+  tajwidIntro: "Belajar menyebut huruf al-Quran dengan betul: tempat keluar huruf (makhraj), hukum nun sakinah, mad, qalqalah dan tanda waqaf.",
+  tajwidMakhraj: "Makhraj Huruf",
+  tajwidNun: "Nun Sakinah & Tanwin",
+  tajwidMad: "Mad",
+  tajwidQalqalah: "Qalqalah & Waqaf",
+  tajwidLetters: "Huruf",
+  tajwidHow: "Cara baca",
+  laporanTitle: "Laporan Ibu Bapa",
+  laporanIntro: "Ringkasan kemajuan anak dalam semua mod permainan. Topik di bawah 60% disenaraikan supaya ulangkaji boleh tertumpu.",
+  laporanMastery: "Penguasaan Mengikut Subjek",
+  laporanWeak: "Topik Perlu Ulangkaji (bawah 60%)",
+  laporanNoWeak: "Tiada topik lemah setakat ini — tahniah!",
+  laporanRepeatTopic: "Ulang topik ini",
+  laporanSessions: "Sesi Latihan",
+  laporanWeek: (n) => `${n} sesi minggu ini`,
+  laporanStars: "Bintang & Dinar",
+  laporanPrint: "Cetak Laporan",
+  laporanCopy: "Salin Ringkasan (WhatsApp)",
+  laporanCopied: "Ringkasan disalin ✓",
+  laporanNoData: "Belum ada data — main Latih Tubi, Hafazan, Amali atau Tajwid dahulu.",
+  laporanHafazan: "Hafazan",
+  laporanSim: "Simulasi UPKK",
+  backBtn: "Kembali",
 };
 
 const en: Dict = {
@@ -485,6 +652,11 @@ const en: Dict = {
   navMasjid: "Mosque",
   navAkhlak: "Akhlak",
   navTiru: "Trace Jawi",
+  navLatih: "UPKK Drills",
+  navHafazan: "Memorisation",
+  navAmali: "Prayer Practice",
+  navTajwid: "Tajwid",
+  navLaporan: "Report",
   saveError: "Progress could not be saved to your account. Check your internet and play again.",
   avatarAria: "Player avatar",
   quit: "✕ Quit",
@@ -667,6 +839,84 @@ const en: Dict = {
   tiruPraise0: "That is okay — try again slowly, you can do it!",
   tiruMascotIntro: "Let us write Jawi! Connect dots 1, 2, 3 with your finger. Slowly now.",
   tiruCanvasAria: (label) => `Writing canvas for ${label}`,
+  latihTitle: "UPKK Drills",
+  latihIntro: "Practise by UPKK subject. Practice mode is relaxed with no timer — read the explanation for every question. Simulation mode is like the real exam: 60 minutes, all subjects mixed, pass at 70%.",
+  latihPickSubject: "Choose a subject",
+  latihModeLatihan: "Practice",
+  latihModeLatihanDesc: "No timer · instant explanations · retry gently",
+  latihModeSim: "UPKK Simulation",
+  latihModeSimDesc: "40 questions · 60 minutes · all subjects · pass 70%",
+  latihAllTopics: "All topics",
+  latihQuestions: (n) => `${n} questions`,
+  latihStart: "Start",
+  latihDone: "Practice complete!",
+  latihScore: (c, t, pct) => `${c} of ${t} correct (${pct}%)`,
+  simPass: "Well done — PASS! You are ready for UPKK.",
+  simFail: "Not yet — check weak topics in the Report and practise again. You can do it!",
+  simBest: (n) => `Best simulation score: ${n}%`,
+  simTimeUp: "Time is up!",
+  orderHint: "Tap the cards in the correct order.",
+  orderCheck: "Check Order",
+  orderClear: "Clear",
+  hafazanTitle: "Memorise Surahs & Duas",
+  hafazanIntro: "Memorise the short surahs and daily duas little by little. Listen, repeat, complete the verses, arrange them, then check your memorisation.",
+  hafazanSurah: "Short Surahs",
+  hafazanDoa: "Daily Duas",
+  hafazanDengar: "Listen & Repeat",
+  hafazanLengkap: "Complete the Verse",
+  hafazanSusun: "Arrange the Verses",
+  hafazanSemak: "Check Memorisation",
+  hafazanListen: "Listen",
+  hafazanRepeat: (n) => `Repeated: ${n} times`,
+  hafazanRepeatBtn: "I repeated it",
+  hafazanHideWord: "Hide the last word",
+  hafazanHideHalf: "Hide half the verse",
+  hafazanHideFull: "Hide the whole verse",
+  hafazanNextAyat: "What is the next verse?",
+  hafazanReveal: "Show answer",
+  hafazanMarkHafal: "I have memorised it ✓",
+  hafazanMarkSedang: "Still memorising",
+  statusBelum: "Not started",
+  statusSedang: "Memorising",
+  statusHafal: "Memorised ✓",
+  hafazanAyatOf: (i, n) => `Verse ${i} of ${n}`,
+  hafazanDoneLine: (h, t) => `${h} of ${t} surahs memorised`,
+  amaliTitle: "Prayer Practice",
+  amaliIntro: "Learn wudhu and prayer step by step: arrange the order, know the pillars and sunnah acts, read the prayer recitations, and fix mistakes.",
+  amaliWudhu: "Wudhu Steps",
+  amaliRukun: "13 Pillars of Prayer",
+  amaliBacaan: "Prayer Recitations",
+  amaliBetul: "Fix the Mistake",
+  amaliSort: "Pillars, Sunnah & Invalidators",
+  amaliRukunWudhu: "Pillars of Wudhu (6)",
+  amaliSunatWudhu: "Sunnah Acts of Wudhu",
+  amaliBatalWudhu: "What Breaks Wudhu",
+  amaliSyaratSah: "Conditions of Valid Prayer",
+  amaliBatalSolat: "What Breaks Prayer",
+  tajwidTitle: "Tajwid",
+  tajwidIntro: "Learn to pronounce Quranic letters correctly: articulation points (makhraj), nun sakinah rules, mad, qalqalah and stop signs.",
+  tajwidMakhraj: "Letter Articulation",
+  tajwidNun: "Nun Sakinah & Tanwin",
+  tajwidMad: "Mad (Elongation)",
+  tajwidQalqalah: "Qalqalah & Stops",
+  tajwidLetters: "Letters",
+  tajwidHow: "How to read",
+  laporanTitle: "Parent Report",
+  laporanIntro: "A summary of your child's progress across all game modes. Topics below 60% are listed so revision can focus.",
+  laporanMastery: "Mastery by Subject",
+  laporanWeak: "Topics to Revise (below 60%)",
+  laporanNoWeak: "No weak topics so far — well done!",
+  laporanRepeatTopic: "Practise this topic",
+  laporanSessions: "Practice Sessions",
+  laporanWeek: (n) => `${n} sessions this week`,
+  laporanStars: "Stars & Coins",
+  laporanPrint: "Print Report",
+  laporanCopy: "Copy Summary (WhatsApp)",
+  laporanCopied: "Summary copied ✓",
+  laporanNoData: "No data yet — play Drills, Memorisation, Prayer Practice or Tajwid first.",
+  laporanHafazan: "Memorisation",
+  laporanSim: "UPKK Simulation",
+  backBtn: "Back",
 };
 
 const jw: Dict = {
@@ -709,6 +959,11 @@ const jw: Dict = {
   navMasjid: "مسجد",
   navAkhlak: "اخلاق",
   navTiru: "تيرو جاوي",
+  navLatih: "لاتيه توبي",
+  navHafazan: "حفظن",
+  navAmali: "عملي صلاة",
+  navTajwid: "تجوید",
+  navLaporan: "لافورن",
   saveError: "ڤروݢريس ݢاݢل دسيمڤن ک اکاءون. سيمق اينترنيت دان چوبا ماءين سمولا.",
   avatarAria: "اۏاتر ڤماءين",
   quit: "کلوار ✕",
@@ -890,6 +1145,84 @@ const jw: Dict = {
   tiruPraise0: "تيدق مڠاڤ — چوبا لاݢي ڤرلاهن-لاهن، کامو بوليه!",
   tiruMascotIntro: "جوم منوليس جاوي! سمبوڠ تيتيق 1، 2، 3 دڠن جاري کامو. ڤرلاهن-لاهن يا.",
   tiruCanvasAria: (label) => `کنۏس منوليس ${label}`,
+  latihTitle: "لاتيه توبي UPKK",
+  latihIntro: "برلاتيه ايکوت سوبجيک UPKK. مود لاتيهن سنتاي تنڤا ماسا. مود سيمولاسي سڤرتي ڤڤريقسأن سبنر: 60 مينيت، سموا سوبجيک برچمڤور، لولوس 70%.",
+  latihPickSubject: "ڤيليه سوبجيک",
+  latihModeLatihan: "لاتيهن",
+  latihModeLatihanDesc: "تنڤا ماسا · ڤنرڠن تروس · بوليه چوبا لاݢي",
+  latihModeSim: "سيمولاسي UPKK",
+  latihModeSimDesc: "40 سوءالن · 60 مينيت · سموا سوبجيک · لولوس 70%",
+  latihAllTopics: "سموا توڤيق",
+  latihQuestions: (n) => `${n} سوءالن`,
+  latihStart: "مولا",
+  latihDone: "لاتيهن سياڤ!",
+  latihScore: (c, t, pct) => `${c} درڤد ${t} بتول (${pct}%)`,
+  simPass: "تهنيه — لولوس! کامو برسديا اونتوق UPKK.",
+  simFail: "بلوم لولوس — سمق توڤيق لمه دالم لاڤورن دان برلاتيه لاݢي.",
+  simBest: (n) => `مرکه سيمولاسي ترباءيق: ${n}%`,
+  simTimeUp: "ماسا تمت!",
+  orderHint: "تکن کاد مڠيکوت اوروتن يڠ بتول.",
+  orderCheck: "سمق اوروتن",
+  orderClear: "ڤادم",
+  hafazanTitle: "حفظن سورة & دعا",
+  hafazanIntro: "حفظ سورة لزيم دان دعا هارين سديکيت دمي سديکيت. دڠر، ايکوت، لڠکڤکن ايات، سوسون ايات، کمودين سمق حفظن کامو.",
+  hafazanSurah: "سورة لزيم",
+  hafazanDoa: "دعا هارين",
+  hafazanDengar: "دڠر & ايکوت",
+  hafazanLengkap: "لڠکڤکن ايات",
+  hafazanSusun: "سوسون ايات",
+  hafazanSemak: "سمق حفظن",
+  hafazanListen: "دڠر",
+  hafazanRepeat: (n) => `اولڠ: ${n} کالي`,
+  hafazanRepeatBtn: "ساي ده اولڠ",
+  hafazanHideWord: "سمبوني ڤرکاتأن اخير",
+  hafazanHideHalf: "سمبوني سڤاروه ايات",
+  hafazanHideFull: "سمبوني ايات ڤنوه",
+  hafazanNextAyat: "ايات سترسڽ اياله؟",
+  hafazanReveal: "تونجوق جاوڤن",
+  hafazanMarkHafal: "ساي ده حفظ ✓",
+  hafazanMarkSedang: "سدڠ مڠحفظ",
+  statusBelum: "بلوم مولا",
+  statusSedang: "سدڠ حفظ",
+  statusHafal: "حفظ ✓",
+  hafazanAyatOf: (i, n) => `ايات ${i} درڤد ${n}`,
+  hafazanDoneLine: (h, t) => `${h} درڤد ${t} سورة تله حفظ`,
+  amaliTitle: "عملي صلاة",
+  amaliIntro: "بلاجر وضوء دان صلاة لڠکه دمي لڠکه: سوسون ترتيب، کنل روکون دان سنة، باچ باچأن صلاة، دان بتولکن کسلافن.",
+  amaliWudhu: "ترتيب وضوء",
+  amaliRukun: "روکون صلاة 13",
+  amaliBacaan: "باچأن صلاة",
+  amaliBetul: "بتولکن کسلافن",
+  amaliSort: "روکون، سنة & بطل",
+  amaliRukunWudhu: "روکون وضوء (6)",
+  amaliSunatWudhu: "سنة وضوء",
+  amaliBatalWudhu: "ڤرکارا ممبطلکن وضوء",
+  amaliSyaratSah: "شرط صح صلاة",
+  amaliBatalSolat: "ڤرکارا ممبطلکن صلاة",
+  tajwidTitle: "تجوید",
+  tajwidIntro: "بلاجر مڽبوت حروف القرءان دڠن بتول: تمڤت کلوار حروف، حکوم نون ساکنه، مد، قلقله دان تندا وقف.",
+  tajwidMakhraj: "مخرج حروف",
+  tajwidNun: "نون ساکنه & تنوين",
+  tajwidMad: "مد",
+  tajwidQalqalah: "قلقله & وقف",
+  tajwidLetters: "حروف",
+  tajwidHow: "چارا باچ",
+  laporanTitle: "لاڤورن ايبو باڤ",
+  laporanIntro: "ريڠکاسن کماجوان انق دالم سموا مود ڤرماءينن. توڤيق دباوه 60% دسنارايکن سوڤاي اولڠکاجي ترتومڤو.",
+  laporanMastery: "ڤڠواسأن مڠيکوت سوبجيک",
+  laporanWeak: "توڤيق ڤرلو اولڠکاجي (باوه 60%)",
+  laporanNoWeak: "تياد توڤيق لمه ستاکت اين — تهنيه!",
+  laporanRepeatTopic: "اولڠ توڤيق اين",
+  laporanSessions: "سيسي لاتيهن",
+  laporanWeek: (n) => `${n} سيسي ميڠݢو اين`,
+  laporanStars: "بينتڠ & دينار",
+  laporanPrint: "چيتق لاڤورن",
+  laporanCopy: "سالين ريڠکاسن (WhatsApp)",
+  laporanCopied: "ريڠکاسن دسالين ✓",
+  laporanNoData: "بلوم ادا داتا — ماءين لاتيه توبي، حفظن، عملي اتاو تجوید دهولو.",
+  laporanHafazan: "حفظن",
+  laporanSim: "سيمولاسي UPKK",
+  backBtn: "کمبالي",
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };
