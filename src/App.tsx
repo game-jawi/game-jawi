@@ -18,6 +18,18 @@ kepalaItem,
 type MasjidActivity,
 type Question,
 } from "./game-data";
+import {
+AKHLAK_CATEGORIES,
+AKHLAK_TRAITS,
+akhlakCategoryLabel,
+akhlakTrait,
+buildAkhlakSession,
+type AkhlakBand,
+type AkhlakCategoryId,
+type AkhlakQuestion,
+type AkhlakTrait,
+} from "./akhlak-data";
+import { TIRU_GROUPS, TIRU_ITEMS, type TiruGroup, type TiruItem } from "./tiru-data";
 
 // Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
 const FIELDS = {
@@ -1130,7 +1142,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "masjid" | "kedai" | "huruf" | "silibus";
+type View = "peta" | "masjid" | "akhlak" | "tiru" | "kedai" | "huruf" | "silibus";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1456,10 +1468,12 @@ export function App() {
             {t.logout}
           </button>
         </div>
-        <nav className="mx-auto flex w-full max-w-3xl gap-1.5 px-3 pb-2 lg:max-w-6xl lg:px-6" aria-label={t.navAria}>
+        <nav className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-1.5 px-3 pb-2 lg:max-w-6xl lg:px-6" aria-label={t.navAria}>
           {([
             ["peta", t.navPeta],
             ["masjid", t.navMasjid],
+            ["akhlak", t.navAkhlak],
+            ["tiru", t.navTiru],
             ["kedai", t.navKedai],
             ["huruf", t.navHuruf],
             ["silibus", t.navSilibus],
@@ -1468,7 +1482,7 @@ export function App() {
               key={v}
               onClick={() => setView(v)}
               aria-pressed={view === v}
-              className={`font-display flex-1 rounded-xl px-2 py-2 text-sm font-bold ${view === v ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--dim)] border border-[var(--border)]"}`}
+              className={`font-display rounded-xl px-2 py-2 text-sm font-bold ${view === v ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--dim)] border border-[var(--border)]"}`}
             >
               {label}
             </button>
@@ -1496,6 +1510,8 @@ export function App() {
           />
         )}
         {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
+        {view === "akhlak" && <AkhlakView progress={progress} persist={persist} lang={lang} />}
+        {view === "tiru" && <TiruView progress={progress} persist={persist} lang={lang} />}
         {view === "kedai" && <ShopView progress={progress} persist={persist} lang={lang} />}
         {view === "huruf" && <HurufView lang={lang} />}
         {view === "silibus" && <SilibusView lang={lang} />}
@@ -1919,6 +1935,934 @@ function MasjidView({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+// ── Mod santai: belon maskot ────────────────────────────────────────────────
+function MascotBubble({ progress, lang, text }: { progress: Progress; lang: Lang; text: string }) {
+  return (
+    <div className="mt-3 flex items-start gap-2.5" role="status">
+      <div className="avatar-bob shrink-0 rounded-full bg-[var(--sand)] p-1">
+        <Avatar skin={progress.avatar.skin} baju={bajuColor(progress.avatar.baju, progress.owned)} kepala={progress.avatar.kepala} size={44} lang={lang} />
+      </div>
+      <p className="relative flex-1 rounded-2xl rounded-ss-sm border border-[var(--border)] bg-white px-4 py-3 text-base font-semibold leading-relaxed shadow-sm">
+        {text}
+      </p>
+    </div>
+  );
+}
+
+// ── Akhlak Terpuji ──────────────────────────────────────────────────────────
+interface AkhlakFinishStats {
+  firstTry: number;
+  total: number;
+  catStats: Record<string, { correct: number; total: number; firstTry: number }>;
+  traitStats: Record<string, { correct: number; total: number; firstTry: number }>;
+  correctTraits: string[];
+}
+
+interface AkhlakSummary {
+  band: AkhlakBand;
+  firstTry: number;
+  total: number;
+  stars: number;
+  coins: number;
+  catStats: AkhlakFinishStats["catStats"];
+  newCards: AkhlakTrait[];
+}
+
+function AkhlakView({ progress, persist, lang }: { progress: Progress; persist: (p: Progress) => void; lang: Lang }) {
+  const t = STR[lang];
+  const ak = progress.akhlak;
+  const [tab, setTab] = useState<"main" | "belajar" | "koleksi">("main");
+  const [band, setBand] = useState<AkhlakBand | null>(null);
+  const [session, setSession] = useState<AkhlakQuestion[]>([]);
+  const [summary, setSummary] = useState<AkhlakSummary | null>(null);
+  const [pickedTrait, setPickedTrait] = useState<string | null>(null);
+
+  const cardsCollected = AKHLAK_TRAITS.filter((tr) => ak.cards[tr.id]?.unlocked).length;
+
+  const start = (b: AkhlakBand) => {
+    const seed = (Date.now() % 100000) + ak.plays * 131 + 7;
+    setSession(buildAkhlakSession(b, seed));
+    setBand(b);
+    setSummary(null);
+    sfxTap();
+  };
+
+  const finish = (stats: AkhlakFinishStats) => {
+    if (!band) return;
+    const pct = stats.total > 0 ? stats.firstTry / stats.total : 0;
+    const stars = pct >= 0.8 ? 3 : pct >= 0.6 ? 2 : pct >= 0.4 ? 1 : 0;
+    const oldStars = ak.bestStars[band] ?? 0;
+    const coins = stats.firstTry * 10 + (stats.total - stats.firstTry) * 5 + Math.max(0, stars - oldStars) * 15;
+    const mergeStats = (
+      old: Record<string, { correct: number; total: number; firstTry: number }>,
+      add: Record<string, { correct: number; total: number; firstTry: number }>,
+    ) => {
+      const out = { ...old };
+      Object.entries(add).forEach(([k, v]) => {
+        const prev = out[k] ?? { correct: 0, total: 0, firstTry: 0 };
+        out[k] = { correct: prev.correct + v.correct, total: prev.total + v.total, firstTry: prev.firstTry + v.firstTry };
+      });
+      return out;
+    };
+    const newCards: AkhlakTrait[] = [];
+    const cards = { ...ak.cards };
+    stats.correctTraits.forEach((traitId) => {
+      if (!cards[traitId]?.unlocked) {
+        cards[traitId] = { unlocked: true, traced: cards[traitId]?.traced };
+        const tr = akhlakTrait(traitId);
+        if (tr) newCards.push(tr);
+      }
+    });
+    persist({
+      ...progress,
+      coins: progress.coins + coins,
+      akhlak: {
+        bestStars: { ...ak.bestStars, [band]: Math.max(oldStars, stars) },
+        bestScore: { ...ak.bestScore, [band]: Math.max(ak.bestScore[band] ?? 0, stats.firstTry) },
+        plays: ak.plays + 1,
+        categories: mergeStats(ak.categories, stats.catStats),
+        traits: mergeStats(ak.traits, stats.traitStats),
+        cards,
+      },
+    });
+    setSummary({ band, firstTry: stats.firstTry, total: stats.total, stars, coins, catStats: stats.catStats, newCards });
+    setBand(null);
+    sfxComplete();
+  };
+
+  const bands: { id: AkhlakBand; title: string; desc: string }[] = [
+    { id: "mudah", title: t.akhlakBandMudah, desc: t.akhlakBandMudahDesc },
+    { id: "cabaran", title: t.akhlakBandCabaran, desc: t.akhlakBandCabaranDesc },
+    { id: "campuran", title: t.akhlakBandCampuran, desc: t.akhlakBandCampuranDesc },
+  ];
+
+  return (
+    <div className="mt-4">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-bold">{t.akhlakTitle}</h2>
+          <span className="rounded-full bg-[var(--sand)] px-3 py-1 text-sm font-bold">{t.akhlakCardsCount(cardsCollected, AKHLAK_TRAITS.length)}</span>
+        </div>
+        <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{t.akhlakIntro}</p>
+        <MascotBubble progress={progress} lang={lang} text={summary ? t.akhlakMascotSummary : t.akhlakMascotIntro} />
+        <div className="mt-3 grid grid-cols-3 gap-1.5" role="tablist" aria-label={t.akhlakTitle}>
+          {([
+            ["main", t.akhlakTabMain],
+            ["belajar", t.akhlakTabBelajar],
+            ["koleksi", t.akhlakTabKoleksi],
+          ] as ["main" | "belajar" | "koleksi", string][]).map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => { setTab(id); setBand(null); setSummary(null); sfxTap(); }}
+              className={`font-display rounded-xl px-2 py-2.5 text-sm font-bold ${tab === id ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] bg-white text-[var(--dim)]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {tab === "main" && band && (
+        <AkhlakPlayer questions={session} lang={lang} progress={progress} onFinish={finish} onQuit={() => setBand(null)} />
+      )}
+
+      {tab === "main" && !band && summary && (
+        <div className="pop-in mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center shadow-sm">
+          <p className="font-display text-2xl font-bold">{t.akhlakSummaryTitle}</p>
+          <div className="mt-2"><Stars n={summary.stars} size={36} lang={lang} /></div>
+          <p className="mt-1 text-base font-semibold">{t.correctOf(summary.firstTry, summary.total)}</p>
+          <p className="font-display mt-1 text-lg font-bold text-[var(--gold)]">{t.coinsPlus(summary.coins)}</p>
+          <div className="mt-4 grid gap-3 text-left sm:grid-cols-2">
+            <div className="rounded-2xl bg-green-50 px-4 py-3">
+              <p className="font-display text-base font-bold text-green-900">{t.akhlakGoodThemes}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {Object.entries(summary.catStats).filter(([, s]) => s.firstTry === s.total).map(([cat, s]) => (
+                  <span key={cat} className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-green-800">
+                    {akhlakCategoryLabel(cat as AkhlakCategoryId, lang)} · {s.firstTry}/{s.total}
+                  </span>
+                ))}
+                {Object.values(summary.catStats).every((s) => s.firstTry === s.total) && <span className="text-sm text-green-900">{t.akhlakAllGood}</span>}
+              </div>
+            </div>
+            <div className="rounded-2xl bg-[var(--sand)] px-4 py-3">
+              <p className="font-display text-base font-bold">{t.akhlakPracticeThemes}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {Object.entries(summary.catStats).filter(([, s]) => s.firstTry < s.total).map(([cat, s]) => (
+                  <span key={cat} className="rounded-full bg-white px-2.5 py-1 text-xs font-bold">
+                    {akhlakCategoryLabel(cat as AkhlakCategoryId, lang)} · {s.firstTry}/{s.total}
+                  </span>
+                ))}
+                {Object.values(summary.catStats).some((s) => s.firstTry < s.total) && <span className="w-full text-sm">{t.akhlakKeepGoing}</span>}
+              </div>
+            </div>
+          </div>
+          {summary.newCards.length > 0 && (
+            <div className="mt-3 rounded-2xl border border-[var(--gold)] bg-amber-50 px-4 py-3">
+              <p className="font-display text-base font-bold">{t.akhlakNewCards}</p>
+              <div className="mt-1.5 flex flex-wrap justify-center gap-2">
+                {summary.newCards.map((tr) => (
+                  <span key={tr.id} className="rounded-xl bg-white px-3 py-1.5 text-sm font-bold shadow-sm">
+                    <span className="jawi-baca text-xl" lang="ms-Arab">{tr.jawi}</span> · {tr.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="mt-4 grid gap-2">
+            <button onClick={() => start(summary.band)} className="font-display rounded-2xl bg-[var(--gold)] px-4 py-3.5 text-lg font-bold text-[#4a3200] shadow">
+              {t.playAgain}
+            </button>
+            <button onClick={() => setSummary(null)} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+              {t.akhlakBack}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {tab === "main" && !band && !summary && (
+        <div className="mt-3 grid gap-2.5">
+          {bands.map((b) => (
+            <div key={b.id} className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-display text-lg font-bold">{b.title}</p>
+                {(ak.bestStars[b.id] ?? 0) > 0 && <Stars n={ak.bestStars[b.id] ?? 0} size={20} lang={lang} />}
+              </div>
+              <p className="mt-0.5 text-sm text-[var(--dim)]">{b.desc}</p>
+              {(ak.bestScore[b.id] ?? 0) > 0 && (
+                <p className="mt-1 text-xs font-semibold text-[var(--dim)]">{t.akhlakBestLine(ak.bestStars[b.id] ?? 0, ak.bestScore[b.id] ?? 0)}</p>
+              )}
+              <button onClick={() => start(b.id)} className="font-display mt-2.5 w-full rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+                {t.akhlakStart}
+              </button>
+            </div>
+          ))}
+          {ak.plays > 0 && <p className="text-center text-sm text-[var(--dim)]">{t.akhlakPlaysLine(ak.plays)}</p>}
+        </div>
+      )}
+
+      {tab === "belajar" && (
+        <div className="mt-3">
+          <p className="rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm font-medium leading-relaxed">{t.akhlakBelajarIntro}</p>
+          {AKHLAK_CATEGORIES.map((cat) => (
+            <div key={cat.id} className="mt-4">
+              <h3 className="font-display text-lg font-bold" style={{ color: cat.color }}>{akhlakCategoryLabel(cat.id, lang)}</h3>
+              <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+                {AKHLAK_TRAITS.filter((tr) => tr.category === cat.id).map((tr) => (
+                  <button
+                    key={tr.id}
+                    onClick={() => { setPickedTrait(pickedTrait === tr.id ? null : tr.id); sfxTap(); }}
+                    aria-pressed={pickedTrait === tr.id}
+                    className={`rounded-3xl border-2 bg-[var(--surface)] p-4 text-left shadow-sm transition ${pickedTrait === tr.id ? "border-[var(--accent)]" : "border-[var(--border)]"}`}
+                  >
+                    <p className="jawi-baca text-center text-5xl leading-snug" lang="ms-Arab">{tr.jawi}</p>
+                    <p className="font-display mt-1 text-center text-lg font-bold">{tr.name}</p>
+                    <p className="mt-1 text-sm leading-relaxed">{tr.meaning}</p>
+                    <p className="mt-2 rounded-xl bg-[var(--sand)] px-3 py-2 text-xs leading-relaxed">
+                      <span className="font-bold">{t.akhlakDalil}</span> {tr.dalil}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === "koleksi" && (
+        <div className="mt-3">
+          <p className="rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm font-medium leading-relaxed">{t.akhlakKoleksiIntro}</p>
+          {AKHLAK_CATEGORIES.map((cat) => (
+            <div key={cat.id} className="mt-4">
+              <h3 className="font-display text-lg font-bold" style={{ color: cat.color }}>{akhlakCategoryLabel(cat.id, lang)}</h3>
+              <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {AKHLAK_TRAITS.filter((tr) => tr.category === cat.id).map((tr) => {
+                  const card = ak.cards[tr.id];
+                  const unlocked = !!card?.unlocked;
+                  return (
+                    <div key={tr.id} className={`rounded-3xl border-2 bg-[var(--surface)] p-3 text-center shadow-sm ${unlocked ? "border-[var(--gold)]" : "border-[var(--border)] opacity-80"}`}>
+                      <p className={`jawi-baca text-4xl leading-snug ${unlocked ? "" : "text-[var(--dim)] opacity-40"}`} lang="ms-Arab">{tr.jawi}</p>
+                      <p className="font-display mt-0.5 text-base font-bold">{unlocked ? tr.name : t.akhlakCardLocked}</p>
+                      {unlocked ? (
+                        <>
+                          <p className="mt-0.5 text-xs leading-relaxed text-[var(--dim)]">{tr.meaning}</p>
+                          {card?.traced && <span className="mt-1.5 inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-800">{t.akhlakCardTraced}</span>}
+                        </>
+                      ) : (
+                        <p className="mt-0.5 text-xs leading-relaxed text-[var(--dim)]">{t.akhlakCardHint}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AkhlakPlayer({
+  questions,
+  lang,
+  progress,
+  onFinish,
+  onQuit,
+}: {
+  questions: AkhlakQuestion[];
+  lang: Lang;
+  progress: Progress;
+  onFinish: (s: AkhlakFinishStats) => void;
+  onQuit: () => void;
+}) {
+  const t = STR[lang];
+  const [idx, setIdx] = useState(0);
+  const [wrongPicks, setWrongPicks] = useState<number[]>([]);
+  const [solved, setSolved] = useState(false);
+  const [attempts, setAttempts] = useState<number[]>(() => questions.map(() => 0));
+  const finishedRef = useRef(false);
+
+  const q = questions[idx];
+  if (!q) return null;
+  const trait = akhlakTrait(q.traitId);
+  const cat = AKHLAK_CATEGORIES.find((c) => c.id === q.category);
+  const isLast = idx === questions.length - 1;
+  const praise = t.akhlakPraise[idx % t.akhlakPraise.length] ?? t.correctMsg;
+
+  const pick = (i: number) => {
+    if (solved) return;
+    sfxTap();
+    if (i === q.answer) {
+      setSolved(true);
+      sfxCorrect();
+    } else {
+      setWrongPicks((prev) => (prev.includes(i) ? prev : [...prev, i]));
+      setAttempts((prev) => {
+        const next = [...prev];
+        next[idx] = (next[idx] ?? 0) + 1;
+        return next;
+      });
+    }
+  };
+
+  const next = () => {
+    if (!isLast) {
+      setIdx(idx + 1);
+      setWrongPicks([]);
+      setSolved(false);
+      return;
+    }
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    const catStats: AkhlakFinishStats["catStats"] = {};
+    const traitStats: AkhlakFinishStats["traitStats"] = {};
+    let firstTry = 0;
+    questions.forEach((qq, i) => {
+      const ft = (attempts[i] ?? 0) === 0 ? 1 : 0;
+      firstTry += ft;
+      const c = catStats[qq.category] ?? { correct: 0, total: 0, firstTry: 0 };
+      c.correct += 1; c.total += 1; c.firstTry += ft;
+      catStats[qq.category] = c;
+      const tr = traitStats[qq.traitId] ?? { correct: 0, total: 0, firstTry: 0 };
+      tr.correct += 1; tr.total += 1; tr.firstTry += ft;
+      traitStats[qq.traitId] = tr;
+    });
+    onFinish({
+      firstTry,
+      total: questions.length,
+      catStats,
+      traitStats,
+      correctTraits: [...new Set(questions.map((qq) => qq.traitId))],
+    });
+  };
+
+  return (
+    <div className="mt-3">
+      <div className="flex items-center justify-between gap-2">
+        <button onClick={onQuit} aria-label={t.quitAria} className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm font-bold text-[var(--dim)]">
+          {t.quit}
+        </button>
+        <span className="rounded-xl bg-[var(--sand)] px-3 py-2 text-sm font-bold">{t.akhlakQuestionOf(idx + 1, questions.length)}</span>
+      </div>
+      <div className="mt-2.5 flex gap-1.5" role="progressbar" aria-valuenow={idx + 1} aria-valuemin={1} aria-valuemax={questions.length} aria-label={t.progressAria}>
+        {questions.map((_, i) => (
+          <span key={i} className={`h-2.5 flex-1 rounded-full ${i <= idx ? "bg-[var(--grass)]" : "bg-[var(--sand)]"}`} />
+        ))}
+      </div>
+
+      <div key={idx} className="pop-in relative mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-full px-2.5 py-1 text-xs font-bold text-white" style={{ backgroundColor: cat?.color ?? "#0e7a4f" }}>
+            {akhlakCategoryLabel(q.category, lang)}
+          </span>
+          <span className="rounded-full bg-[var(--sand)] px-2.5 py-1 text-xs font-bold">
+            {q.level === "mudah" ? t.akhlakLevelMudah : t.akhlakLevelCabaran}
+          </span>
+          {q.kind === "scenario" && trait && (
+            <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold shadow-sm">
+              <span className="jawi-baca text-base" lang="ms-Arab">{trait.jawi}</span> · {trait.name}
+            </span>
+          )}
+        </div>
+
+        {q.scenario && (
+          <p className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 text-base leading-relaxed">{q.scenario}</p>
+        )}
+        <p className="mt-3 text-lg font-semibold">{q.prompt}</p>
+        {q.jawi && <p className="jawi-baca mt-2 text-center text-6xl leading-snug" lang="ms-Arab">{q.jawi}</p>}
+
+        <div className="mt-4 grid gap-2.5">
+          {q.options.map((opt, i) => {
+            const isWrong = wrongPicks.includes(i);
+            let cls = "border-[var(--border)] bg-white";
+            if (solved && i === q.answer) cls = "border-green-500 bg-green-50";
+            else if (isWrong) cls = "border-amber-400 bg-amber-50 opacity-70";
+            return (
+              <button
+                key={i}
+                disabled={solved || isWrong}
+                onClick={() => pick(i)}
+                aria-pressed={solved && i === q.answer}
+                className={`min-h-14 rounded-2xl border-2 px-4 py-3.5 font-semibold transition ${cls} ${q.jawiOptions ? "jawi-baca text-center text-3xl" : "text-left text-base"}`}
+                lang={q.jawiOptions ? "ms-Arab" : undefined}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+
+        {!solved && wrongPicks.length > 0 && (
+          <div role="status">
+            <MascotBubble progress={progress} lang={lang} text={t.akhlakTryAgain} />
+          </div>
+        )}
+
+        {solved && (
+          <div className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-green-900" role="status">
+            <p className="font-display text-lg font-bold">{praise}</p>
+            <p className="mt-0.5 text-sm leading-relaxed">{q.explain}</p>
+            {trait && (
+              <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-xs leading-relaxed">
+                <span className="font-bold">{t.akhlakDalil}</span> {trait.dalil}
+              </p>
+            )}
+          </div>
+        )}
+        {solved && <CelebrationBurst key={idx} seed={idx + 11} />}
+      </div>
+
+      {solved && (
+        <button onClick={next} className="font-display mt-4 w-full rounded-2xl bg-[var(--accent)] px-4 py-4 text-lg font-bold text-white shadow">
+          {isLast ? t.finishBtn : t.nextBtn}
+        </button>
+      )}
+    </div>
+  );
+}
+
+// ── Tiru Tulisan Jawi (sambung titik-titik & ikut garisan) ──────────────────
+const TIRU_W = 680;
+const TIRU_H = 460;
+const TIRU_FONT_STACK = '"Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", serif';
+
+interface GuideDot { x: number; y: number }
+interface GuideData { dots: GuideDot[]; mask: GuideDot[]; font: string }
+
+function glyphFont(glyph: string, ctx: CanvasRenderingContext2D): string {
+  let size = glyph.length <= 2 ? 340 : 220;
+  ctx.font = `${size}px ${TIRU_FONT_STACK}`;
+  const w = ctx.measureText(glyph).width;
+  if (w > TIRU_W - 110) size = Math.floor(size * ((TIRU_W - 110) / w));
+  return `${size}px ${TIRU_FONT_STACK}`;
+}
+
+function fallbackGuide(): GuideData {
+  const dots: GuideDot[] = [];
+  for (let i = 0; i < 12; i++) {
+    dots.push({ x: TIRU_W - 90 - i * ((TIRU_W - 180) / 11), y: TIRU_H / 2 + Math.sin(i * 0.9) * 60 });
+  }
+  const mask: GuideDot[] = [];
+  for (let i = 0; i < dots.length - 1; i++) {
+    const a = dots[i] as GuideDot; const b = dots[i + 1] as GuideDot;
+    for (let s = 0; s <= 8; s++) mask.push({ x: a.x + ((b.x - a.x) * s) / 8, y: a.y + ((b.y - a.y) * s) / 8 });
+  }
+  return { dots, mask, font: `220px ${TIRU_FONT_STACK}` };
+}
+
+// Bina titik panduan daripada topeng piksel glif: komponen terbesar
+// (badan huruf) dahulu dari kanan ke kiri, komponen kecil (titik/diakritik)
+// terakhir — anggaran tertib strok Jawi yang mesra kanak-kanak.
+function buildGuide(glyph: string): GuideData {
+  try {
+    const off = document.createElement("canvas");
+    off.width = TIRU_W; off.height = TIRU_H;
+    const ctx = off.getContext("2d");
+    if (!ctx) return fallbackGuide();
+    const font = glyphFont(glyph, ctx);
+    ctx.font = font;
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#000";
+    ctx.fillText(glyph, TIRU_W / 2, TIRU_H / 2 + 10);
+    const img = ctx.getImageData(0, 0, TIRU_W, TIRU_H);
+    const pts: GuideDot[] = [];
+    for (let y = 0; y < TIRU_H; y += 3) {
+      for (let x = 0; x < TIRU_W; x += 3) {
+        if ((img.data[(y * TIRU_W + x) * 4 + 3] ?? 0) > 50) pts.push({ x, y });
+      }
+    }
+    if (pts.length < 10) return fallbackGuide();
+
+    // Komponen bersambung atas grid kasar 9px
+    const cell = 9;
+    const key = (x: number, y: number) => `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+    const cellMap = new Map<string, GuideDot[]>();
+    pts.forEach((p) => {
+      const k = key(p.x, p.y);
+      const list = cellMap.get(k) ?? [];
+      list.push(p);
+      cellMap.set(k, list);
+    });
+    const seen = new Set<string>();
+    const components: GuideDot[][] = [];
+    cellMap.forEach((_, k) => {
+      if (seen.has(k)) return;
+      const queue = [k];
+      seen.add(k);
+      const comp: GuideDot[] = [];
+      while (queue.length) {
+        const cur = queue.pop() as string;
+        comp.push(...(cellMap.get(cur) ?? []));
+        const [cx, cy] = cur.split(",").map(Number) as [number, number];
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+          const nk = `${cx + dx},${cy + dy}`;
+          if (cellMap.has(nk) && !seen.has(nk)) { seen.add(nk); queue.push(nk); }
+        }
+      }
+      components.push(comp);
+    });
+    components.sort((a, b) => b.length - a.length);
+
+    const dots: GuideDot[] = [];
+    components.forEach((comp) => {
+      if (dots.length >= 26) return;
+      const cx = comp.reduce((s, p) => s + p.x, 0) / comp.length;
+      const cy = comp.reduce((s, p) => s + p.y, 0) / comp.length;
+      const minX = Math.min(...comp.map((p) => p.x)); const maxX = Math.max(...comp.map((p) => p.x));
+      const minY = Math.min(...comp.map((p) => p.y)); const maxY = Math.max(...comp.map((p) => p.y));
+      if (comp.length < 14 || (maxX - minX < 26 && maxY - minY < 26)) {
+        dots.push({ x: cx, y: cy });
+        return;
+      }
+      const visited = new Set<number>();
+      let current = comp.reduce((best, p) => (p.x > best.x || (p.x === best.x && p.y < best.y) ? p : best), comp[0] as GuideDot);
+      let guard = 0;
+      while (dots.length < 26 && guard++ < 60) {
+        dots.push({ x: current.x, y: current.y });
+        comp.forEach((p, i) => { if (Math.hypot(p.x - current.x, p.y - current.y) < 30) visited.add(i); });
+        let nextPt: GuideDot | null = null;
+        let bestScore = Infinity;
+        comp.forEach((p, i) => {
+          if (visited.has(i)) return;
+          const d = Math.hypot(p.x - current.x, p.y - current.y);
+          const score = d < 16 ? d + 200 : d;
+          if (score < bestScore) { bestScore = score; nextPt = p; }
+        });
+        if (!nextPt) break;
+        current = nextPt;
+      }
+    });
+    if (dots.length < 3) return fallbackGuide();
+    const mask = pts.filter((_, i) => i % 2 === 0).slice(0, 900);
+    return { dots, mask, font };
+  } catch {
+    return fallbackGuide();
+  }
+}
+
+function TiruView({ progress, persist, lang }: { progress: Progress; persist: (p: Progress) => void; lang: Lang }) {
+  const t = STR[lang];
+  const [group, setGroup] = useState<TiruGroup>("huruf");
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [mode, setMode] = useState<"dots" | "garisan">("dots");
+
+  const items = TIRU_ITEMS.filter((i) => i.group === group);
+  const doneCount = items.filter((i) => (progress.tiru[i.id]?.stars ?? 0) >= 1).length;
+  const isUnlocked = (idx: number) => idx === 0 || (progress.tiru[items[idx - 1]?.id ?? ""]?.stars ?? 0) >= 1;
+  const active = items.find((i) => i.id === activeId) ?? null;
+  const activeIdx = active ? items.indexOf(active) : -1;
+
+  const handleScore = (item: TiruItem, stars: number, m: "dots" | "garisan") => {
+    const prev = progress.tiru[item.id] ?? { stars: 0, dots: 0, garisan: 0 };
+    const newStars = Math.max(prev.stars, stars);
+    const coinsGain = Math.max(0, newStars - prev.stars) * 10 + (prev.stars === 0 && stars >= 1 ? 5 : 0);
+    const cards = { ...progress.akhlak.cards };
+    if (item.traitId && stars >= 1) {
+      cards[item.traitId] = { unlocked: true, traced: true };
+    }
+    persist({
+      ...progress,
+      coins: progress.coins + coinsGain,
+      tiru: {
+        ...progress.tiru,
+        [item.id]: { stars: newStars, dots: m === "dots" ? Math.max(prev.dots, stars) : prev.dots, garisan: m === "garisan" ? Math.max(prev.garisan, stars) : prev.garisan },
+      },
+      akhlak: { ...progress.akhlak, cards },
+    });
+  };
+
+  return (
+    <div className="mt-4">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-bold">{t.tiruTitle}</h2>
+          <span className="rounded-full bg-[var(--sand)] px-3 py-1 text-sm font-bold">{t.tiruProgressLine(doneCount, items.length)}</span>
+        </div>
+        <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{t.tiruIntro}</p>
+        <MascotBubble progress={progress} lang={lang} text={t.tiruMascotIntro} />
+        <div className="mt-3 grid grid-cols-3 gap-1.5" role="tablist" aria-label={t.tiruTitle}>
+          {TIRU_GROUPS.map((g) => (
+            <button
+              key={g.id}
+              role="tab"
+              aria-selected={group === g.id}
+              onClick={() => { setGroup(g.id); setActiveId(null); sfxTap(); }}
+              className={`font-display rounded-xl px-2 py-2.5 text-sm font-bold ${group === g.id ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] bg-white text-[var(--dim)]"}`}
+            >
+              {lang === "en" ? g.labelEn : lang === "jw" ? g.labelJw : g.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-1.5">
+          {([
+            ["dots", t.tiruModeDots],
+            ["garisan", t.tiruModeGarisan],
+          ] as ["dots" | "garisan", string][]).map(([m, label]) => (
+            <button
+              key={m}
+              aria-pressed={mode === m}
+              onClick={() => { setMode(m); sfxTap(); }}
+              className={`font-display rounded-xl px-2 py-2.5 text-sm font-bold ${mode === m ? "bg-[var(--gold)] text-[#4a3200]" : "border border-[var(--border)] bg-white text-[var(--dim)]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {!active && (
+        <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+          {items.map((item, idx) => {
+            const unlocked = isUnlocked(idx);
+            const stars = progress.tiru[item.id]?.stars ?? 0;
+            return (
+              <button
+                key={item.id}
+                disabled={!unlocked}
+                onClick={() => { setActiveId(item.id); sfxTap(); }}
+                className={`rounded-3xl border-2 bg-[var(--surface)] p-3 text-center shadow-sm ${unlocked ? "border-[var(--border)]" : "border-[var(--border)] opacity-60"}`}
+              >
+                <span className="jawi-baca block text-4xl leading-snug" lang="ms-Arab">{item.glyph}</span>
+                <span className="font-display mt-0.5 block text-sm font-bold">{item.label}</span>
+                {unlocked ? <Stars n={stars} size={14} lang={lang} /> : <span className="text-xs font-bold text-[var(--dim)]">{t.tiruLocked}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {active && (
+        <TracingCanvas
+          key={`${active.id}-${mode}`}
+          item={active}
+          mode={mode}
+          lang={lang}
+          progress={progress}
+          hasNext={activeIdx >= 0 && activeIdx < items.length - 1}
+          onScore={(stars) => handleScore(active, stars, mode)}
+          onNext={() => {
+            const nxt = items[activeIdx + 1];
+            if (nxt) setActiveId(nxt.id);
+          }}
+          onBack={() => setActiveId(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function TracingCanvas({
+  item,
+  mode,
+  lang,
+  progress,
+  hasNext,
+  onScore,
+  onNext,
+  onBack,
+}: {
+  item: TiruItem;
+  mode: "dots" | "garisan";
+  lang: Lang;
+  progress: Progress;
+  hasNext: boolean;
+  onScore: (stars: number) => void;
+  onNext: () => void;
+  onBack: () => void;
+}) {
+  const t = STR[lang];
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [guide, setGuide] = useState<GuideData | null>(null);
+  const [nextDot, setNextDot] = useState(0);
+  const [points, setPoints] = useState<GuideDot[]>([]);
+  const [result, setResult] = useState<{ stars: number; pct: number } | null>(null);
+  const [pulse, setPulse] = useState(false);
+  const drawingRef = useRef(false);
+  const scoredRef = useRef(false);
+  const pointsRef = useRef<GuideDot[]>([]);
+
+  useEffect(() => {
+    let alive = true;
+    const build = () => { if (alive) setGuide(buildGuide(item.glyph)); };
+    build();
+    if (document.fonts?.load) {
+      document.fonts.load(`100px "Noto Naskh Arabic"`).then(build).catch(() => { /* panduan awal kekal */ });
+    }
+    return () => { alive = false; };
+  }, [item.glyph]);
+
+  useEffect(() => {
+    const id = setInterval(() => setPulse((p) => !p), 650);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !guide) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, TIRU_W, TIRU_H);
+    ctx.fillStyle = "#fffdf5";
+    ctx.fillRect(0, 0, TIRU_W, TIRU_H);
+    // glif panduan pudar
+    ctx.font = guide.font;
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(14,122,79,0.13)";
+    ctx.fillText(item.glyph, TIRU_W / 2, TIRU_H / 2 + 10);
+    // garisan putus-putus melalui titik
+    ctx.beginPath();
+    guide.dots.forEach((d, i) => { if (i === 0) ctx.moveTo(d.x, d.y); else ctx.lineTo(d.x, d.y); });
+    ctx.setLineDash([9, 9]);
+    ctx.strokeStyle = "rgba(14,122,79,0.45)";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // segmen yang sudah disambung menjadi pejal
+    if (mode === "dots" && nextDot > 1) {
+      ctx.beginPath();
+      guide.dots.slice(0, nextDot).forEach((d, i) => { if (i === 0) ctx.moveTo(d.x, d.y); else ctx.lineTo(d.x, d.y); });
+      ctx.strokeStyle = "#0e7a4f";
+      ctx.lineWidth = 9;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+    // laluan jari anak
+    if (points.length > 1) {
+      ctx.beginPath();
+      points.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.strokeStyle = "rgba(232,169,28,0.85)";
+      ctx.lineWidth = 11;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+    // titik bernombor
+    if (mode === "dots") {
+      guide.dots.forEach((d, i) => {
+        const reached = i < nextDot;
+        const isNext = i === nextDot;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, isNext && pulse ? 21 : 17, 0, Math.PI * 2);
+        ctx.fillStyle = reached ? "#37b24d" : isNext ? "#e8a91c" : "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = reached ? "#2b8a3e" : "#0e7a4f";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = reached || isNext ? "#ffffff" : "#07332a";
+        ctx.font = 'bold 17px "Baloo 2", sans-serif';
+        ctx.direction = "ltr";
+        ctx.fillText(String(i + 1), d.x, d.y + 1);
+      });
+    }
+  }, [guide, points, nextDot, pulse, mode, item.glyph]);
+
+  const toCanvas = (e: React.PointerEvent): GuideDot => {
+    const canvas = canvasRef.current;
+    const rect = canvas?.getBoundingClientRect();
+    const w = rect?.width || TIRU_W;
+    const h = rect?.height || TIRU_H;
+    return {
+      x: ((e.clientX - (rect?.left ?? 0)) / w) * TIRU_W,
+      y: ((e.clientY - (rect?.top ?? 0)) / h) * TIRU_H,
+    };
+  };
+
+  const closenessPct = (pts: GuideDot[]): number => {
+    if (!guide || pts.length === 0 || guide.mask.length === 0) return 0;
+    let sum = 0;
+    const sample = pts.filter((_, i) => i % 2 === 0);
+    sample.forEach((p) => {
+      let best = Infinity;
+      guide.mask.forEach((m) => { const d = Math.hypot(m.x - p.x, m.y - p.y); if (d < best) best = d; });
+      sum += best;
+    });
+    const avg = sum / Math.max(1, sample.length);
+    return Math.max(0, Math.min(100, Math.round(100 - avg * 1.1)));
+  };
+
+  const coveragePct = (pts: GuideDot[]): number => {
+    if (!guide || pts.length === 0 || guide.mask.length === 0) return 0;
+    const sample = guide.mask.filter((_, i) => i % 2 === 0);
+    let covered = 0;
+    sample.forEach((m) => {
+      if (pts.some((p) => Math.hypot(p.x - m.x, p.y - m.y) <= 34)) covered++;
+    });
+    return Math.round((covered / Math.max(1, sample.length)) * 100);
+  };
+
+  const finishDots = (pts: GuideDot[]) => {
+    if (scoredRef.current) return;
+    scoredRef.current = true;
+    const pct = closenessPct(pts);
+    const stars = pct >= 65 ? 3 : pct >= 40 ? 2 : 1;
+    setResult({ stars, pct });
+    onScore(stars);
+    sfxComplete();
+  };
+
+  const checkGarisan = () => {
+    if (scoredRef.current) return;
+    const pct = coveragePct(pointsRef.current);
+    const stars = pct >= 65 ? 3 : pct >= 45 ? 2 : pct >= 25 ? 1 : 0;
+    scoredRef.current = true;
+    setResult({ stars, pct });
+    if (stars >= 1) { onScore(stars); sfxComplete(); }
+    else sfxTap();
+  };
+
+  const handlePoint = (p: GuideDot) => {
+    pointsRef.current = [...pointsRef.current, p];
+    setPoints(pointsRef.current);
+    if (mode === "dots" && guide && !result) {
+      const target = guide.dots[nextDot];
+      if (target && Math.hypot(p.x - target.x, p.y - target.y) <= 52) {
+        const nd = nextDot + 1;
+        setNextDot(nd);
+        sfxTap();
+        if (nd >= guide.dots.length) finishDots(pointsRef.current);
+      }
+    }
+  };
+
+  const reset = () => {
+    pointsRef.current = [];
+    setPoints([]);
+    setNextDot(0);
+    setResult(null);
+    scoredRef.current = false;
+    sfxTap();
+  };
+
+  const praise = result ? (result.stars >= 3 ? t.tiruPraise3 : result.stars === 2 ? t.tiruPraise2 : result.stars === 1 ? t.tiruPraise1 : t.tiruPraise0) : "";
+
+  return (
+    <div className="mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <p className="jawi-baca text-4xl leading-snug" lang="ms-Arab">{item.glyph}</p>
+          <p className="font-display text-lg font-bold">{item.label}</p>
+          <p className="text-sm text-[var(--dim)]">{mode === "dots" ? t.tiruDotsHint : t.tiruGarisanHint}</p>
+        </div>
+        <button onClick={onBack} aria-label={t.quitAria} className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm font-bold text-[var(--dim)]">
+          {t.tiruBack}
+        </button>
+      </div>
+
+      <canvas
+        ref={canvasRef}
+        width={TIRU_W}
+        height={TIRU_H}
+        role="img"
+        aria-label={t.tiruCanvasAria(item.label)}
+        className="mt-3 w-full touch-none rounded-3xl border-2 border-[var(--border)] bg-[#fffdf5]"
+        style={{ aspectRatio: `${TIRU_W} / ${TIRU_H}` }}
+        onPointerDown={(e) => {
+          if (result) return;
+          drawingRef.current = true;
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* abaikan */ }
+          handlePoint(toCanvas(e));
+        }}
+        onPointerMove={(e) => { if (drawingRef.current && !result) handlePoint(toCanvas(e)); }}
+        onPointerUp={() => { drawingRef.current = false; }}
+        onPointerCancel={() => { drawingRef.current = false; }}
+      />
+
+      {mode === "dots" && guide && !result && (
+        <div className="mt-2.5 flex gap-1.5" role="progressbar" aria-valuenow={nextDot} aria-valuemin={0} aria-valuemax={guide.dots.length} aria-label={t.progressAria}>
+          {guide.dots.map((_, i) => (
+            <span key={i} className={`h-2.5 flex-1 rounded-full ${i < nextDot ? "bg-[var(--grass)]" : "bg-[var(--sand)]"}`} />
+          ))}
+        </div>
+      )}
+
+      {result ? (
+        <div className="pop-in mt-3 rounded-2xl bg-green-50 px-4 py-3 text-center" role="status">
+          <Stars n={result.stars} size={34} lang={lang} />
+          <p className="font-display mt-1 text-lg font-bold text-green-900">{praise}</p>
+          <p className="text-sm text-green-900">{t.tiruScoreLine(result.pct)}</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button onClick={reset} className="font-display rounded-2xl bg-[var(--gold)] px-4 py-3.5 text-lg font-bold text-[#4a3200] shadow">
+              {t.tiruRetry}
+            </button>
+            {hasNext ? (
+              <button onClick={onNext} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+                {t.tiruNext}
+              </button>
+            ) : (
+              <button onClick={onBack} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+                {t.tiruBack}
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button onClick={reset} className="font-display rounded-2xl border border-[var(--border)] bg-white px-4 py-3.5 text-lg font-bold text-[var(--dim)]">
+            {t.tiruClear}
+          </button>
+          {mode === "garisan" ? (
+            <button onClick={checkGarisan} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+              {t.tiruCheck}
+            </button>
+          ) : (
+            <button onClick={onBack} className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow">
+              {t.tiruBack}
+            </button>
+          )}
+        </div>
+      )}
+      <MascotBubble progress={progress} lang={lang} text={result ? praise : mode === "dots" ? t.tiruDotsHint : t.tiruGarisanHint} />
     </div>
   );
 }

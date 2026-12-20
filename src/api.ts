@@ -6,6 +6,27 @@
 // Antara muka (register/login/getState/saveProgress/logout) dan mesej ralat
 // dikekalkan sama seperti versi pelayan supaya kod permainan tidak berubah.
 
+export interface AkhlakStat {
+  correct: number;
+  total: number;
+  firstTry: number;
+}
+
+export interface AkhlakProgress {
+  bestStars: Record<string, number>;
+  bestScore: Record<string, number>;
+  plays: number;
+  categories: Record<string, AkhlakStat>;
+  traits: Record<string, AkhlakStat>;
+  cards: Record<string, { unlocked: boolean; traced?: boolean }>;
+}
+
+export interface TiruProgress {
+  stars: number;
+  dots: number;
+  garisan: number;
+}
+
 export interface Progress {
   coins: number;
   stars: Record<string, number>;
@@ -14,6 +35,8 @@ export interface Progress {
   bestExam: number | null;
   masjid: Record<string, number>;
   lang: "ms" | "en" | "jw";
+  akhlak: AkhlakProgress;
+  tiru: Record<string, TiruProgress>;
 }
 
 export interface Session {
@@ -34,6 +57,15 @@ interface AccountRecord {
 const ACCOUNTS_KEY = "game-jawi-accounts-v1";
 const SESSIONS_KEY = "game-jawi-sessions-v1";
 
+const freshAkhlak = (): AkhlakProgress => ({
+  bestStars: {},
+  bestScore: {},
+  plays: 0,
+  categories: {},
+  traits: {},
+  cards: {},
+});
+
 const freshProgress = (): Progress => ({
   coins: 0,
   stars: {},
@@ -42,7 +74,23 @@ const freshProgress = (): Progress => ({
   bestExam: null,
   masjid: {},
   lang: "ms",
+  akhlak: freshAkhlak(),
+  tiru: {},
 });
+
+// Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
+// dengan nilai lalai supaya permainan tidak rosak.
+function normalizeProgress(p: Partial<Progress> | undefined): Progress {
+  const base = freshProgress();
+  if (!p || typeof p !== "object") return base;
+  return {
+    ...base,
+    ...p,
+    avatar: { ...base.avatar, ...(p.avatar ?? {}) },
+    akhlak: { ...freshAkhlak(), ...(p.akhlak ?? {}) },
+    tiru: p.tiru ?? {},
+  };
+}
 
 function loadAccounts(): Record<string, AccountRecord> {
   try {
@@ -116,7 +164,7 @@ function startSession(account: AccountRecord): Session {
     token,
     username: account.username,
     displayName: account.displayName,
-    progress: account.progress,
+    progress: normalizeProgress(account.progress),
   };
 }
 
@@ -177,7 +225,7 @@ export const api = {
       token: args.token,
       username: account.username,
       displayName: account.displayName,
-      progress: account.progress,
+      progress: normalizeProgress(account.progress),
     };
   },
 

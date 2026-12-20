@@ -49,6 +49,8 @@ export interface Dict {
   navHuruf: string;
   navSilibus: string;
   navMasjid: string;
+  navAkhlak: string;
+  navTiru: string;
   saveError: string;
   avatarAria: string;
   // Quiz
@@ -158,6 +160,63 @@ export interface Dict {
   masjidWalkHint: string;
   masjidCamHint: string;
   masjidLoadError: string;
+  // Akhlak Terpuji
+  akhlakTitle: string;
+  akhlakIntro: string;
+  akhlakTabMain: string;
+  akhlakTabBelajar: string;
+  akhlakTabKoleksi: string;
+  akhlakBandMudah: string;
+  akhlakBandMudahDesc: string;
+  akhlakBandCabaran: string;
+  akhlakBandCabaranDesc: string;
+  akhlakBandCampuran: string;
+  akhlakBandCampuranDesc: string;
+  akhlakStart: string;
+  akhlakQuestionOf: (i: number, n: number) => string;
+  akhlakLevelMudah: string;
+  akhlakLevelCabaran: string;
+  akhlakTryAgain: string;
+  akhlakPraise: string[];
+  akhlakDalil: string;
+  akhlakSummaryTitle: string;
+  akhlakGoodThemes: string;
+  akhlakPracticeThemes: string;
+  akhlakAllGood: string;
+  akhlakKeepGoing: string;
+  akhlakNewCards: string;
+  akhlakBestLine: (stars: number, score: number) => string;
+  akhlakPlaysLine: (n: number) => string;
+  akhlakBack: string;
+  akhlakBelajarIntro: string;
+  akhlakKoleksiIntro: string;
+  akhlakCardLocked: string;
+  akhlakCardTraced: string;
+  akhlakCardHint: string;
+  akhlakCardsCount: (n: number, total: number) => string;
+  akhlakMascotIntro: string;
+  akhlakMascotSummary: string;
+  // Tiru Tulisan Jawi
+  tiruTitle: string;
+  tiruIntro: string;
+  tiruModeDots: string;
+  tiruModeGarisan: string;
+  tiruDotsHint: string;
+  tiruGarisanHint: string;
+  tiruClear: string;
+  tiruCheck: string;
+  tiruRetry: string;
+  tiruNext: string;
+  tiruBack: string;
+  tiruLocked: string;
+  tiruProgressLine: (done: number, total: number) => string;
+  tiruScoreLine: (pct: number) => string;
+  tiruPraise3: string;
+  tiruPraise2: string;
+  tiruPraise1: string;
+  tiruPraise0: string;
+  tiruMascotIntro: string;
+  tiruCanvasAria: (label: string) => string;
 }
 
 const ms: Dict = {
@@ -198,6 +257,8 @@ const ms: Dict = {
   navHuruf: "Huruf Jawi",
   navSilibus: "Silibus & UPKK",
   navMasjid: "Masjid",
+  navAkhlak: "Akhlak",
+  navTiru: "Tiru Jawi",
   saveError: "Progress gagal disimpan ke akaun. Semak internet dan cuba main semula.",
   avatarAria: "Avatar pemain",
   quit: "✕ Keluar",
@@ -325,6 +386,63 @@ const ms: Dict = {
   masjidWalkHint: "Tekan lantai untuk berjalan",
   masjidCamHint: "Seret untuk pusing kamera · WASD / kekunci anak panah untuk berjalan",
   masjidLoadError: "Paparan 3D tidak dapat dimuatkan. Tekan stesen untuk buat aktiviti:",
+  akhlakTitle: "Akhlak Terpuji",
+  akhlakIntro:
+    "Belajar akhlak mulia sambil membaca Jawi. Pilih perbuatan yang paling terpuji, baca perkataan Jawi, dan kumpul kad akhlak kamu. Main dengan tenang — tiada masa, tiada kalah!",
+  akhlakTabMain: "Main",
+  akhlakTabBelajar: "Belajar Akhlak",
+  akhlakTabKoleksi: "Koleksi Akhlak",
+  akhlakBandMudah: "Tahun 1–2 · Mudah",
+  akhlakBandMudahDesc: "Situasi ringkas dan baca perkataan Jawi akhlak.",
+  akhlakBandCabaran: "Tahun 3–5 · Cabaran",
+  akhlakBandCabaranDesc: "Situasi lebih mencabar, padankan maksud dan ejaan Jawi.",
+  akhlakBandCampuran: "Campuran Semua",
+  akhlakBandCampuranDesc: "Campuran situasi dan soalan Jawi semua tahap.",
+  akhlakStart: "Mula Main",
+  akhlakQuestionOf: (i, n) => `Soalan ${i} daripada ${n}`,
+  akhlakLevelMudah: "Tahun 1–2",
+  akhlakLevelCabaran: "Tahun 3–5",
+  akhlakTryAgain: "Cuba lagi, kamu boleh!",
+  akhlakPraise: ["Bagus sekali!", "Hebat, akhlak terpuji!", "Pandai! Teruskan!", "Masya-Allah, betul!", "Kamu anak yang baik!"],
+  akhlakDalil: "Dalil:",
+  akhlakSummaryTitle: "Tahniah, kamu selesai!",
+  akhlakGoodThemes: "Tema yang kamu kuasai",
+  akhlakPracticeThemes: "Tema untuk dilatih lagi",
+  akhlakAllGood: "Semua tema dalam sesi ini kamu jawab dengan baik. Hebat!",
+  akhlakKeepGoing: "Tidak mengapa — latihan menjadikan kita lebih baik. Cuba lagi ya!",
+  akhlakNewCards: "Kad akhlak baharu dalam koleksi kamu:",
+  akhlakBestLine: (stars, score) => `Terbaik: ${stars} bintang · ${score}/10 betul kali pertama`,
+  akhlakPlaysLine: (n) => `Kamu sudah bermain ${n} kali.`,
+  akhlakBack: "Kembali",
+  akhlakBelajarIntro: "Baca setiap sifat akhlak terpuji: nama Jawi, maksudnya dan dalilnya. Tekan kad untuk baca dengan kuat!",
+  akhlakKoleksiIntro: "Kad akhlak terkumpul apabila kamu menjawab soalan sifat itu dengan betul. Tiru tulisannya dalam mod Tiru Tulisan Jawi untuk tanda \"ditiru\".",
+  akhlakCardLocked: "Belum terkumpul",
+  akhlakCardTraced: "Ditiru ✓",
+  akhlakCardHint: "Jawab soalan sifat ini untuk kumpul kadnya.",
+  akhlakCardsCount: (n, total) => `Kad terkumpul: ${n}/${total}`,
+  akhlakMascotIntro: "Assalamualaikum! Jom belajar akhlak mulia sambil membaca Jawi. Pilih tahap kamu.",
+  akhlakMascotSummary: "Alhamdulillah! Kamu sudah belajar akhlak hari ini. Lihat tema yang kamu kuasai di bawah.",
+  tiruTitle: "Tiru Tulisan Jawi",
+  tiruIntro:
+    "Sambung titik-titik bernombor untuk menulis huruf dan perkataan Jawi. Ikut nombor 1, 2, 3 perlahan-lahan dengan jari kamu. Tiada markah tolak — cuba sampai berjaya!",
+  tiruModeDots: "Sambung Titik",
+  tiruModeGarisan: "Ikut Garisan",
+  tiruDotsHint: "Seret jari dari titik bernombor yang berkelip ke titik seterusnya.",
+  tiruGarisanHint: "Ikut garisan putus-putus dengan jari kamu untuk menulis huruf ini.",
+  tiruClear: "Padam",
+  tiruCheck: "Semak",
+  tiruRetry: "Cuba Lagi",
+  tiruNext: "Seterusnya",
+  tiruBack: "Kembali",
+  tiruLocked: "Terkunci",
+  tiruProgressLine: (done, total) => `Siap: ${done}/${total}`,
+  tiruScoreLine: (pct) => `Tulisan kamu meliputi ${pct}% garisan panduan.`,
+  tiruPraise3: "Masya-Allah, tulisan kamu sangat kemas!",
+  tiruPraise2: "Bagus! Tulisan kamu semakin cantik.",
+  tiruPraise1: "Baik! Terus berlatih, kamu semakin pandai.",
+  tiruPraise0: "Tidak mengapa — cuba lagi perlahan-lahan, kamu boleh!",
+  tiruMascotIntro: "Jom menulis Jawi! Sambung titik 1, 2, 3 dengan jari kamu. Perlahan-lahan ya.",
+  tiruCanvasAria: (label) => `Kanvas menulis ${label}`,
 };
 
 const en: Dict = {
@@ -365,6 +483,8 @@ const en: Dict = {
   navHuruf: "Jawi Letters",
   navSilibus: "Syllabus & UPKK",
   navMasjid: "Mosque",
+  navAkhlak: "Akhlak",
+  navTiru: "Trace Jawi",
   saveError: "Progress could not be saved to your account. Check your internet and play again.",
   avatarAria: "Player avatar",
   quit: "✕ Quit",
@@ -490,6 +610,63 @@ const en: Dict = {
   masjidWalkHint: "Tap the floor to walk",
   masjidCamHint: "Drag to spin the camera · WASD / arrow keys to walk",
   masjidLoadError: "The 3D view could not load. Tap a station to do its activity:",
+  akhlakTitle: "Praiseworthy Character",
+  akhlakIntro:
+    "Learn noble character while reading Jawi. Choose the most praiseworthy action, read Jawi akhlak words, and collect your akhlak cards. Play calmly — no timer, no losing!",
+  akhlakTabMain: "Play",
+  akhlakTabBelajar: "Learn Akhlak",
+  akhlakTabKoleksi: "Akhlak Collection",
+  akhlakBandMudah: "Years 1–2 · Easy",
+  akhlakBandMudahDesc: "Simple situations and reading Jawi akhlak words.",
+  akhlakBandCabaran: "Years 3–5 · Challenge",
+  akhlakBandCabaranDesc: "Harder situations, matching meanings and Jawi spelling.",
+  akhlakBandCampuran: "Mixed All",
+  akhlakBandCampuranDesc: "A mix of situations and Jawi questions at every level.",
+  akhlakStart: "Start Playing",
+  akhlakQuestionOf: (i, n) => `Question ${i} of ${n}`,
+  akhlakLevelMudah: "Years 1–2",
+  akhlakLevelCabaran: "Years 3–5",
+  akhlakTryAgain: "Try again, you can do it!",
+  akhlakPraise: ["Well done!", "Great, praiseworthy character!", "Clever! Keep going!", "Masha-Allah, correct!", "You are a good child!"],
+  akhlakDalil: "Evidence:",
+  akhlakSummaryTitle: "Well done, you finished!",
+  akhlakGoodThemes: "Themes you mastered",
+  akhlakPracticeThemes: "Themes to practise more",
+  akhlakAllGood: "You answered every theme in this session well. Amazing!",
+  akhlakKeepGoing: "That is okay — practice makes us better. Try again!",
+  akhlakNewCards: "New akhlak cards in your collection:",
+  akhlakBestLine: (stars, score) => `Best: ${stars} stars · ${score}/10 first-try correct`,
+  akhlakPlaysLine: (n) => `You have played ${n} times.`,
+  akhlakBack: "Back",
+  akhlakBelajarIntro: "Read each praiseworthy trait: its Jawi name, meaning and evidence. Tap a card to read it out loud!",
+  akhlakKoleksiIntro: "Akhlak cards are collected when you answer that trait's question correctly. Trace its writing in Trace Jawi mode for the \"traced\" mark.",
+  akhlakCardLocked: "Not collected yet",
+  akhlakCardTraced: "Traced ✓",
+  akhlakCardHint: "Answer this trait's question to collect its card.",
+  akhlakCardsCount: (n, total) => `Cards collected: ${n}/${total}`,
+  akhlakMascotIntro: "Assalamualaikum! Let us learn noble character while reading Jawi. Choose your level.",
+  akhlakMascotSummary: "Alhamdulillah! You learned akhlak today. See the themes you mastered below.",
+  tiruTitle: "Trace Jawi Writing",
+  tiruIntro:
+    "Connect the numbered dots to write Jawi letters and words. Follow 1, 2, 3 slowly with your finger. No marks deducted — keep trying until you succeed!",
+  tiruModeDots: "Connect the Dots",
+  tiruModeGarisan: "Follow the Line",
+  tiruDotsHint: "Drag your finger from the pulsing numbered dot to the next dot.",
+  tiruGarisanHint: "Follow the dashed line with your finger to write this letter.",
+  tiruClear: "Clear",
+  tiruCheck: "Check",
+  tiruRetry: "Try Again",
+  tiruNext: "Next",
+  tiruBack: "Back",
+  tiruLocked: "Locked",
+  tiruProgressLine: (done, total) => `Done: ${done}/${total}`,
+  tiruScoreLine: (pct) => `Your writing covers ${pct}% of the guide line.`,
+  tiruPraise3: "Masha-Allah, your writing is very neat!",
+  tiruPraise2: "Good! Your writing is getting prettier.",
+  tiruPraise1: "Nice! Keep practising, you are improving.",
+  tiruPraise0: "That is okay — try again slowly, you can do it!",
+  tiruMascotIntro: "Let us write Jawi! Connect dots 1, 2, 3 with your finger. Slowly now.",
+  tiruCanvasAria: (label) => `Writing canvas for ${label}`,
 };
 
 const jw: Dict = {
@@ -530,6 +707,8 @@ const jw: Dict = {
   navHuruf: "حروف جاوي",
   navSilibus: "سيليبوس & اوڤکک",
   navMasjid: "مسجد",
+  navAkhlak: "اخلاق",
+  navTiru: "تيرو جاوي",
   saveError: "ڤروݢريس ݢاݢل دسيمڤن ک اکاءون. سيمق اينترنيت دان چوبا ماءين سمولا.",
   avatarAria: "اۏاتر ڤماءين",
   quit: "کلوار ✕",
@@ -654,6 +833,63 @@ const jw: Dict = {
   masjidWalkHint: "تکن لنتاي اونتوق برجالن",
   masjidCamHint: "سيريت اونتوق ڤوسيڠ کاميرا",
   masjidLoadError: "ڤاڤرن 3D تيدق داڤت دمواتکن. تکن ستيسين اونتوق بوات اکتيۏيتي:",
+  akhlakTitle: "اخلاق ترڤوجي",
+  akhlakIntro:
+    "بلاجر اخلاق موليا سمبيل ممباچ جاوي. ڤيليه ڤربواتن يڠ ڤاليڠ ترڤوجي، باچ ڤرکاتاان جاوي، دان کومڤول کد اخلاق کامو. ماءين دڠن تنڠ — تياد ماس، تياد کاله!",
+  akhlakTabMain: "ماءين",
+  akhlakTabBelajar: "بلاجر اخلاق",
+  akhlakTabKoleksi: "کوليکسي اخلاق",
+  akhlakBandMudah: "تاهون 1–2 · موده",
+  akhlakBandMudahDesc: "سيتواسي ريڠکس دان باچ ڤرکاتاان جاوي اخلاق.",
+  akhlakBandCabaran: "تاهون 3–5 · چابارن",
+  akhlakBandCabaranDesc: "سيتواسي لبيه منچابر، ڤادنکن معنا دان ايجاان جاوي.",
+  akhlakBandCampuran: "چمڤورن سموا",
+  akhlakBandCampuranDesc: "چمڤورن سيتواسي دان سوءالن جاوي سموا تاهڤ.",
+  akhlakStart: "مولا ماءين",
+  akhlakQuestionOf: (i, n) => `سوءالن ${i} درڤد ${n}`,
+  akhlakLevelMudah: "تاهون 1–2",
+  akhlakLevelCabaran: "تاهون 3–5",
+  akhlakTryAgain: "چوبا لاݢي، کامو بوليه!",
+  akhlakPraise: ["باݢوس سکالي!", "هيبت، اخلاق ترڤوجي!", "ڤنداي! تروسکن!", "ماشاءالله، بتول!", "کامو انق يڠ باءيق!"],
+  akhlakDalil: "دليل:",
+  akhlakSummaryTitle: "تهنيئه، کامو سليساي!",
+  akhlakGoodThemes: "تيما يڠ کامو کواساءي",
+  akhlakPracticeThemes: "تيما اونتوق دلاتيه لاݢي",
+  akhlakAllGood: "سموا تيما دالم سيسي اين کامو جواب دڠن باءيق. هيبت!",
+  akhlakKeepGoing: "تيدق مڠاڤ — لاتيهن منجاديکن کيت لبيه باءيق. چوبا لاݢي يا!",
+  akhlakNewCards: "کد اخلاق بهارو دالم کوليکسي کامو:",
+  akhlakBestLine: (stars, score) => `ترباءيق: ${stars} بينتڠ · ${score}/10 بتول کالي ڤرتام`,
+  akhlakPlaysLine: (n) => `کامو سوده برماءين ${n} کالي.`,
+  akhlakBack: "کمبالي",
+  akhlakBelajarIntro: "باچ ستياڤ صيفت اخلاق ترڤوجي: نام جاوي، معناڽ دان دليلڽ. تکن کد اونتوق باچ دڠن کوات!",
+  akhlakKoleksiIntro: "کد اخلاق ترکومڤول اڤابيلا کامو منجواب سوءالن صيفت ايت دڠن بتول. تيرو توليسنڽ دالم مود تيرو توليسن جاوي اونتوق تندا \"دتيرو\".",
+  akhlakCardLocked: "بلوم ترکومڤول",
+  akhlakCardTraced: "دتيرو ✓",
+  akhlakCardHint: "جواب سوءالن صيفت اين اونتوق کومڤول کدڽ.",
+  akhlakCardsCount: (n, total) => `کد ترکومڤول: ${n}/${total}`,
+  akhlakMascotIntro: "السلام عليكم! جوم بلاجر اخلاق موليا سمبيل ممباچ جاوي. ڤيليه تاهڤ کامو.",
+  akhlakMascotSummary: "الحمدلله! کامو سوده بلاجر اخلاق هاري اين. ليهت تيما يڠ کامو کواساءي د باوه.",
+  tiruTitle: "تيرو توليسن جاوي",
+  tiruIntro:
+    "سمبوڠ تيتيق-تيتيق برنومبور اونتوق منوليس حروف دان ڤرکاتاان جاوي. ايکوت نومبور 1، 2، 3 ڤرلاهن-لاهن دڠن جاري کامو. تياد مرکه تولق — چوبا سمڤاي برجاي!",
+  tiruModeDots: "سمبوڠ تيتيق",
+  tiruModeGarisan: "ايکوت ݢاريسن",
+  tiruDotsHint: "سيريت جاري دري تيتيق برنومبور يڠ برکليڤ ک تيتيق ستروسڽ.",
+  tiruGarisanHint: "ايکوت ݢاريسن ڤوتوس-ڤوتوس دڠن جاري کامو اونتوق منوليس حروف اين.",
+  tiruClear: "ڤادم",
+  tiruCheck: "سيمق",
+  tiruRetry: "چوبا لاݢي",
+  tiruNext: "ستروسڽ",
+  tiruBack: "کمبالي",
+  tiruLocked: "ترکونچي",
+  tiruProgressLine: (done, total) => `سياڤ: ${done}/${total}`,
+  tiruScoreLine: (pct) => `توليسن کامو مليڤوتي ${pct}% ݢاريسن ڤندوان.`,
+  tiruPraise3: "ماشاءالله، توليسن کامو ساڠت کمس!",
+  tiruPraise2: "باݢوس! توليسن کامو سمکين چنتيق.",
+  tiruPraise1: "باءيق! تروس برلاتيه، کامو سمکين ڤنداي.",
+  tiruPraise0: "تيدق مڠاڤ — چوبا لاݢي ڤرلاهن-لاهن، کامو بوليه!",
+  tiruMascotIntro: "جوم منوليس جاوي! سمبوڠ تيتيق 1، 2، 3 دڠن جاري کامو. ڤرلاهن-لاهن يا.",
+  tiruCanvasAria: (label) => `کنۏس منوليس ${label}`,
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };
