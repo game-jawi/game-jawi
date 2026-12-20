@@ -1,0 +1,506 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* Self-hosted fonts (Aref Ruqaa + Baloo 2, woff2 in ./assets/fonts/).
+   Do NOT re-add a Google Fonts @import here: an external @import in the
+   shipped stylesheet blocks first paint until it loads or times out, and
+   on connections where fonts.googleapis.com stalls the page stays blank
+   white. Local @font-face keeps first paint fully same-origin. */
+/* Aref Ruqaa 400 arabic — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/aref-ruqaa-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* Aref Ruqaa 400 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/aref-ruqaa-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Aref Ruqaa 700 arabic — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/aref-ruqaa-700-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* Aref Ruqaa 700 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/aref-ruqaa-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Baloo 2 500 latin-ext — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Baloo 2 500 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Baloo 2 600 latin-ext — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Baloo 2 600 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Baloo 2 700 latin-ext — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Baloo 2 700 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Baloo 2 800 latin-ext — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-800-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Noto Naskh Arabic (variable 400–700) arabic — self-hosted (Google Fonts).
+   Khat Nasakh print face for quiz/learning Jawi: upright, fully dotted,
+   the style of KAFA textbooks — easy for young children to read. */
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/noto-naskh-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* Scheherazade New 400 arabic — self-hosted (Google Fonts).
+   Literacy face with extra-large dots; fills any glyph Noto Naskh lacks. */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/scheherazade-new-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* Scheherazade New 700 arabic — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/scheherazade-new-700-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* Baloo 2 800 latin — self-hosted (Google Fonts) */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/baloo-2-800-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Baloo 2", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fdf8ec;
+  --surface: #ffffff;
+  --text: #14342a;
+  --dim: #5c7268;
+  --border: #e3dcc4;
+  --accent: #0e7a4f;
+  --accent-dark: #07332a;
+  --gold: #e8a91c;
+  --sand: #f3e3bb;
+  --grass: #37b24d;
+  --coral: #ef6461;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #f7efdb;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Decorative Jawi is rendered in Khat Riq'ah (Ruqaa) style — used only for
+   the intro greeting and the Bismillah. Aref Ruqaa leads the stack; the
+   Naskh faces behind it only fill any glyph it lacks. */
+.jawi {
+  font-family: "Aref Ruqaa", "Traditional Arabic", "Scheherazade New", "Amiri", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Quiz & learning Jawi (question words, Jawi answer options, susun tiles,
+   passages, the 37-letter chart, Quran/doa text in Jalan-Jalan Masjid)
+   uses Khat Nasakh print faces instead: upright letterforms with clear,
+   fully separated dots — the style of KAFA textbooks, easy for young
+   children to read. Generous line-height keeps stacked dots and vowel
+   marks from colliding. */
+.jawi-baca {
+  font-family: "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", "Amiri", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.9;
+}
+
+/* Jawi UI mode: the whole interface uses the same Riq'ah Arabic-script stack. */
+.ui-jawi {
+  font-family: "Aref Ruqaa", "Traditional Arabic", "Scheherazade New", "Amiri", serif;
+}
+.ui-jawi .font-display {
+  font-family: inherit;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.avatar-bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+
+/* Quiz reward — "Royale Kingdoms"-style celebration (user requests: replace
+   the confetti + Dinar rain, which they found unexciting, with the big
+   match-3 reward moment — but the hero pieces must be Dinar coins, the
+   game's currency, not stars). When a practice answer is correct, three
+   chunky gold Dinar coins (stamped د) slam onto the question card ONE BY
+   ONE (left, centre, right) like a match-3 level-clear: each coin flies in
+   oversized, flipping as it drops, thuds down with an elastic
+   squash-and-stretch bounce, fires a shockwave ring and a burst of
+   sparkles, and sets off a tiny screen shake. Behind them, golden light
+   rays rotate and a halo pulses. The coins then stay, gently bobbing and
+   twinkling, until the next question. Per-coin delay / sparkle
+   --dx/--dy/--rot are set inline. The rk-star class names are kept from the
+   star version — they now carry the hero coins. */
+
+/* The whole overlay gives one quick shake as the first coin lands. */
+@keyframes rk-shake {
+  0%, 100% { transform: translate(0, 0); }
+  18% { transform: translate(-3px, 2px); }
+  36% { transform: translate(3px, -2px); }
+  54% { transform: translate(-2px, -1px); }
+  72% { transform: translate(2px, 1px); }
+}
+.rk-stage {
+  animation: rk-shake 0.38s ease-out 0.34s 1;
+}
+
+/* Rotating golden rays behind the coins. */
+@keyframes rk-rays-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg) scale(0.7); opacity: 0; }
+  12% { opacity: 0.85; }
+  to { transform: translate(-50%, -50%) rotate(40deg) scale(1); opacity: 0.55; }
+}
+.rk-rays {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  width: 460px;
+  height: 460px;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 196, 0, 0.34) 0deg 9deg, rgba(255, 196, 0, 0) 9deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: rk-rays-spin 2.6s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Warm halo glow pulsing behind the coin row. */
+@keyframes rk-halo {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.05); }
+}
+.rk-halo {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  width: 300px;
+  height: 190px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 214, 64, 0.85) 0%, rgba(255, 183, 28, 0.35) 45%, rgba(255, 183, 28, 0) 72%);
+  animation: rk-halo 1.6s ease-out forwards;
+}
+
+/* One hero coin's entrance: drops in big from above, flipping on its edge
+   (rotateY) as it falls, THUD with squash, stretch rebound, then settles
+   face-on into a gentle victory bob. The row carries the perspective so
+   the flip reads as a real coin toss. */
+.rk-row {
+  perspective: 700px;
+}
+@keyframes rk-star-in {
+  0% { opacity: 0; transform: translateY(-120px) scale(1.7) rotate(-10deg) rotateY(300deg); }
+  45% { opacity: 1; transform: translateY(6px) scale(1.22, 0.78) rotate(2deg) rotateY(24deg); }
+  62% { transform: translateY(-16px) scale(0.92, 1.1) rotate(-2deg) rotateY(-12deg); }
+  78% { transform: translateY(2px) scale(1.06, 0.95) rotate(1deg) rotateY(5deg); }
+  90% { transform: translateY(-3px) scale(0.99, 1.02) rotate(0deg) rotateY(-2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg) rotateY(0deg); }
+}
+@keyframes rk-star-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+.rk-star {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  animation: rk-star-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
+.rk-star-inner {
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(168, 110, 10, 0.45)) drop-shadow(0 0 18px rgba(255, 196, 0, 0.75));
+  animation: rk-star-bob 2.2s ease-in-out infinite;
+}
+
+/* Shockwave ring fired the instant a coin lands. */
+@keyframes rk-ring-out {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); border-width: 7px; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); border-width: 1px; }
+}
+.rk-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-style: solid;
+  border-color: rgba(255, 183, 28, 0.9);
+  border-radius: 9999px;
+  opacity: 0;
+  animation: rk-ring-out 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Sparkles bursting outward from each landed coin. */
+@keyframes rk-spark-fly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); }
+}
+.rk-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #ffb703;
+  opacity: 0;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 196, 0, 0.9);
+  animation: rk-spark-fly 0.85s cubic-bezier(0.15, 0.6, 0.4, 1) forwards;
+  pointer-events: none;
+}
+
+/* Small gold Dinar coins that pop and arc away as garnish on each thud. */
+@keyframes rk-coin-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotateY(0deg); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotateY(660deg); }
+}
+.rk-coin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #ffe98a 0%, #ffd43b 38%, #e8a91c 72%, #c07f10 100%);
+  border: 2px solid #a86e0a;
+  box-shadow: 0 0 10px rgba(255, 212, 59, 0.9), inset 0 0 0 2px #ffec99;
+  color: #7c5f1a;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  animation: rk-coin-pop 1s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+  pointer-events: none;
+}
+
+/* Twinkling sparkles that keep glinting around the settled coins. */
+@keyframes rk-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(50deg); }
+}
+.rk-twinkle {
+  position: absolute;
+  color: #ffc300;
+  line-height: 1;
+  text-shadow: 0 0 9px rgba(255, 196, 0, 0.95);
+  animation: rk-twinkle 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Intro splash: the السلام عليكم greeting is revealed word by word.
+   The greeting is split into per-WORD spans in normal RTL flow, so each
+   word fades/pops in sequence. Never split per letter: Arabic/Jawi letters
+   join contextually, and per-letter spans would render every letter in its
+   isolated form, making the word look misspelled. */
+@keyframes intro-letter {
+  from { opacity: 0; transform: translateY(14px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.12); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-letter 0.45s ease-out forwards;
+}
+
+@keyframes intro-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.intro-fade-up {
+  opacity: 0;
+  animation: intro-fade-up 0.5s ease-out forwards;
+}
+
+/* Intro splash: the Masjid Nabawi doors slide open — left panel to the
+   left, right panel to the right — disappearing behind the wall (the scene
+   wrapper clips them and the wall SVG sits above them). The golden glow
+   behind brightens as the doors part. Delays/durations are set inline so
+   the greeting reveal can be sequenced after the doors finish. */
+@keyframes door-open-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-103%); }
+}
+@keyframes door-open-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(103%); }
+}
+.intro-door-left {
+  animation-name: door-open-left;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+.intro-door-right {
+  animation-name: door-open-right;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes intro-glow-up {
+  from { filter: brightness(0.5); }
+  to { filter: brightness(1.08); }
+}
+.intro-glow {
+  animation-name: intro-glow-up;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.intro-leaving {
+  animation: intro-out 0.35s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-bob, .pop-in { animation: none; }
+  .rk-rays, .rk-halo, .rk-ring, .rk-spark, .rk-coin, .rk-twinkle { animation: none; opacity: 0; }
+  .rk-stage, .rk-star-inner { animation: none; }
+  .rk-star { animation-duration: 0.01s; animation-delay: 0s !important; }
+  .intro-letter, .intro-fade-up, .intro-door-left, .intro-door-right, .intro-glow {
+    animation-duration: 0.01s;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Phone tap targets: at least 36px tall for game controls. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

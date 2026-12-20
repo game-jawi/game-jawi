@@ -1,0 +1,659 @@
+// UI language support: Melayu (Rumi), English, Jawi script.
+// Only UI labels and instructions are translated here. Learning content —
+// Jawi question prompts, options, passages, explanations, location names and
+// facts, letter names, shop item names — stays as authored in game-data.ts.
+
+export type Lang = "ms" | "en" | "jw";
+
+export const LANGS: { id: Lang; label: string }[] = [
+  { id: "ms", label: "Melayu" },
+  { id: "en", label: "English" },
+  { id: "jw", label: "جاوي" },
+];
+
+export interface Dict {
+  language: string;
+  loading: string;
+  introGreeting: string;
+  introTap: string;
+  // Auth
+  tagline: string;
+  loginTab: string;
+  registerTab: string;
+  displayName: string;
+  displayNamePh: string;
+  username: string;
+  usernamePh: string;
+  password: string;
+  passwordPh: string;
+  rememberMe: string;
+  wait: string;
+  loginBtn: string;
+  registerBtn: string;
+  authNote: string;
+  errNoUsername: string;
+  errNoPassword: string;
+  errNoDisplay: string;
+  loginFailed: string;
+  registerFailed: string;
+  // HUD / nav
+  coinsAria: (n: number) => string;
+  starsAria: (n: number) => string;
+  logout: string;
+  logoutAria: string;
+  soundMuteAria: string;
+  soundUnmuteAria: string;
+  navAria: string;
+  navPeta: string;
+  navKedai: string;
+  navHuruf: string;
+  navSilibus: string;
+  navMasjid: string;
+  saveError: string;
+  avatarAria: string;
+  // Quiz
+  quit: string;
+  quitAria: string;
+  timeLeftAria: string;
+  progressAria: string;
+  marksWord: string;
+  susunPlaceholder: string;
+  yourAnswerAria: string;
+  tileChoicesAria: string;
+  removeTileAria: (tile: string) => string;
+  pickTileAria: (tile: string) => string;
+  typeLabel: string;
+  typePlaceholder: string;
+  correctMsg: string;
+  wrongMsg: string;
+  correctAnswerLabel: string;
+  checkAnswer: string;
+  finishBtn: string;
+  nextBtn: string;
+  starsOfAria: (n: number) => string;
+  // Level / exam chrome
+  levelSubtitle: (year: number, title: string) => string;
+  examTitle: string;
+  examSubtitle: string;
+  secA: string;
+  secB: string;
+  secC: string;
+  secD: string;
+  secE: string;
+  yearTitles: Record<number, string>;
+  // Results
+  correctOf: (c: number, t: number) => string;
+  coinsPlus: (n: number) => string;
+  needStar: string;
+  playAgain: string;
+  backToMap: string;
+  examResultTitle: string;
+  grade1: string;
+  grade2: string;
+  grade3: string;
+  grade4: string;
+  examCorrectLine: (c: number, t: number, m: number) => string;
+  bestScore: (m: number) => string;
+  examNote: string;
+  tryAgain: string;
+  // Map
+  mapTagline: string;
+  yearLabel: (y: number) => string;
+  playAtAria: (name: string, y: number) => string;
+  lockedAria: (name: string) => string;
+  playBtn: string;
+  lockedBadge: string;
+  upkkCardTitle: string;
+  upkkDesc: (best: number | null) => string;
+  startExam: string;
+  upkkLocked: (n: number) => string;
+  // Shop
+  yourAvatar: string;
+  coinsWord: string;
+  skinLabel: string;
+  skinGroupAria: string;
+  skinAria: (i: number) => string;
+  headLabel: string;
+  headGroupAria: string;
+  bajuLabel: string;
+  bajuGroupAria: string;
+  noneOpt: string;
+  defaultBaju: string;
+  shopTitle: string;
+  notEnough: string;
+  boughtMsg: string;
+  ownedBtn: string;
+  ownedAria: (name: string) => string;
+  buyAria: (name: string, price: number) => string;
+  // Huruf
+  hurufTitle: string;
+  sayIt: string;
+  letterAria: (nama: string) => string;
+  saksiTitle: string;
+  saksiDesc: string;
+  ajnabiTitle: string;
+  ajnabiDesc: string;
+  tambahanTitle: string;
+  tambahanDesc: string;
+  // Silibus
+  silibusTitle: string;
+  silibusTopics: Record<number, string>;
+  khatNote: string;
+  upkkFormatTitle: string;
+  upkkFormatSub: string;
+  upkkRows: [string, string][];
+  sourceNote: string;
+  // Jalan-Jalan Masjid
+  masjidTitle: string;
+  masjidIntro: string;
+  masjidStepOf: (i: number, n: number) => string;
+  masjidNext: string;
+  masjidTryAgain: string;
+  masjidDoneTitle: string;
+  masjidDoneBody: (coins: number) => string;
+  masjidCollect: string;
+  masjidDoneCount: (done: number, total: number) => string;
+  masjidGoAria: (name: string) => string;
+  masjidDoneBadge: string;
+  masjidWalkHint: string;
+  masjidCamHint: string;
+  masjidLoadError: string;
+}
+
+const ms: Dict = {
+  language: "Bahasa",
+  loading: "Memuatkan Game Jawi…",
+  introGreeting: "Assalamualaikum",
+  introTap: "Tekan di mana-mana untuk mula",
+  tagline:
+    "Jelajah taman 20 masjid terkenal dunia, jawab kuiz Jawi KAFA Tahun 1–5, kumpul dinar dan bersedia untuk UPKK!",
+  loginTab: "Log Masuk",
+  registerTab: "Daftar Baru",
+  displayName: "Nama panggilan",
+  displayNamePh: "Contoh: Ahmad",
+  username: "Nama pengguna",
+  usernamePh: "Contoh: ahmad2026",
+  password: "Kata laluan",
+  passwordPh: "Sekurang-kurangnya 4 huruf",
+  rememberMe: "Ingat nama pengguna & kata laluan saya",
+  wait: "Sila tunggu…",
+  loginBtn: "Masuk & Main",
+  registerBtn: "Daftar & Main",
+  authNote:
+    "Progress, dinar dan avatar disimpan dalam akaun kamu — log masuk di telefon mana pun, progress ikut sama.",
+  errNoUsername: "Isi nama pengguna dahulu.",
+  errNoPassword: "Isi kata laluan dahulu.",
+  errNoDisplay: "Isi nama panggilan dahulu.",
+  loginFailed: "Log masuk gagal. Cuba lagi.",
+  registerFailed: "Pendaftaran gagal. Cuba lagi.",
+  coinsAria: (n) => `${n} dinar`,
+  starsAria: (n) => `${n} bintang`,
+  logout: "Keluar",
+  logoutAria: "Log keluar",
+  soundMuteAria: "Matikan bunyi",
+  soundUnmuteAria: "Hidupkan bunyi",
+  navAria: "Menu utama",
+  navPeta: "Peta Masjid",
+  navKedai: "Kedai & Avatar",
+  navHuruf: "Huruf Jawi",
+  navSilibus: "Silibus & UPKK",
+  navMasjid: "Masjid",
+  saveError: "Progress gagal disimpan ke akaun. Semak internet dan cuba main semula.",
+  avatarAria: "Avatar pemain",
+  quit: "✕ Keluar",
+  quitAria: "Keluar kuiz",
+  timeLeftAria: "Masa berbaki",
+  progressAria: "Kemajuan kuiz",
+  marksWord: "markah",
+  susunPlaceholder: "Tekan kepingan di bawah ikut urutan…",
+  yourAnswerAria: "Jawapan kamu",
+  tileChoicesAria: "Kepingan pilihan",
+  removeTileAria: (tile) => `Buang kepingan ${tile}`,
+  pickTileAria: (tile) => `Pilih kepingan ${tile}`,
+  typeLabel: "Taip jawapan kamu (Rumi)",
+  typePlaceholder: "Taip di sini…",
+  correctMsg: "Betul! Bagus!",
+  wrongMsg: "Belum tepat — cuba ingat ni:",
+  correctAnswerLabel: "Jawapan yang betul:",
+  checkAnswer: "Semak Jawapan",
+  finishBtn: "Siap — Hantar",
+  nextBtn: "Soalan Seterusnya",
+  starsOfAria: (n) => `${n} daripada 3 bintang`,
+  levelSubtitle: (year, title) => `Taman masjid · Tahun ${year} — ${title}`,
+  examTitle: "Simulasi UPKK — Jawi & Khat (UPKK 05)",
+  examSubtitle: "70 markah · 1 jam 15 minit · Bahagian A–E",
+  secA: "Bahagian A — Perkara Asas",
+  secB: "Bahagian B — Aneka Pilihan",
+  secC: "Bahagian C — Pelbagai Bentuk",
+  secD: "Bahagian D — Subjektif",
+  secE: "Bahagian E — Khat",
+  yearTitles: {
+    1: "Asas Huruf & Suku Kata",
+    2: "Perkataan Panjang & Ayat Pendek",
+    3: "Imbuhan, Diftong & Kata Ganda",
+    4: "Hamzah, Akronim & Jenis Ayat",
+    5: "Teks, Rumikan & Khat Lanjutan",
+  },
+  correctOf: (c, t) => `${c} daripada ${t} soalan betul`,
+  coinsPlus: (n) => `+${n} dinar`,
+  needStar:
+    "Dapat sekurang-kurangnya 1 bintang (3 soalan betul) untuk buka lokasi seterusnya. Cuba lagi!",
+  playAgain: "Main Semula",
+  backToMap: "Kembali ke Peta",
+  examResultTitle: "Keputusan Simulasi UPKK 05",
+  grade1: "Cemerlang!",
+  grade2: "Baik!",
+  grade3: "Sederhana — teruskan latihan",
+  grade4: "Teruskan usaha — latih lagi di peta",
+  examCorrectLine: (c, t, m) => `${c} daripada ${t} soalan betul · +${m} dinar`,
+  bestScore: (m) => `Markah terbaik kamu: ${m}/70`,
+  examNote:
+    "Ini simulasi latihan ikut format UPKK 05 mulai 2024 (Bahagian A–E, 70 markah, 75 minit). Dalam peperiksaan sebenar, Bahagian D dan E dijawab bertulis tangan dalam Jawi — teruskan berlatih menulis di atas kertas juga!",
+  tryAgain: "Cuba Lagi",
+  mapTagline: "Taman Masjid Dunia — ikut laluan, jawab kuiz, kumpul bintang!",
+  yearLabel: (y) => `Tahun ${y}`,
+  playAtAria: (name, y) => `Main di ${name}, Tahun ${y}`,
+  lockedAria: (name) => `${name} masih terkunci`,
+  playBtn: "Main",
+  lockedBadge: "Terkunci",
+  upkkCardTitle: "Simulasi UPKK — Jawi & Khat",
+  upkkDesc: (best) =>
+    `Format sebenar UPKK 05 mulai 2024: Bahagian A–E, 70 markah, 1 jam 15 minit.${best !== null ? ` Markah terbaik kamu: ${best}/70.` : ""}`,
+  startExam: "Mula Simulasi UPKK",
+  upkkLocked: (n) =>
+    `Kumpul 12 bintang di peta untuk buka mod UPKK. Kamu sekarang ada ${n} bintang.`,
+  yourAvatar: "Avatar Kamu",
+  coinsWord: "Dinar",
+  skinLabel: "WARNA KULIT",
+  skinGroupAria: "Pilih warna kulit",
+  skinAria: (i) => `Warna kulit ${i}`,
+  headLabel: "KEPALA / TOPI",
+  headGroupAria: "Pilih gaya kepala",
+  bajuLabel: "BAJU",
+  bajuGroupAria: "Pilih baju",
+  noneOpt: "Tiada",
+  defaultBaju: "Baju Hijau",
+  shopTitle: "Kedai — beli dengan dinar",
+  notEnough: "Dinar tak cukup — main lagi di peta untuk kumpul dinar!",
+  boughtMsg: "Berjaya dibeli! Pakai dari pilihan avatar di atas.",
+  ownedBtn: "Dimiliki ✓",
+  ownedAria: (name) => `${name} sudah dimiliki`,
+  buyAria: (name, price) => `Beli ${name} dengan ${price} dinar`,
+  hurufTitle: "37 Huruf Jawi — tekan untuk tengok",
+  sayIt: "Sebut nama huruf ini kuat-kuat!",
+  letterAria: (nama) => `Huruf ${nama}`,
+  saksiTitle: "Huruf Saksi (vokal)",
+  saksiDesc: "Alif, wau dan ya membawa bunyi vokal.",
+  ajnabiTitle: "Huruf Ajnabi",
+  ajnabiDesc: "Tidak boleh disambung dengan huruf selepasnya.",
+  tambahanTitle: "Huruf Tambahan Melayu",
+  tambahanDesc: "Ca, Nga, Pa, Ga, Va, Nya — tiada dalam abjad Arab.",
+  silibusTitle: "Silibus KAFA Jawi ikut Tahun",
+  silibusTopics: {
+    1: "37 huruf Jawi tunggal, huruf bersambung (awal/tengah/akhir), suku kata terbuka (ba, bi, bu) & tertutup (lan, tik), perkataan dua suku kata.",
+    2: "Perkataan tiga suku kata atau lebih, rangkai kata, ayat dan teks pendek.",
+    3: "Imbuhan awalan, akhiran & apitan; diftong; vokal berganding; kata ganda; kata serapan Bahasa Arab & Inggeris.",
+    4: "Hamzah, perkataan tradisi, kata pinjaman, akronim & singkatan (JAKIM, TADIKA), tanda baca, lima jenis ayat, Khat Nasakh.",
+    5: "Pelbagai teks (cerita, berita, surat kiriman, pantun), tukar teks Jawi ↔ Rumi, Khat Riq'ah & Thuluth.",
+  },
+  khatNote:
+    "Nota: penempatan Khat berbeza sedikit antara sumber — DSKP meletakkan Khat Nasakh di Tahun 5, manakala objektif peperiksaan JAKIM (UPKK mulai 2024) meletakkannya di Tahun 4 dan Riq'ah & Thuluth di Tahun 5. Permainan ini mengikut objektif peperiksaan JAKIM; sahkan dengan guru KAFA dan buku teks JAKIM terkini.",
+  upkkFormatTitle: "Format UPKK 05 — Jawi & Khat (mulai 2024)",
+  upkkFormatSub:
+    "70 markah · 1 jam 15 minit · cakupan Tahun 3–5 + Perkara Asas · semua jawapan bertulis dalam Jawi.",
+  upkkRows: [
+    ["A — Perkara Asas", "Huruf tunggal, huruf bersambung, suku kata, perkataan mudah"],
+    ["B — Aneka Pilihan", "10 soalan aneka pilihan / gabungan"],
+    ["C — Pelbagai Bentuk", "Isi tempat kosong, padanan, Betul/Salah, kelaskan"],
+    ["D — Subjektif", "Rumikan / Jawikan, bina ayat, kefahaman petikan"],
+    ["E — Khat", "Menulis khat dengan tangan"],
+  ],
+  sourceNote:
+    "Sumber: Format Instrumen UPKK Mulai 2024 (JAKIM, salinan semula) dan slaid Format UPKK 05 Jawi dan Khat, Unit Peperiksaan Bahagian Pendidikan JAKIM. Tiada PDF rasmi ditemui untuk muat turun awam — untuk pengesahan muktamad rujuk SIMPENI JAKIM atau guru KAFA.",
+  masjidTitle: "Jalan-Jalan Masjid",
+  masjidIntro:
+    "Tekan mana-mana tempat dalam masjid untuk berjalan ke sana. Pergi ke stesen berwarna dan buat aktiviti — setiap aktiviti yang siap beri dinar!",
+  masjidStepOf: (i, n) => `Langkah ${i} daripada ${n}`,
+  masjidNext: "Seterusnya",
+  masjidTryAgain: "Belum betul — cuba lagi ya!",
+  masjidDoneTitle: "Tahniah, aktiviti siap!",
+  masjidDoneBody: (coins) => `Kamu dapat ${coins} dinar. Dinar disimpan dalam akaun kamu.`,
+  masjidCollect: "Kutip & Sambung Main",
+  masjidDoneCount: (done, total) => `Aktiviti siap: ${done}/${total}`,
+  masjidGoAria: (name) => `Berjalan ke ${name}`,
+  masjidDoneBadge: "Siap",
+  masjidWalkHint: "Tekan lantai untuk berjalan",
+  masjidCamHint: "Seret untuk pusing kamera · WASD / kekunci anak panah untuk berjalan",
+  masjidLoadError: "Paparan 3D tidak dapat dimuatkan. Tekan stesen untuk buat aktiviti:",
+};
+
+const en: Dict = {
+  language: "Language",
+  loading: "Loading Jawi Game…",
+  introGreeting: "Assalamualaikum",
+  introTap: "Tap anywhere to start",
+  tagline:
+    "Explore the gardens of 20 famous mosques around the world, answer KAFA Jawi quizzes for Years 1–5, collect dinars and get ready for UPKK!",
+  loginTab: "Log In",
+  registerTab: "Register",
+  displayName: "Nickname",
+  displayNamePh: "Example: Ahmad",
+  username: "Username",
+  usernamePh: "Example: ahmad2026",
+  password: "Password",
+  passwordPh: "At least 4 characters",
+  rememberMe: "Remember my username & password",
+  wait: "Please wait…",
+  loginBtn: "Log In & Play",
+  registerBtn: "Register & Play",
+  authNote:
+    "Your progress, dinars and avatar are saved in your account — log in on any phone and your progress follows you.",
+  errNoUsername: "Enter your username first.",
+  errNoPassword: "Enter your password first.",
+  errNoDisplay: "Enter your nickname first.",
+  loginFailed: "Login failed. Try again.",
+  registerFailed: "Registration failed. Try again.",
+  coinsAria: (n) => `${n} dinars`,
+  starsAria: (n) => `${n} stars`,
+  logout: "Log out",
+  logoutAria: "Log out",
+  soundMuteAria: "Mute sounds",
+  soundUnmuteAria: "Turn sounds on",
+  navAria: "Main menu",
+  navPeta: "Mosque Map",
+  navKedai: "Shop & Avatar",
+  navHuruf: "Jawi Letters",
+  navSilibus: "Syllabus & UPKK",
+  navMasjid: "Mosque",
+  saveError: "Progress could not be saved to your account. Check your internet and play again.",
+  avatarAria: "Player avatar",
+  quit: "✕ Quit",
+  quitAria: "Quit quiz",
+  timeLeftAria: "Time remaining",
+  progressAria: "Quiz progress",
+  marksWord: "marks",
+  susunPlaceholder: "Tap the tiles below in order…",
+  yourAnswerAria: "Your answer",
+  tileChoicesAria: "Tile choices",
+  removeTileAria: (tile) => `Remove tile ${tile}`,
+  pickTileAria: (tile) => `Pick tile ${tile}`,
+  typeLabel: "Type your answer (Rumi)",
+  typePlaceholder: "Type here…",
+  correctMsg: "Correct! Well done!",
+  wrongMsg: "Not quite — remember this:",
+  correctAnswerLabel: "The correct answer:",
+  checkAnswer: "Check Answer",
+  finishBtn: "Done — Submit",
+  nextBtn: "Next Question",
+  starsOfAria: (n) => `${n} of 3 stars`,
+  levelSubtitle: (year, title) => `Mosque garden · Year ${year} — ${title}`,
+  examTitle: "UPKK Simulation — Jawi & Khat (UPKK 05)",
+  examSubtitle: "70 marks · 1 hour 15 minutes · Sections A–E",
+  secA: "Section A — Basics",
+  secB: "Section B — Multiple Choice",
+  secC: "Section C — Various Forms",
+  secD: "Section D — Subjective",
+  secE: "Section E — Khat",
+  yearTitles: {
+    1: "Letter Basics & Syllables",
+    2: "Long Words & Short Sentences",
+    3: "Affixes, Diphthongs & Reduplication",
+    4: "Hamzah, Acronyms & Sentence Types",
+    5: "Texts, Romanising & Advanced Khat",
+  },
+  correctOf: (c, t) => `${c} of ${t} questions correct`,
+  coinsPlus: (n) => `+${n} dinars`,
+  needStar: "Get at least 1 star (3 correct answers) to unlock the next location. Try again!",
+  playAgain: "Play Again",
+  backToMap: "Back to Map",
+  examResultTitle: "UPKK 05 Simulation Result",
+  grade1: "Excellent!",
+  grade2: "Good!",
+  grade3: "Fair — keep practising",
+  grade4: "Keep going — practise more on the map",
+  examCorrectLine: (c, t, m) => `${c} of ${t} questions correct · +${m} dinars`,
+  bestScore: (m) => `Your best score: ${m}/70`,
+  examNote:
+    "This is a practice simulation following the UPKK 05 format from 2024 (Sections A–E, 70 marks, 75 minutes). In the real exam, Sections D and E are answered handwritten in Jawi — keep practising writing on paper too!",
+  tryAgain: "Try Again",
+  mapTagline: "World Mosque Gardens — follow the path, answer quizzes, collect stars!",
+  yearLabel: (y) => `Year ${y}`,
+  playAtAria: (name, y) => `Play at ${name}, Year ${y}`,
+  lockedAria: (name) => `${name} is still locked`,
+  playBtn: "Play",
+  lockedBadge: "Locked",
+  upkkCardTitle: "UPKK Simulation — Jawi & Khat",
+  upkkDesc: (best) =>
+    `The real UPKK 05 format from 2024: Sections A–E, 70 marks, 1 hour 15 minutes.${best !== null ? ` Your best score: ${best}/70.` : ""}`,
+  startExam: "Start UPKK Simulation",
+  upkkLocked: (n) => `Collect 12 stars on the map to unlock UPKK mode. You now have ${n} stars.`,
+  yourAvatar: "Your Avatar",
+  coinsWord: "Dinars",
+  skinLabel: "SKIN COLOUR",
+  skinGroupAria: "Choose skin colour",
+  skinAria: (i) => `Skin colour ${i}`,
+  headLabel: "HEAD / HAT",
+  headGroupAria: "Choose head style",
+  bajuLabel: "SHIRT",
+  bajuGroupAria: "Choose shirt",
+  noneOpt: "None",
+  defaultBaju: "Green Shirt",
+  shopTitle: "Shop — buy with dinars",
+  notEnough: "Not enough dinars — play more on the map to collect dinars!",
+  boughtMsg: "Bought! Wear it from the avatar choices above.",
+  ownedBtn: "Owned ✓",
+  ownedAria: (name) => `${name} already owned`,
+  buyAria: (name, price) => `Buy ${name} for ${price} dinars`,
+  hurufTitle: "37 Jawi Letters — tap to view",
+  sayIt: "Say this letter's name out loud!",
+  letterAria: (nama) => `Letter ${nama}`,
+  saksiTitle: "Witness Letters (vowels)",
+  saksiDesc: "Alif, wau and ya carry the vowel sounds.",
+  ajnabiTitle: "Ajnabi Letters",
+  ajnabiDesc: "Cannot be joined to the letter after them.",
+  tambahanTitle: "Extra Malay Letters",
+  tambahanDesc: "Ca, Nga, Pa, Ga, Va, Nya — not in the Arabic alphabet.",
+  silibusTitle: "KAFA Jawi Syllabus by Year",
+  silibusTopics: {
+    1: "37 single Jawi letters, joined letters (start/middle/end), open syllables (ba, bi, bu) & closed syllables (lan, tik), two-syllable words.",
+    2: "Words of three syllables or more, word phrases, short sentences and texts.",
+    3: "Prefixes, suffixes & circumfixes; diphthongs; vowel clusters; reduplication; loanwords from Arabic & English.",
+    4: "Hamzah, traditional words, loanwords, acronyms & abbreviations (JAKIM, TADIKA), punctuation, five sentence types, Khat Nasakh.",
+    5: "Various texts (stories, news, letters, pantun), converting text Jawi ↔ Rumi, Khat Riq'ah & Thuluth.",
+  },
+  khatNote:
+    "Note: Khat placement differs slightly between sources — the DSKP places Khat Nasakh in Year 5, while the JAKIM exam objectives (UPKK from 2024) place it in Year 4 and Riq'ah & Thuluth in Year 5. This game follows the JAKIM exam objectives; please confirm with your KAFA teacher and the latest JAKIM textbook.",
+  upkkFormatTitle: "UPKK 05 Format — Jawi & Khat (from 2024)",
+  upkkFormatSub:
+    "70 marks · 1 hour 15 minutes · covers Years 3–5 + Basics · all answers written in Jawi.",
+  upkkRows: [
+    ["A — Basics", "Single letters, joined letters, syllables, simple words"],
+    ["B — Multiple Choice", "10 multiple-choice / combined questions"],
+    ["C — Various Forms", "Fill in the blanks, matching, True/False, classify"],
+    ["D — Subjective", "Romanise / Jawi-ise, build sentences, passage comprehension"],
+    ["E — Khat", "Writing khat by hand"],
+  ],
+  sourceNote:
+    "Sources: UPKK Instrument Format from 2024 (JAKIM, republished copy) and the UPKK 05 Jawi and Khat Format slides, Examination Unit, JAKIM Education Division. No official PDF was found for public download — for final confirmation refer to SIMPENI JAKIM or your KAFA teacher.",
+  masjidTitle: "Mosque Walkabout",
+  masjidIntro:
+    "Tap anywhere inside the mosque to walk there. Visit a coloured station and do its activity — every finished activity earns dinars!",
+  masjidStepOf: (i, n) => `Step ${i} of ${n}`,
+  masjidNext: "Next",
+  masjidTryAgain: "Not quite — try again!",
+  masjidDoneTitle: "Well done, activity complete!",
+  masjidDoneBody: (coins) => `You earned ${coins} dinars. They are saved in your account.`,
+  masjidCollect: "Collect & Keep Playing",
+  masjidDoneCount: (done, total) => `Activities done: ${done}/${total}`,
+  masjidGoAria: (name) => `Walk to ${name}`,
+  masjidDoneBadge: "Done",
+  masjidWalkHint: "Tap the floor to walk",
+  masjidCamHint: "Drag to spin the camera · WASD / arrow keys to walk",
+  masjidLoadError: "The 3D view could not load. Tap a station to do its activity:",
+};
+
+const jw: Dict = {
+  language: "بهاس",
+  loading: "ممواتکن ݢيم جاوي…",
+  introGreeting: "السلام عليكم",
+  introTap: "تکن دمان٢ اونتوق مولا",
+  tagline:
+    "جلاجه تامن 20 مسجد ترکنل دنيا، جواب کوءيز جاوي کافا تاهون 1–5، کومڤول دينر دان برسديا اونتوق اوڤکک!",
+  loginTab: "لوݢ ماسوق",
+  registerTab: "دفتر بارو",
+  displayName: "نام ڤڠݢيلن",
+  displayNamePh: "چونتوه: احمد",
+  username: "نام ڤڠݢونا",
+  usernamePh: "ahmad2026 :چونتوه",
+  password: "کات لالوان",
+  passwordPh: "سکورڠ-کورڠڽ 4 حروف",
+  rememberMe: "ايڠت نام ڤڠݢونا & کات لالوان ساي",
+  wait: "سيلا توڠݢو…",
+  loginBtn: "ماسوق & ماءين",
+  registerBtn: "دفتر & ماءين",
+  authNote:
+    "ڤروݢريس، دينر دان اۏاتر دسيمڤن دالم اکاءون کامو — لوݢ ماسوق د تيليفون مان ڤون، ڤروݢريس ايکوت سام.",
+  errNoUsername: "ايسي نام ڤڠݢونا دهولو.",
+  errNoPassword: "ايسي کات لالوان دهولو.",
+  errNoDisplay: "ايسي نام ڤڠݢيلن دهولو.",
+  loginFailed: "لوݢ ماسوق ݢاݢل. چوبا لاݢي.",
+  registerFailed: "ڤندفترن ݢاݢل. چوبا لاݢي.",
+  coinsAria: (n) => `${n} دينر`,
+  starsAria: (n) => `${n} بينتڠ`,
+  logout: "کلوار",
+  logoutAria: "لوݢ کلوار",
+  soundMuteAria: "ماتيکن بوني",
+  soundUnmuteAria: "هيدوڤکن بوني",
+  navAria: "مينو اوتام",
+  navPeta: "ڤتا مسجد",
+  navKedai: "کداي & اۏاتر",
+  navHuruf: "حروف جاوي",
+  navSilibus: "سيليبوس & اوڤکک",
+  navMasjid: "مسجد",
+  saveError: "ڤروݢريس ݢاݢل دسيمڤن ک اکاءون. سيمق اينترنيت دان چوبا ماءين سمولا.",
+  avatarAria: "اۏاتر ڤماءين",
+  quit: "کلوار ✕",
+  quitAria: "کلوار کوءيز",
+  timeLeftAria: "ماس برباقي",
+  progressAria: "کماجوان کوءيز",
+  marksWord: "مرکه",
+  susunPlaceholder: "تکن کڤيڠن د باوه ايکوت اوروتن…",
+  yourAnswerAria: "جوابن کامو",
+  tileChoicesAria: "کڤيڠن ڤيليهن",
+  removeTileAria: (tile) => `بواڠ کڤيڠن ${tile}`,
+  pickTileAria: (tile) => `ڤيليه کڤيڠن ${tile}`,
+  typeLabel: "تاءيڤ جوابن کامو (رومي)",
+  typePlaceholder: "تاءيڤ د سيني…",
+  correctMsg: "بتول! باݢوس!",
+  wrongMsg: "بلوم تڤت — چوبا ايڠت اين:",
+  correctAnswerLabel: "جوابن يڠ بتول:",
+  checkAnswer: "سيمق جوابن",
+  finishBtn: "سياڤ — هنتر",
+  nextBtn: "سوءالن ستروسڽ",
+  starsOfAria: (n) => `${n} درڤد 3 بينتڠ`,
+  levelSubtitle: (year, title) => `تامن مسجد · تاهون ${year} — ${title}`,
+  examTitle: "سيمولاسي اوڤکک — جاوي & خط (اوڤکک 05)",
+  examSubtitle: "70 مرکه · 1 جم 15 مينيت · بهاݢين A–E",
+  secA: "بهاݢين A — ڤرکارا اساس",
+  secB: "بهاݢين B — انيکا ڤيليهن",
+  secC: "بهاݢين C — ڤلباݢاي بنتوق",
+  secD: "بهاݢين D — سوبجيکتيف",
+  secE: "بهاݢين E — خط",
+  yearTitles: {
+    1: "اساس حروف & سوکو کات",
+    2: "ڤرکاتاان ڤنجڠ & ايات ڤينديق",
+    3: "ايمبوهن، ديفتوڠ & کات ݢندا",
+    4: "همزة، اکرونيم & جنيس ايات",
+    5: "تيکس، روميکن & خط لنجوتن",
+  },
+  correctOf: (c, t) => `${c} درڤد ${t} سوءالن بتول`,
+  coinsPlus: (n) => `+${n} دينر`,
+  needStar: "داڤت سکورڠ-کورڠڽ 1 بينتڠ (3 سوءالن بتول) اونتوق بوکا لوکاسي ستروسڽ. چوبا لاݢي!",
+  playAgain: "ماءين سمولا",
+  backToMap: "کمبالي ک ڤتا",
+  examResultTitle: "کڤوتوسن سيمولاسي اوڤکک 05",
+  grade1: "چمرلڠ!",
+  grade2: "باءيق!",
+  grade3: "سدرهان — تروسکن لاتيهن",
+  grade4: "تروسکن اوسها — لاتيه لاݢي د ڤتا",
+  examCorrectLine: (c, t, m) => `${c} درڤد ${t} سوءالن بتول · +${m} دينر`,
+  bestScore: (m) => `مرکه ترباءيق کامو: ${m}/70`,
+  examNote:
+    "اين سيمولاسي لاتيهن ايکوت فورمت اوڤکک 05 مولاءي 2024 (بهاݢين A–E، 70 مرکه، 75 مينيت). دالم ڤڤريقساءن سبنر، بهاݢين D دان E دجواب برتوليس تاڠن دالم جاوي — تروسکن برلاتيه منوليس د اتس کرتس جوݢ!",
+  tryAgain: "چوبا لاݢي",
+  mapTagline: "تامن مسجد دنيا — ايکوت لالوان، جواب کوءيز، کومڤول بينتڠ!",
+  yearLabel: (y) => `تاهون ${y}`,
+  playAtAria: (name, y) => `ماءين د ${name}، تاهون ${y}`,
+  lockedAria: (name) => `${name} ماسيه ترکونچي`,
+  playBtn: "ماءين",
+  lockedBadge: "ترکونچي",
+  upkkCardTitle: "سيمولاسي اوڤکک — جاوي & خط",
+  upkkDesc: (best) =>
+    `فورمت سبنر اوڤکک 05 مولاءي 2024: بهاݢين A–E، 70 مرکه، 1 جم 15 مينيت.${best !== null ? ` مرکه ترباءيق کامو: ${best}/70.` : ""}`,
+  startExam: "مولا سيمولاسي اوڤکک",
+  upkkLocked: (n) => `کومڤول 12 بينتڠ د ڤتا اونتوق بوکا مود اوڤکک. کامو سکارڠ اد ${n} بينتڠ.`,
+  yourAvatar: "اۏاتر کامو",
+  coinsWord: "دينر",
+  skinLabel: "ورنا کوليت",
+  skinGroupAria: "ڤيليه ورنا کوليت",
+  skinAria: (i) => `ورنا کوليت ${i}`,
+  headLabel: "کڤالا / توڤي",
+  headGroupAria: "ڤيليه ݢاي کڤالا",
+  bajuLabel: "باجو",
+  bajuGroupAria: "ڤيليه باجو",
+  noneOpt: "تياد",
+  defaultBaju: "باجو هيجاو",
+  shopTitle: "کداي — بلي دڠن دينر",
+  notEnough: "دينر تق چوکوڤ — ماءين لاݢي د ڤتا اونتوق کومڤول دينر!",
+  boughtMsg: "برجاي دبلي! ڤاکاي دري ڤيليهن اۏاتر د اتس.",
+  ownedBtn: "دميليقي ✓",
+  ownedAria: (name) => `${name} سوده دميليقي`,
+  buyAria: (name, price) => `بلي ${name} دڠن ${price} دينر`,
+  hurufTitle: "37 حروف جاوي — تکن اونتوق تيڠوق",
+  sayIt: "سبوت نام حروف اين کوات-کوات!",
+  letterAria: (nama) => `حروف ${nama}`,
+  saksiTitle: "حروف سقسي (ۏوکل)",
+  saksiDesc: "اليف، واو دان يا ممباوا بوڽي ۏوکل.",
+  ajnabiTitle: "حروف اجنابي",
+  ajnabiDesc: "تيدق بوليه دسمبوڠ دڠن حروف سلڤسڽ.",
+  tambahanTitle: "حروف تمبهن ملايو",
+  tambahanDesc: "چا، ڠا، ڤا، ݢا، ۏا، ڽا — تياد دالم ابجد عرب.",
+  silibusTitle: "سيليبوس کافا جاوي ايکوت تاهون",
+  silibusTopics: {
+    1: "37 حروف جاوي توڠݢل، حروف برسمبوڠ (اول/تڠه/اخير)، سوکو کات تربوکا (با، بي، بو) & ترتوتوڤ (لن، تيق)، ڤرکاتاان دوا سوکو کات.",
+    2: "ڤرکاتاان تيݢ سوکو کات اتاو لبيه، رڠکاي کات، ايات دان تيکس ڤينديق.",
+    3: "ايمبوهن اولن، اخيرن & اڤيتن; ديفتوڠ; ۏوکل برݢنديڠ; کات ݢندا; کات سراڤن بهاس عرب & ايڠݢريس.",
+    4: "همزة، ڤرکاتاان تراديسي، کات ڤينجمن، اکرونيم & سيڠکتن (جاکيم، تاديکا)، تندا باچ، ليم جنيس ايات، خط نسخ.",
+    5: "ڤلباݢاي تيکس (چريتا، بريتا، سورت کيريمن، ڤنتون)، توکر تيکس جاوي ↔ رومي، خط رقعة & ثلث.",
+  },
+  khatNote:
+    "نوتا: ڤنمڤتن خط بربيذا سديکيت انتارا سومبر — دسکڤ منمڤتکن خط نسخ د تاهون 5، مناکالا اوبجيکتيف ڤڤريقساءن جاکيم (اوڤکک مولاءي 2024) منمڤتکنڽ د تاهون 4 دان رقعة & ثلث د تاهون 5. ڤرماءينن اين مڠيکوت اوبجيکتيف ڤڤريقساءن جاکيم; ساهکن دڠن ݢورو کافا دان بوکو تيکس جاکيم ترکيني.",
+  upkkFormatTitle: "فورمت اوڤکک 05 — جاوي & خط (مولاءي 2024)",
+  upkkFormatSub: "70 مرکه · 1 جم 15 مينيت · چاکوڤن تاهون 3–5 + ڤرکارا اساس · سموا جوابن برتوليس دالم جاوي.",
+  upkkRows: [
+    ["A — ڤرکارا اساس", "حروف توڠݢل، حروف برسمبوڠ، سوکو کات، ڤرکاتاان موده"],
+    ["B — انيکا ڤيليهن", "10 سوءالن انيکا ڤيليهن / ݢابوڠن"],
+    ["C — ڤلباݢاي بنتوق", "ايسي تمڤت کوسوڠ، ڤادانن، بتول/ساله، کلسکن"],
+    ["D — سوبجيکتيف", "روميکن / جاويکن، بينا ايات، کفاهمن ڤتيقن"],
+    ["E — خط", "منوليس خط دڠن تاڠن"],
+  ],
+  sourceNote:
+    "سومبر: فورمت اينسترومن اوڤکک مولاءي 2024 (جاکيم، سالينن سمولا) دان سلاءيد فورمت اوڤکک 05 جاوي دان خط، اونيت ڤڤريقساءن بهاݢين ڤنديديقن جاکيم. تياد PDF رسمي دتموءي اونتوق موات تورون عوام — اونتوق ڤڠساهن مکتامد روجوع سيمڤني جاکيم اتاو ݢورو کافا.",
+  masjidTitle: "جالن-جالن مسجد",
+  masjidIntro:
+    "تکن مان-مان تمڤت دالم مسجد اونتوق برجالن ک سان. ڤرݢي ک ستيسن برورنا دان بوات اکتيۏيتي — ستياڤ اکتيۏيتي يڠ سياف بري دينر!",
+  masjidStepOf: (i, n) => `لڠکه ${i} درڤد ${n}`,
+  masjidNext: "ستروسڽ",
+  masjidTryAgain: "بلوم بتول — چوبا لاݢي يا!",
+  masjidDoneTitle: "تهنيئه، اکتيۏيتي سياف!",
+  masjidDoneBody: (coins) => `کامو داڤت ${coins} دينر. دينر دسيمڤن دالم اکاءون کامو.`,
+  masjidCollect: "کوتيڤ & سمبوڠ ماءين",
+  masjidDoneCount: (done, total) => `اکتيۏيتي سياف: ${done}/${total}`,
+  masjidGoAria: (name) => `برجالن ک ${name}`,
+  masjidDoneBadge: "سياف",
+  masjidWalkHint: "تکن لنتاي اونتوق برجالن",
+  masjidCamHint: "سيريت اونتوق ڤوسيڠ کاميرا",
+  masjidLoadError: "ڤاڤرن 3D تيدق داڤت دمواتکن. تکن ستيسين اونتوق بوات اکتيۏيتي:",
+};
+
+export const STR: Record<Lang, Dict> = { ms, en, jw };

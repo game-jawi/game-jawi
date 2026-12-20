@@ -1,0 +1,2026 @@
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api, type ApiResponse } from "./api";
+import logoJawi from "./assets/logo-jawi.webp";
+import { Masjid3D } from "./Masjid3D";
+import { isSoundMuted, setSoundMuted, sfxCoin, sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
+import { STR, LANGS, type Lang } from "./i18n";
+import {
+EXAM_EXTRA,
+HURUF,
+LOCATIONS,
+MASJID_ACTIVITIES,
+QUESTIONS,
+SHOP_ITEMS,
+SKIN_COLORS,
+bajuColor,
+kepalaItem,
+type MasjidActivity,
+type Question,
+} from "./game-data";
+
+// Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
+const FIELDS = {
+  register: {
+    displayName: { name: "displayName", autoComplete: "nickname" },
+    username: { name: "username" },
+    password: { name: "password" },
+  },
+};
+
+// Jalur atas yang menghormati takuk (notch) telefon.
+function SafeAreaTopScrim({ backgroundColor }: { backgroundColor: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        height: "env(safe-area-inset-top, 0px)",
+        backgroundColor,
+      }}
+    />
+  );
+}
+
+type Session = ApiResponse<typeof api, "login">;
+type Progress = Session["progress"];
+
+const TOKEN_KEY = "game-jawi-token";
+const REMEMBER_KEY = "game-jawi-remember";
+
+// Web-storage access can THROW in some phone webviews (storage blocked /
+// private mode): an unguarded localStorage call during render would crash
+// React before first paint and leave a blank white page. All token storage
+// goes through these wrappers; on failure the game simply runs session-only.
+function storageGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function storageSet(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // session-only mode: login still works, token just isn't persisted
+  }
+}
+function storageRemove(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // nothing stored to remove
+  }
+}
+
+// "Ingat saya" (remember me): when the player ticks it on the login form,
+// their username + password are kept on THIS device so the form is already
+// filled in next time they open the game. Stored only after a successful
+// login/register, and only while the box stays ticked.
+function loadRemembered(): { username: string; password: string } | null {
+  const raw = storageGet(REMEMBER_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as { username?: unknown; password?: unknown };
+    if (typeof parsed.username === "string" && typeof parsed.password === "string") {
+      return { username: parsed.username, password: parsed.password };
+    }
+  } catch {
+    // corrupted entry — treat as nothing remembered
+  }
+  return null;
+}
+
+function shuffled<T>(arr: T[], seed: number): T[] {
+  const out = [...arr];
+  let s = seed * 9301 + 49297;
+  const rnd = () => {
+    s = (s * 233280 + 9301) % 233280;
+    return (s % 1000) / 1000;
+  };
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const tmp = out[i];
+    out[i] = out[j] as T;
+    out[j] = tmp as T;
+  }
+  return out;
+}
+
+function totalStars(p: Progress): number {
+  return Object.values(p.stars).reduce((a, b) => a + b, 0);
+}
+
+// ── Avatar SVG ──────────────────────────────────────────────────────────────
+export function Avatar({
+  skin,
+  baju,
+  kepala,
+  size = 96,
+  lang = "ms",
+}: {
+  skin: number;
+  baju: string;
+  kepala: string;
+  size?: number;
+  lang?: Lang;
+}) {
+  const skinColor = SKIN_COLORS[skin] ?? SKIN_COLORS[1];
+  const item = kepalaItem(kepala);
+  const isTudung = kepala.startsWith("tudung");
+  const isCap = kepala === "kopiah-putih" || kepala.startsWith("songkok");
+  return (
+    <svg width={size} height={size * 1.15} viewBox="0 0 100 115" role="img" aria-label={STR[lang].avatarAria}>
+      {/* badan / baju */}
+      <rect x="24" y="64" width="52" height="46" rx="14" fill={baju} />
+      <rect x="12" y="68" width="12" height="34" rx="6" fill={baju} />
+      <rect x="76" y="68" width="12" height="34" rx="6" fill={baju} />
+      {/* tudung belakang */}
+      {isTudung && item && (
+        <path d="M50 8 C26 8 22 32 24 52 L28 78 L72 78 L76 52 C78 32 74 8 50 8 Z" fill={item.color} />
+      )}
+      {/* kepala */}
+      <circle cx="50" cy="40" r="19" fill={skinColor} />
+      {/* mata & mulut */}
+      <circle cx="43" cy="40" r="2.2" fill="#20302a" />
+      <circle cx="57" cy="40" r="2.2" fill="#20302a" />
+      <path d="M44 48 Q50 53 56 48" stroke="#20302a" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {/* rambut / tudung depan / songkok / kopiah */}
+      {!isTudung && !isCap && (
+        <path d="M31 38 A19 19 0 0 1 69 38 L69 30 A19 15 0 0 0 31 30 Z" fill="#4a3220" />
+      )}
+      {isTudung && item && (
+        <path d="M31 40 A19 19 0 0 1 69 40 A19 15 0 0 0 31 40 Z" fill={item.color} />
+      )}
+      {isCap && item && (
+        <path d="M30 36 L30 24 Q50 12 70 24 L70 36 Q50 28 30 36 Z" fill={item.color} stroke="#00000022" />
+      )}
+    </svg>
+  );
+}
+
+// ── Ikon masjid SVG ─────────────────────────────────────────────────────────
+function MosqueIcon({ color, size = 54 }: { color: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="6" y="34" width="7" height="54" rx="3" fill={color} />
+      <rect x="87" y="34" width="7" height="54" rx="3" fill={color} />
+      <circle cx="9.5" cy="30" r="5" fill={color} />
+      <circle cx="90.5" cy="30" r="5" fill={color} />
+      <path d="M50 14 C39 27 35 36 35 50 L65 50 C65 36 61 27 50 14 Z" fill={color} />
+      <path d="M55 4 a6 6 0 1 0 4 11 a7.5 7.5 0 1 1 -4 -11 Z" fill="#e8a91c" />
+      <rect x="24" y="50" width="52" height="38" rx="4" fill={color} />
+      <path d="M43 88 L43 68 A7 8 0 0 1 57 68 L57 88 Z" fill="#fdf8ec" />
+      <rect x="16" y="84" width="68" height="5" rx="2" fill="#00000018" />
+    </svg>
+  );
+}
+
+function Stars({ n, size = 16, lang = "ms" }: { n: number; size?: number; lang?: Lang }) {
+  return (
+    <span aria-label={STR[lang].starsOfAria(n)} style={{ fontSize: size, letterSpacing: 1 }}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} style={{ color: i < n ? "#e8a91c" : "#d8d2bd" }}>★</span>
+      ))}
+    </span>
+  );
+}
+
+// ── Pemilih bahasa ──────────────────────────────────────────────────────────
+function LangPicker({
+  lang,
+  onChange,
+  dark = false,
+}: {
+  lang: Lang;
+  onChange: (l: Lang) => void;
+  dark?: boolean;
+}) {
+  const t = STR[lang];
+  return (
+    <div className="flex items-center justify-center gap-2">
+      <span className={`text-sm font-bold ${dark ? "text-emerald-100" : "text-[var(--dim)]"}`}>{t.language}:</span>
+      <div className="flex gap-1.5" role="group" aria-label={t.language}>
+        {LANGS.map((l) => (
+          <button
+            key={l.id}
+            type="button"
+            onClick={() => onChange(l.id)}
+            aria-pressed={lang === l.id}
+            lang={l.id === "jw" ? "ms-Arab" : undefined}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${
+              lang === l.id
+                ? "bg-[var(--gold)] text-[#4a3200] shadow"
+                : dark
+                  ? "bg-white/15 text-white"
+                  : "border border-[var(--border)] bg-white text-[var(--dim)]"
+            } ${l.id === "jw" ? "jawi text-base" : ""}`}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Skrin intro: pintu Masjid Nabawi terbuka, kemudian salam ───────────────
+// The ornate bronze doors of Masjid Nabawi slide open (left panel left,
+// right panel right, disappearing behind the wall), golden light and the
+// Green Dome silhouette are revealed, then "السلام عليكم" appears word by
+// word (Khat Riq'ah via the .jawi class) — per-word spans only, because
+// per-letter spans break Arabic joining and make the greeting look
+// misspelled. Then fades out to the main screen. Tap anywhere to skip.
+const DOOR_DELAY = 0.7; // s before the doors start opening
+const DOOR_TIME = 1.6; // s the doors take to slide fully open
+
+// Silhouette of Masjid Nabawi (Green Dome + minaret) seen through the doors.
+function NabawiSilhouette() {
+  const ink = "#07332a";
+  return (
+    <svg viewBox="0 0 240 300" className="h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      {/* minaret */}
+      <rect x="196" y="70" width="10" height="200" fill={ink} />
+      <rect x="188" y="118" width="26" height="8" rx="3" fill={ink} />
+      <rect x="190" y="168" width="22" height="7" rx="3" fill={ink} />
+      <path d="M201 26 L213 70 L189 70 Z" fill={ink} />
+      <circle cx="201" cy="20" r="4" fill={ink} />
+      {/* Green Dome on its drum, with crescent */}
+      <path d="M120 62 C96 92 84 116 82 150 L158 150 C156 116 144 92 120 62 Z" fill={ink} />
+      <rect x="80" y="150" width="80" height="16" fill={ink} />
+      <path d="M124 34 a10 10 0 1 0 6 18 a12 12 0 1 1 -6 -18 Z" fill={ink} />
+      {/* mosque body + small side domes */}
+      <rect x="18" y="196" width="204" height="74" fill={ink} />
+      <path d="M44 168 C34 182 30 190 30 196 L58 196 C58 190 54 182 44 168 Z" fill={ink} />
+      <path d="M164 168 C154 182 150 190 150 196 L178 196 C178 190 174 182 164 168 Z" fill={ink} />
+      {/* arched windows glowing from inside */}
+      {[52, 84, 116, 148].map((x) => (
+        <path key={x} d={`M${x} 262 L${x} 226 A8 10 0 0 1 ${x + 16} 226 L${x + 16} 262 Z`} fill="#f7d774" opacity="0.9" />
+      ))}
+    </svg>
+  );
+}
+
+// One bronze door panel with a star-pattern inlay, a medallion and a ring
+// handle on the edge that meets the other panel.
+function NabawiDoor({ side }: { side: "left" | "right" }) {
+  const patId = side === "left" ? "doorPatL" : "doorPatR";
+  return (
+    <div
+      className={`absolute top-0 h-full w-[30%] overflow-hidden ${side === "left" ? "intro-door-left left-[20%]" : "intro-door-right right-[20%]"}`}
+      style={{
+        animationDelay: `${DOOR_DELAY}s`,
+        animationDuration: `${DOOR_TIME}s`,
+        background: "linear-gradient(180deg, #8a6a1f 0%, #c9a227 34%, #a37f22 62%, #7c5f1a 100%)",
+        boxShadow: "inset 0 0 0 3px #6d5313, inset 0 0 22px #00000055",
+      }}
+      aria-hidden="true"
+    >
+      <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <pattern id={patId} width="34" height="34" patternUnits="userSpaceOnUse">
+            <path
+              d="M17 3 L21 13 L31 17 L21 21 L17 31 L13 21 L3 17 L13 13 Z"
+              fill="none"
+              stroke="#5f470e"
+              strokeWidth="1.4"
+              opacity="0.55"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#${patId})`} />
+      </svg>
+      {/* medallion */}
+      <div className="absolute top-[30%] left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[#6d5313] bg-[#b8912a] shadow-[inset_0_0_10px_#00000066]">
+        <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+          <path d="M20 3 L24 16 L37 20 L24 24 L20 37 L16 24 L3 20 L16 16 Z" fill="#6d5313" />
+        </svg>
+      </div>
+      {/* ring handle on the meeting edge */}
+      <div
+        className={`absolute top-[58%] h-10 w-10 rounded-full border-[5px] border-[#5f470e] bg-[#e8c85a] shadow-[0_2px_6px_#00000088,inset_0_0_6px_#00000055] ${side === "left" ? "right-2" : "left-2"}`}
+      />
+    </div>
+  );
+}
+
+function IntroSplash({ onDone }: { onDone: () => void }) {
+  const [leaving, setLeaving] = useState(false);
+  const doneRef = useRef(false);
+  const t = STR.ms;
+
+  useEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hold = reduced ? 600 : 5400;
+    const fadeTimer = setTimeout(() => setLeaving(true), hold);
+    const doneTimer = setTimeout(() => {
+      if (!doneRef.current) {
+        doneRef.current = true;
+        onDone();
+      }
+    }, hold + 380);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
+  }, [onDone]);
+
+  const skip = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    onDone();
+  };
+
+  const greeting = "السلام عليكم";
+  const doorsDone = DOOR_DELAY + DOOR_TIME; // greeting starts as doors finish
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={`${t.introGreeting} — ${t.introTap}`}
+      onClick={skip}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          skip();
+        }
+      }}
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[var(--accent-dark)] px-6 ${leaving ? "intro-leaving" : ""}`}
+    >
+      {/* Gate scene: golden interior + Nabawi silhouette behind, bronze
+          doors in the middle, wall with an arched opening on top. The
+          wrapper clips the doors as they slide out behind the wall. */}
+      <div className="intro-fade-up relative h-[300px] w-[min(88vw,400px)] overflow-hidden rounded-b-xl sm:h-[320px]" style={{ animationDelay: "0.1s" }}>
+        <div
+          className="intro-glow absolute top-0 left-[20%] h-full w-[60%]"
+          style={{
+            animationDelay: `${DOOR_DELAY}s`,
+            animationDuration: `${DOOR_TIME}s`,
+            background: "radial-gradient(ellipse 90% 70% at 50% 38%, #ffe9a8 0%, #f3cd6b 52%, #d9a83e 100%)",
+          }}
+        >
+          <NabawiSilhouette />
+        </div>
+        <NabawiDoor side="left" />
+        <NabawiDoor side="right" />
+        <svg viewBox="0 0 400 320" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0 0 H400 V320 H0 Z M80 320 L80 140 A120 120 0 0 1 320 140 L320 320 Z"
+            fillRule="evenodd"
+            fill="#07332a"
+          />
+          <path
+            d="M80 320 L80 140 A120 120 0 0 1 320 140 L320 320"
+            fill="none"
+            stroke="#e8a91c"
+            strokeWidth="5"
+          />
+          <rect x="0" y="312" width="400" height="8" fill="#052219" />
+        </svg>
+      </div>
+
+      <p className="jawi mt-6 text-center text-6xl leading-snug font-bold text-white sm:text-7xl" lang="ms-Arab" aria-hidden="true">
+        {/* Animate per WORD, never per letter: Arabic/Jawi letters join
+            contextually, so splitting a word into per-letter spans renders
+            every letter in its isolated form and the word looks misspelled.
+            Letters never join across the space between words, so one span
+            per word keeps the shaping (and the lam-alif ligatures) intact. */}
+        {greeting.split(" ").map((word, i) => (
+          <span key={i}>
+            {i > 0 ? " " : null}
+            <span className="intro-letter" style={{ animationDelay: `${doorsDone + 0.15 + i * 0.45}s` }}>
+              {word}
+            </span>
+          </span>
+        ))}
+      </p>
+      <p className="sr-only">{greeting}</p>
+      <p className="font-display intro-fade-up mt-3 text-2xl font-bold text-[var(--gold)]" style={{ animationDelay: `${doorsDone + 1.2}s` }}>
+        {t.introGreeting}
+      </p>
+      <p className="intro-fade-up mt-10 animate-pulse text-sm font-semibold text-emerald-100/80" style={{ animationDelay: `${doorsDone + 1.6}s` }}>
+        {t.introTap}
+      </p>
+    </div>
+  );
+}
+
+// ── Skrin log masuk / daftar ────────────────────────────────────────────────
+function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) => void }) {
+  const [lang, setLang] = useState<Lang>("ms");
+  const [langTouched, setLangTouched] = useState(false);
+  const t = STR[lang];
+  const [tab, setTab] = useState<"login" | "daftar">("login");
+  const [remembered] = useState(loadRemembered);
+  const [username, setUsername] = useState(remembered?.username ?? "");
+  const [password, setPassword] = useState(remembered?.password ?? "");
+  const [remember, setRemember] = useState(remembered !== null);
+  const [displayName, setDisplayName] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const persistRemember = () => {
+    if (remember) {
+      storageSet(REMEMBER_KEY, JSON.stringify({ username: username.trim(), password }));
+    } else {
+      storageRemove(REMEMBER_KEY);
+    }
+  };
+
+  const login = useMutation({
+    mutationFn: async () => await api.login({ username: username.trim(), password }),
+    onSuccess: (s) => {
+      storageSet(TOKEN_KEY, s.token);
+      persistRemember();
+      onDone(s, langTouched ? lang : null);
+    },
+    onError: (e) => setError(e instanceof Error ? e.message : t.loginFailed),
+  });
+  const register = useMutation({
+    mutationFn: async () =>
+      await api.register({ username: username.trim(), password, displayName: displayName.trim() }),
+    onSuccess: (s) => {
+      storageSet(TOKEN_KEY, s.token);
+      persistRemember();
+      onDone(s, langTouched ? lang : null);
+    },
+    onError: (e) => setError(e instanceof Error ? e.message : t.registerFailed),
+  });
+
+  const submit = () => {
+    setError(null);
+    if (!username.trim()) return setError(t.errNoUsername);
+    if (!password) return setError(t.errNoPassword);
+    if (tab === "daftar" && !displayName.trim()) return setError(t.errNoDisplay);
+    if (tab === "login") login.mutate();
+    else register.mutate();
+  };
+
+  const busy = login.isPending || register.isPending;
+
+  return (
+    <div
+      className={`mx-auto w-full max-w-md px-4 pb-10 lg:grid lg:max-w-5xl lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-6 lg:pt-8 ${lang === "jw" ? "ui-jawi" : ""}`}
+      dir={lang === "jw" ? "rtl" : "ltr"}
+      lang={lang === "jw" ? "ms-Arab" : lang}
+    >
+      <div className="mt-4 rounded-3xl bg-[var(--accent-dark)] px-5 py-6 text-center text-white shadow-lg">
+        <img
+          src={logoJawi}
+          alt="Logo Jawi gaya blok 3D"
+          className="pop-in mx-auto w-full max-w-[340px] rounded-2xl shadow-md lg:max-w-[460px]"
+          width={1920}
+          height={1280}
+        />
+        <h1 className="sr-only">Game Jawi</h1>
+        <p className="mt-1 text-sm text-emerald-100">
+          {t.tagline}
+        </p>
+        <p className="jawi mt-3 text-3xl" lang="ms-Arab">بسم الله الرحمن الرحيم</p>
+        <div className="mt-4">
+          <LangPicker
+            dark
+            lang={lang}
+            onChange={(l) => { setLang(l); setLangTouched(true); }}
+          />
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm lg:mt-4">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[var(--sand)] p-1.5" role="tablist" aria-label="Pilih log masuk atau daftar">
+          <button
+            role="tab"
+            aria-selected={tab === "login"}
+            onClick={() => { setTab("login"); setError(null); }}
+            className={`font-display rounded-xl px-3 py-2 text-base font-bold ${tab === "login" ? "bg-[var(--accent)] text-white" : "text-[var(--dim)]"}`}
+          >
+            {t.loginTab}
+          </button>
+          <button
+            role="tab"
+            aria-selected={tab === "daftar"}
+            onClick={() => { setTab("daftar"); setError(null); }}
+            className={`font-display rounded-xl px-3 py-2 text-base font-bold ${tab === "daftar" ? "bg-[var(--accent)] text-white" : "text-[var(--dim)]"}`}
+          >
+            {t.registerTab}
+          </button>
+        </div>
+
+        <form
+          className="mt-4 space-y-3"
+          onSubmit={(e) => { e.preventDefault(); submit(); }}
+        >
+          {tab === "daftar" && (
+            <div>
+              <label htmlFor="displayName" className="text-sm font-semibold">{t.displayName}</label>
+              <input
+                id="displayName"
+                {...FIELDS.register.displayName}
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder={t.displayNamePh}
+                className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
+              />
+            </div>
+          )}
+          <div>
+            <label htmlFor="username" className="text-sm font-semibold">{t.username}</label>
+            <input
+              id="username"
+              {...FIELDS.register.username}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={t.usernamePh}
+              autoCapitalize="none"
+              autoComplete="username"
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="text-sm font-semibold">{t.password}</label>
+            <input
+              id="password"
+              type="password"
+              {...FIELDS.register.password}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t.passwordPh}
+              autoComplete={tab === "login" ? "current-password" : "new-password"}
+              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
+            />
+          </div>
+          <label htmlFor="rememberMe" className="flex cursor-pointer items-center gap-2.5 px-0.5 py-1 text-sm font-semibold">
+            <input
+              id="rememberMe"
+              type="checkbox"
+              checked={remember}
+              onChange={(e) => setRemember(e.target.checked)}
+              className="h-5 w-5 shrink-0 accent-[var(--accent)]"
+            />
+            {t.rememberMe}
+          </label>
+          {error && (
+            <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+              {error}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={busy}
+            className="font-display w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white shadow disabled:opacity-60"
+          >
+            {busy ? t.wait : tab === "login" ? t.loginBtn : t.registerBtn}
+          </button>
+        </form>
+        <p className="mt-3 text-center text-xs text-[var(--dim)]">
+          {t.authNote}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ── Sambutan Dinar ala "Royale Kingdoms" bila jawapan betul ───────────────
+// The big-reward moment from casual match-3 games, played over the question
+// card the instant a practice answer is marked correct — but the prize on
+// show is the game's own currency, not stars: rotating golden rays and a
+// halo flare up, then three chunky gold Dinar coins (stamped د) slam in ONE
+// BY ONE (left, centre, right — centre biggest), flipping as they land with
+// an elastic squash bounce, a shockwave ring, a burst of sparkles and a few
+// mini Dinar coins popping away; the card gives one quick shake on the
+// first thud. The coins then stay on show, bobbing and twinkling, until the
+// next question. Sparkle/coin directions are pseudo-random from the
+// question index.
+
+// One big gold Dinar coin: radial gold face, raised rim, inner ring and the
+// د stamp in the middle, with a glossy highlight. SVG so it stays crisp at
+// celebration size; the bob animation rides on the shared rk-star-inner
+// class so it moves exactly like the piece it belongs to.
+function DinarCoinSvg({ size, uid, bobDelay }: { size: number; uid: number; bobDelay: string }) {
+  return (
+    <svg className="rk-star-inner" width={size} height={size} viewBox="0 0 120 120" style={{ animationDelay: bobDelay }}>
+      <defs>
+        <radialGradient id={`rkCoin${uid}`} cx="0.36" cy="0.3" r="0.95">
+          <stop offset="0%" stopColor="#ffec99" />
+          <stop offset="38%" stopColor="#ffd43b" />
+          <stop offset="74%" stopColor="#e8a91c" />
+          <stop offset="100%" stopColor="#c07f10" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="55" fill={`url(#rkCoin${uid})`} stroke="#9a6206" strokeWidth="4" />
+      <circle cx="60" cy="60" r="45" fill="none" stroke="#a86e0a" strokeWidth="2.5" opacity="0.75" />
+      <circle cx="60" cy="60" r="45" fill="none" stroke="#ffec99" strokeWidth="1.2" opacity="0.6" transform="translate(0 1.5)" />
+      <text
+        x="60"
+        y="82"
+        textAnchor="middle"
+        fontSize="52"
+        fontWeight="700"
+        fill="#7c5f1a"
+        style={{ fontFamily: "'Noto Naskh Arabic', 'Scheherazade New', serif" }}
+      >
+        د
+      </text>
+      <ellipse cx="42" cy="34" rx="17" ry="9" fill="#ffffff" opacity="0.45" transform="rotate(-24 42 34)" />
+    </svg>
+  );
+}
+
+function CelebrationBurst({ seed }: { seed: number }) {
+  const fx = useMemo(() => {
+    let s = seed * 9301 + 49297;
+    const rnd = () => {
+      s = (s * 233280 + 9301) % 233280;
+      return (s % 1000) / 1000;
+    };
+    const sparkColors = ["#ffc300", "#ffd60a", "#fff3b0", "#ffb703", "#ffe169"];
+    return [0, 1, 2].map((star) => ({
+      sparks: Array.from({ length: 9 }, (_, i) => {
+        const ang = (i / 9) * Math.PI * 2 + rnd() * 0.6;
+        const dist = 58 + rnd() * 55;
+        return {
+          id: `sp${star}-${i}`,
+          dx: Math.round(Math.cos(ang) * dist),
+          dy: Math.round(Math.sin(ang) * dist * 0.82),
+          rot: Math.round(rnd() * 160 - 80),
+          size: 13 + Math.round(rnd() * 13),
+          color: sparkColors[Math.floor(rnd() * sparkColors.length)] ?? "#ffd60a",
+        };
+      }),
+      coins: Array.from({ length: 3 }, (_, i) => {
+        const ang = Math.PI * (0.2 + rnd() * 0.6) + (i - 1) * 0.5;
+        const dist = 62 + rnd() * 42;
+        return {
+          id: `cn${star}-${i}`,
+          dx: Math.round(Math.cos(ang) * dist * (i === 1 ? 0.3 : 1)),
+          dy: Math.round(-Math.abs(Math.sin(ang)) * dist - 14),
+          size: 20 + Math.round(rnd() * 8),
+        };
+      }),
+      twinkles: Array.from({ length: 3 }, (_, i) => ({
+        id: `tw${star}-${i}`,
+        left: 6 + rnd() * 82,
+        top: -8 + rnd() * 62,
+        size: 13 + Math.round(rnd() * 10),
+        delay: rnd() * 1.4,
+      })),
+    }));
+  }, [seed]);
+
+  // Left, centre (biggest, lands in the middle beat), right.
+  const heroCoins = [
+    { size: 88, delay: 0.18, ring: 104 },
+    { size: 118, delay: 0.56, ring: 138 },
+    { size: 88, delay: 0.94, ring: 104 },
+  ];
+  return (
+    <div className="rk-stage pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <div className="rk-rays" />
+      <div className="rk-halo" />
+      <div className="rk-row absolute inset-x-0 top-[34px] flex items-start justify-center gap-1.5">
+        {heroCoins.map((st, i) => {
+          const f = fx[i] ?? { sparks: [], coins: [], twinkles: [] };
+          return (
+            <span key={i} className="rk-star" style={{ animationDelay: `${st.delay}s`, width: st.size, height: st.size }}>
+              <DinarCoinSvg size={st.size} uid={i} bobDelay={`${i * 0.35}s`} />
+              <span
+                className="rk-ring"
+                style={{ width: st.ring, height: st.ring, animationDelay: `${st.delay + 0.22}s` }}
+              />
+              {f.sparks.map((sp) => (
+                <span
+                  key={sp.id}
+                  className="rk-spark"
+                  style={
+                    {
+                      fontSize: sp.size,
+                      color: sp.color,
+                      animationDelay: `${st.delay + 0.24}s`,
+                      "--dx": `${sp.dx}px`,
+                      "--dy": `${sp.dy}px`,
+                      "--rot": `${sp.rot}deg`,
+                    } as CSSProperties
+                  }
+                >
+                  ✦
+                </span>
+              ))}
+              {f.coins.map((cn) => (
+                <span
+                  key={cn.id}
+                  className="rk-coin"
+                  style={
+                    {
+                      width: cn.size,
+                      height: cn.size,
+                      fontSize: Math.round(cn.size * 0.52),
+                      animationDelay: `${st.delay + 0.26}s`,
+                      "--dx": `${cn.dx}px`,
+                      "--dy": `${cn.dy}px`,
+                    } as CSSProperties
+                  }
+                >
+                  د
+                </span>
+              ))}
+              {f.twinkles.map((tw) => (
+                <span
+                  key={tw.id}
+                  className="rk-twinkle"
+                  style={{ left: `${tw.left}%`, top: tw.top, fontSize: tw.size, animationDelay: `${1.5 + tw.delay}s` }}
+                >
+                  ✦
+                </span>
+              ))}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── Enjin kuiz ──────────────────────────────────────────────────────────────
+interface QuizItem {
+  q: Question;
+  section?: string;
+  marks: number;
+}
+
+interface AnswerState {
+  mcq?: number;
+  susun?: number[];
+  type?: string;
+}
+
+export interface QuizResult {
+  correctMarks: number;
+  totalMarks: number;
+  correctCount: number;
+  totalCount: number;
+}
+
+function isCorrect(q: Question, a: AnswerState | undefined, shuffledTiles: string[]): boolean {
+  if (!a) return false;
+  if (q.kind === "mcq") return a.mcq === q.answer;
+  if (q.kind === "susun") {
+    if (!a.susun || a.susun.length !== q.tiles.length) return false;
+    return a.susun.every((tileIdx, i) => shuffledTiles[tileIdx] === q.tiles[i]);
+  }
+  return (a.type ?? "").trim().toLowerCase() === q.answerText.trim().toLowerCase();
+}
+
+function QuizPlayer({
+  title,
+  subtitle,
+  items,
+  exam = false,
+  timeLimitSec,
+  onFinish,
+  onQuit,
+  lang,
+}: {
+  title: string;
+  subtitle?: string;
+  items: QuizItem[];
+  exam?: boolean;
+  timeLimitSec?: number;
+  onFinish: (r: QuizResult) => void;
+  onQuit: () => void;
+  lang: Lang;
+}) {
+  const t = STR[lang];
+  const [idx, setIdx] = useState(0);
+  const [answers, setAnswers] = useState<(AnswerState | null)[]>(() => items.map(() => null));
+  const [checked, setChecked] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(timeLimitSec ?? null);
+  const finishedRef = useRef(false);
+  const gradedRef = useRef(-1);
+
+  const item = items[idx];
+  const q = item?.q;
+
+  const shuffledTiles = useMemo(() => {
+    if (!q || q.kind !== "susun") return [];
+    return shuffled(q.tiles, idx + 7);
+  }, [q, idx]);
+
+  const finish = () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    let correctMarks = 0;
+    let totalMarks = 0;
+    let correctCount = 0;
+    items.forEach((it, i) => {
+      totalMarks += it.marks;
+      const tiles = it.q.kind === "susun" ? shuffled(it.q.tiles, i + 7) : [];
+      if (isCorrect(it.q, answers[i] ?? undefined, tiles)) {
+        correctMarks += it.marks;
+        correctCount += 1;
+      }
+    });
+    onFinish({ correctMarks, totalMarks, correctCount, totalCount: items.length });
+  };
+
+  useEffect(() => {
+    if (secondsLeft === null) return;
+    if (secondsLeft <= 0) {
+      finish();
+      return;
+    }
+    const t = setTimeout(() => setSecondsLeft((s) => (s === null ? s : s - 1)), 1000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secondsLeft]);
+
+  if (!item || !q) return null;
+  const ans: AnswerState = answers[idx] ?? {};
+  const setAns = (patch: AnswerState) => {
+    setAnswers((prev) => {
+      const next = [...prev];
+      next[idx] = { ...(prev[idx] ?? {}), ...patch };
+      return next;
+    });
+  };
+
+  const answered =
+    q.kind === "mcq"
+      ? ans.mcq !== undefined
+      : q.kind === "susun"
+        ? (ans.susun?.length ?? 0) === q.tiles.length
+        : (ans.type ?? "").trim().length > 0;
+
+  const correctNow = isCorrect(q, ans, shuffledTiles);
+  const isLast = idx === items.length - 1;
+
+  // Islamic sound effects: the moment a practice answer is graded, play
+  // the hijaz correct motif or the gentle wrong phrase (once per question).
+  // The UPKK exam simulation stays silent, like the real paper.
+  useEffect(() => {
+    if (exam || !checked || gradedRef.current === idx) return;
+    gradedRef.current = idx;
+    if (correctNow) sfxCorrect();
+    else sfxWrong();
+  }, [checked, correctNow, exam, idx]);
+
+  const next = () => {
+    if (isLast) finish();
+    else {
+      setIdx(idx + 1);
+      setChecked(false);
+    }
+  };
+
+  const mm = secondsLeft !== null ? Math.floor(secondsLeft / 60) : 0;
+  const ss = secondsLeft !== null ? secondsLeft % 60 : 0;
+
+  return (
+    <div
+      className={`mx-auto w-full max-w-2xl px-4 pb-10 lg:max-w-4xl lg:px-6 ${lang === "jw" ? "ui-jawi" : ""}`}
+      dir={lang === "jw" ? "rtl" : "ltr"}
+      lang={lang === "jw" ? "ms-Arab" : lang}
+    >
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <button
+          onClick={onQuit}
+          aria-label={t.quitAria}
+          className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm font-bold text-[var(--dim)]"
+        >
+          {t.quit}
+        </button>
+        <div className="text-center">
+          <p className="font-display text-lg leading-tight font-bold">{title}</p>
+          {subtitle && <p className="text-xs text-[var(--dim)]">{subtitle}</p>}
+        </div>
+        {secondsLeft !== null ? (
+          <span
+            aria-label={t.timeLeftAria}
+            className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${secondsLeft < 300 ? "bg-red-100 text-red-700" : "bg-[var(--sand)] text-[var(--text)]"}`}
+          >
+            {mm}:{String(ss).padStart(2, "0")}
+          </span>
+        ) : (
+          <span className="rounded-xl bg-[var(--sand)] px-3 py-2 text-sm font-bold">
+            {idx + 1}/{items.length}
+          </span>
+        )}
+      </div>
+
+      <div className="mt-3 h-3 overflow-hidden rounded-full bg-[var(--sand)]" role="progressbar" aria-valuenow={idx + 1} aria-valuemin={1} aria-valuemax={items.length} aria-label={t.progressAria}>
+        <div
+          className="h-full rounded-full bg-[var(--grass)] transition-all"
+          style={{ width: `${((idx + 1) / items.length) * 100}%` }}
+        />
+      </div>
+
+      {item.section && (
+        <p className="font-display mt-4 inline-block rounded-full bg-[var(--accent-dark)] px-3 py-1 text-sm font-bold text-white">
+          {item.section} · {item.marks} {t.marksWord}
+        </p>
+      )}
+
+      <div key={idx} className="pop-in relative mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <p className="text-lg font-semibold">{q.prompt}</p>
+        {q.kind !== "susun" && "passage" in q && q.passage && (
+          <p
+            className={`mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 leading-relaxed ${/[\u0600-\u06FF]/.test(q.passage) ? "jawi-baca text-2xl" : "text-base"}`}
+            dir={/[\u0600-\u06FF]/.test(q.passage) ? "rtl" : "ltr"}
+            lang={/[\u0600-\u06FF]/.test(q.passage) ? "ms-Arab" : undefined}
+          >
+            {q.passage}
+          </p>
+        )}
+        {q.kind !== "susun" && "jawi" in q && q.jawi && (
+          <p className="jawi-baca mt-3 text-center text-6xl" lang="ms-Arab">{q.jawi}</p>
+        )}
+
+        {q.kind === "mcq" && (
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            {q.options.map((opt, i) => {
+              const selected = ans.mcq === i;
+              let cls = "border-[var(--border)] bg-white";
+              if (checked) {
+                if (i === q.answer) cls = "border-green-500 bg-green-50";
+                else if (selected) cls = "border-red-400 bg-red-50";
+              } else if (selected) cls = "border-[var(--accent)] bg-emerald-50";
+              return (
+                <button
+                  key={i}
+                  disabled={checked}
+                  onClick={() => {
+                    // Tap sound synchronously inside the gesture: this is
+                    // what creates/unlocks the AudioContext on iOS, so the
+                    // grading effect's correct/wrong motif can be heard.
+                    if (!exam) sfxTap();
+                    setAns({ mcq: i });
+                    if (!exam) setChecked(true);
+                  }}
+                  aria-pressed={selected}
+                  className={`rounded-2xl border-2 px-4 py-3 text-left font-semibold transition ${cls} ${q.jawiOptions ? "jawi-baca text-center text-3xl" : "text-base"}`}
+                  lang={q.jawiOptions ? "ms-Arab" : undefined}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {q.kind === "susun" && (
+          <div>
+            <div
+              dir={q.jawiTiles ? "rtl" : "ltr"}
+              className="mt-4 flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--sand)] px-3 py-3"
+              aria-label={t.yourAnswerAria}
+            >
+              {(ans.susun ?? []).length === 0 && (
+                <span className="text-sm text-[var(--dim)]">{t.susunPlaceholder}</span>
+              )}
+              {(ans.susun ?? []).map((tileIdx, pos) => (
+                <button
+                  key={pos}
+                  disabled={checked}
+                  onClick={() =>
+                    setAns({ susun: (ans.susun ?? []).filter((_, p) => p !== pos) })
+                  }
+                  aria-label={t.removeTileAria(shuffledTiles[tileIdx] ?? "")}
+                  className={`rounded-xl bg-[var(--accent)] px-3 py-2 font-bold text-white ${q.jawiTiles ? "jawi-baca text-3xl" : "text-base"}`}
+                  lang={q.jawiTiles ? "ms-Arab" : undefined}
+                >
+                  {shuffledTiles[tileIdx]}
+                </button>
+              ))}
+            </div>
+            <div dir={q.jawiTiles ? "rtl" : "ltr"} className="mt-3 flex flex-wrap gap-2" aria-label={t.tileChoicesAria}>
+              {shuffledTiles.map((tile, tileIdx) => {
+                const used = (ans.susun ?? []).includes(tileIdx);
+                return (
+                  <button
+                    key={tileIdx}
+                    disabled={used || checked}
+                    onClick={() => {
+                      if (!exam) sfxTap();
+                      const nextTiles = [...(ans.susun ?? []), tileIdx];
+                      setAns({ susun: nextTiles });
+                      if (!exam && nextTiles.length === q.tiles.length) setChecked(true);
+                    }}
+                    aria-label={t.pickTileAria(tile)}
+                    className={`rounded-xl border-2 border-[var(--border)] bg-white px-3 py-2 font-bold shadow-sm ${used ? "opacity-30" : ""} ${q.jawiTiles ? "jawi-baca text-3xl" : "text-base"}`}
+                    lang={q.jawiTiles ? "ms-Arab" : undefined}
+                  >
+                    {tile}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {q.kind === "type" && (
+          <div className="mt-4">
+            <label htmlFor="type-answer" className="text-sm font-semibold">{t.typeLabel}</label>
+            <input
+              id="type-answer"
+              value={ans.type ?? ""}
+              disabled={checked}
+              onChange={(e) => setAns({ type: e.target.value })}
+              onBlur={() => {
+                if (!exam && (ans.type ?? "").trim().length > 0) setChecked(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  if (!exam && (ans.type ?? "").trim().length > 0) setChecked(true);
+                }
+              }}
+              placeholder={t.typePlaceholder}
+              autoCapitalize="none"
+              className="mt-1 w-full rounded-xl border-2 border-[var(--border)] bg-white px-3 py-3 text-lg"
+            />
+          </div>
+        )}
+
+        {checked && !exam && (
+          <div className={`mt-4 rounded-2xl px-4 py-3 ${correctNow ? "bg-green-50 text-green-900" : "bg-red-50 text-red-900"}`} role="status">
+            <p className="font-display text-lg font-bold">{correctNow ? t.correctMsg : t.wrongMsg}</p>
+            {!correctNow && (
+              <p className="mt-1 text-sm font-semibold">
+                {t.correctAnswerLabel}{" "}
+                {q.kind === "mcq" ? (
+                  <span className={q.jawiOptions ? "jawi-baca text-2xl" : undefined} lang={q.jawiOptions ? "ms-Arab" : undefined}>
+                    {q.options[q.answer] ?? ""}
+                  </span>
+                ) : q.kind === "susun" ? (
+                  <span
+                    className={q.jawiTiles ? "jawi-baca text-2xl" : undefined}
+                    dir={q.jawiTiles ? "rtl" : undefined}
+                    lang={q.jawiTiles ? "ms-Arab" : undefined}
+                  >
+                    {q.tiles.join(" ")}
+                  </span>
+                ) : (
+                  <span>{q.answerText}</span>
+                )}
+              </p>
+            )}
+            <p className="mt-0.5 text-sm">{q.explain}</p>
+          </div>
+        )}
+        {checked && !exam && correctNow && <CelebrationBurst key={idx} seed={idx + 5} />}
+      </div>
+
+      <div className="mt-4">
+        {(exam || checked) && (
+          <button
+            onClick={next}
+            disabled={exam && !answered}
+            className="font-display w-full rounded-2xl bg-[var(--accent)] px-4 py-3.5 text-lg font-bold text-white shadow disabled:opacity-50"
+          >
+            {isLast ? t.finishBtn : t.nextBtn}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Bina set soalan ─────────────────────────────────────────────────────────
+function levelItems(locIdx: number): QuizItem[] {
+  const loc = LOCATIONS[locIdx];
+  if (!loc) return [];
+  const inYear = locIdx % 4;
+  const pool = QUESTIONS[loc.year] ?? [];
+  return pool.slice(inYear * 6, inYear * 6 + 6).map((q) => ({ q, marks: 1 }));
+}
+
+function buildExamItems(lang: Lang): QuizItem[] {
+  const t = STR[lang];
+  const items: QuizItem[] = [];
+  const sec = (q: Question, section: string, marks: number) => items.push({ q, section, marks });
+  (QUESTIONS[1] ?? []).slice(0, 5).forEach((q) => sec(q, t.secA, 2));
+  [...(QUESTIONS[3] ?? []).slice(0, 4), ...(QUESTIONS[4] ?? []).slice(0, 3), ...(QUESTIONS[5] ?? []).slice(0, 3)]
+    .forEach((q) => sec(q, t.secB, 1));
+  [...(QUESTIONS[3] ?? []).slice(4, 6), ...(QUESTIONS[4] ?? []).slice(3, 5), ...(QUESTIONS[5] ?? []).slice(3, 4)]
+    .forEach((q) => sec(q, t.secC, 3));
+  const d0 = EXAM_EXTRA[0]; const d1 = EXAM_EXTRA[1]; const d2 = EXAM_EXTRA[2];
+  const d3 = (QUESTIONS[5] ?? [])[20]; const d4 = EXAM_EXTRA[3];
+  if (d0) sec(d0, t.secD, 5);
+  if (d1) sec(d1, t.secD, 5);
+  if (d2) sec(d2, t.secD, 5);
+  if (d3) sec(d3, t.secD, 5);
+  if (d4) sec(d4, t.secD, 5);
+  const e0 = EXAM_EXTRA[4]; const e1 = EXAM_EXTRA[5]; const e2 = EXAM_EXTRA[6];
+  if (e0) sec(e0, t.secE, 4);
+  if (e1) sec(e1, t.secE, 3);
+  if (e2) sec(e2, t.secE, 3);
+  return items;
+}
+
+function LockBadge({ lang = "ms" }: { lang?: Lang }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#495057] px-2.5 py-1 text-xs font-bold text-white">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z" />
+      </svg>
+      {STR[lang].lockedBadge}
+    </span>
+  );
+}
+
+// ── Aplikasi utama ──────────────────────────────────────────────────────────
+type View = "peta" | "masjid" | "kedai" | "huruf" | "silibus";
+type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
+type ResultState =
+  | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
+  | { type: "exam"; result: QuizResult }
+  | null;
+
+export function App() {
+  const queryClient = useQueryClient();
+  const [showIntro, setShowIntro] = useState(true);
+  const [session, setSession] = useState<Session | null>(null);
+  const [booted, setBooted] = useState(false);
+  const [view, setView] = useState<View>("peta");
+  const [playing, setPlaying] = useState<Playing>(null);
+  const [result, setResult] = useState<ResultState>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [soundMuted, setSoundMutedState] = useState<boolean>(() => isSoundMuted());
+
+  const toggleSound = () => {
+    const nextMuted = !soundMuted;
+    setSoundMuted(nextMuted);
+    setSoundMutedState(nextMuted);
+    if (!nextMuted) sfxTap();
+  };
+
+  const savedToken = storageGet(TOKEN_KEY);
+  const stateQuery = useQuery({
+    queryKey: ["session-state", savedToken],
+    queryFn: () => api.getState({ token: savedToken ?? "" }),
+    enabled: !!savedToken && !session,
+    retry: false,
+  });
+
+  useEffect(() => {
+    if (stateQuery.data && !session) setSession(stateQuery.data);
+    if (stateQuery.isError) storageRemove(TOKEN_KEY);
+    if (!savedToken || stateQuery.isSuccess || stateQuery.isError) setBooted(true);
+  }, [stateQuery.data, stateQuery.isError, stateQuery.isSuccess, savedToken, session]);
+
+  const saveMutation = useMutation({
+    mutationFn: async (p: Progress) => {
+      const token = storageGet(TOKEN_KEY);
+      if (!token) throw new Error("Sesi tamat.");
+      return await api.saveProgress({ token, progress: p });
+    },
+    onError: () => setSaveError(STR[session?.progress.lang ?? "ms"].saveError),
+    onSuccess: () => setSaveError(null),
+  });
+
+  const persist = (next: Progress) => {
+    setSession((s) => (s ? { ...s, progress: next } : s));
+    saveMutation.mutate(next);
+  };
+
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      const token = storageGet(TOKEN_KEY);
+      if (token) return await api.logout({ token });
+      return { ok: true as const };
+    },
+    onSettled: () => {
+      storageRemove(TOKEN_KEY);
+      setSession(null);
+      setPlaying(null);
+      setResult(null);
+      setView("peta");
+      queryClient.clear();
+    },
+  });
+
+  const handleAuthDone = (s: Session, chosenLang: Lang | null) => {
+    setSession(s);
+    if (chosenLang && chosenLang !== s.progress.lang) {
+      const next: Progress = { ...s.progress, lang: chosenLang };
+      setSession({ ...s, progress: next });
+      saveMutation.mutate(next);
+    }
+  };
+
+  const intro = showIntro ? <IntroSplash onDone={() => setShowIntro(false)} /> : null;
+
+  if (!booted || (savedToken && !session && stateQuery.isPending)) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]">
+        {intro}
+        <p className="font-display text-lg font-bold text-[var(--dim)]">{STR.ms.loading}</p>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <div className="min-h-screen bg-[var(--bg)]">
+        {intro}
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <AuthScreen onDone={handleAuthDone} />
+      </div>
+    );
+  }
+
+  const progress = session.progress;
+  const lang = progress.lang;
+  const t = STR[lang];
+  const starsTotal = totalStars(progress);
+  const examUnlocked = starsTotal >= 12;
+
+  const finishLevel = (locIdx: number, r: QuizResult) => {
+    const loc = LOCATIONS[locIdx];
+    if (!loc) return;
+    const pct = r.totalCount > 0 ? r.correctCount / r.totalCount : 0;
+    const starsEarned = pct >= 0.8 ? 3 : pct >= 0.6 ? 2 : pct >= 0.4 ? 1 : 0;
+    const oldStars = progress.stars[loc.id] ?? 0;
+    const newStars = Math.max(oldStars, starsEarned);
+    const coinsEarned = r.correctCount * 10 + Math.max(0, newStars - oldStars) * 15;
+    const next: Progress = {
+      ...progress,
+      coins: progress.coins + coinsEarned,
+      stars: { ...progress.stars, [loc.id]: newStars },
+    };
+    persist(next);
+    setPlaying(null);
+    setResult({ type: "level", locIdx, result: r, starsEarned: newStars, coinsEarned });
+    sfxComplete();
+  };
+
+  const finishExam = (r: QuizResult) => {
+    const coinsEarned = r.correctMarks;
+    const next: Progress = {
+      ...progress,
+      coins: progress.coins + coinsEarned,
+      bestExam: Math.max(progress.bestExam ?? 0, r.correctMarks),
+    };
+    persist(next);
+    setPlaying(null);
+    setResult({ type: "exam", result: r });
+    sfxComplete();
+  };
+
+  // ── Skrin bermain ──
+  if (playing?.type === "level") {
+    const loc = LOCATIONS[playing.locIdx];
+    if (loc) {
+      return (
+        <div className="min-h-screen bg-[var(--bg)]">
+          <SafeAreaTopScrim backgroundColor="var(--bg)" />
+          <QuizPlayer
+            title={`${loc.name}`}
+            subtitle={t.levelSubtitle(loc.year, t.yearTitles[loc.year] ?? "")}
+            items={levelItems(playing.locIdx)}
+            onFinish={(r) => finishLevel(playing.locIdx, r)}
+            onQuit={() => setPlaying(null)}
+            lang={lang}
+          />
+        </div>
+      );
+    }
+  }
+  if (playing?.type === "exam") {
+    return (
+      <div className="min-h-screen bg-[var(--bg)]">
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <QuizPlayer
+          title={t.examTitle}
+          subtitle={t.examSubtitle}
+          items={buildExamItems(lang)}
+          exam
+          timeLimitSec={75 * 60}
+          onFinish={finishExam}
+          onQuit={() => setPlaying(null)}
+          lang={lang}
+        />
+      </div>
+    );
+  }
+
+  // ── Skrin keputusan ──
+  if (result?.type === "level") {
+    const loc = LOCATIONS[result.locIdx];
+    return (
+      <div
+        className={`min-h-screen bg-[var(--bg)] ${lang === "jw" ? "ui-jawi" : ""}`}
+        dir={lang === "jw" ? "rtl" : "ltr"}
+        lang={lang === "jw" ? "ms-Arab" : lang}
+      >
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <div className="mx-auto w-full max-w-md px-4 pb-10 sm:max-w-lg lg:max-w-xl">
+          <div className="pop-in mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-sm">
+            <MosqueIcon color={loc?.color ?? "#0e7a4f"} size={84} />
+            <h2 className="font-display mt-2 text-2xl font-bold">{loc?.name}</h2>
+            <p className="text-sm text-[var(--dim)]">{loc?.place}</p>
+            <div className="mt-3">
+              <Stars n={result.starsEarned} size={34} lang={lang} />
+            </div>
+            <p className="mt-2 text-base font-semibold">
+              {t.correctOf(result.result.correctCount, result.result.totalCount)}
+            </p>
+            <p className="font-display mt-1 text-lg font-bold text-[var(--gold)]">
+              {t.coinsPlus(result.coinsEarned)}
+            </p>
+            <p className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm leading-relaxed">
+              {loc?.fact}
+            </p>
+            {result.starsEarned === 0 && (
+              <p className="mt-3 text-sm font-medium text-[var(--coral)]">
+                {t.needStar}
+              </p>
+            )}
+            <div className="mt-5 grid gap-2">
+              <button
+                onClick={() => { setResult(null); setPlaying({ type: "level", locIdx: result.locIdx }); }}
+                className="font-display rounded-2xl bg-[var(--gold)] px-4 py-3 text-lg font-bold text-[#4a3200]"
+              >
+                {t.playAgain}
+              </button>
+              <button
+                onClick={() => setResult(null)}
+                className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white"
+              >
+                {t.backToMap}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (result?.type === "exam") {
+    const m = result.result.correctMarks;
+    const grade = m >= 60 ? t.grade1 : m >= 50 ? t.grade2 : m >= 40 ? t.grade3 : t.grade4;
+    return (
+      <div
+        className={`min-h-screen bg-[var(--bg)] ${lang === "jw" ? "ui-jawi" : ""}`}
+        dir={lang === "jw" ? "rtl" : "ltr"}
+        lang={lang === "jw" ? "ms-Arab" : lang}
+      >
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <div className="mx-auto w-full max-w-md px-4 pb-10 sm:max-w-lg lg:max-w-xl">
+          <div className="pop-in mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-sm">
+            <p className="font-display text-lg font-bold text-[var(--dim)]">{t.examResultTitle}</p>
+            <p className="font-display mt-2 text-6xl font-bold text-[var(--accent)]">{m}<span className="text-2xl text-[var(--dim)]">/70</span></p>
+            <p className="font-display mt-1 text-xl font-bold">{grade}</p>
+            <p className="mt-2 text-sm text-[var(--dim)]">
+              {t.examCorrectLine(result.result.correctCount, result.result.totalCount, m)}
+            </p>
+            {progress.bestExam !== null && (
+              <p className="mt-1 text-sm font-semibold">{t.bestScore(progress.bestExam)}</p>
+            )}
+            <p className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm leading-relaxed">
+              {t.examNote}
+            </p>
+            <div className="mt-5 grid gap-2">
+              <button
+                onClick={() => { setResult(null); setPlaying({ type: "exam" }); }}
+                className="font-display rounded-2xl bg-[var(--gold)] px-4 py-3 text-lg font-bold text-[#4a3200]"
+              >
+                {t.tryAgain}
+              </button>
+              <button
+                onClick={() => setResult(null)}
+                className="font-display rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white"
+              >
+                {t.backToMap}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const currentIdx = LOCATIONS.findIndex((loc, i) => {
+    const unlocked = i === 0 || (progress.stars[LOCATIONS[i - 1]?.id ?? ""] ?? 0) >= 1;
+    return unlocked && (progress.stars[loc.id] ?? 0) < 3;
+  });
+
+  return (
+    <div
+      className={`min-h-screen bg-[var(--bg)] ${lang === "jw" ? "ui-jawi" : ""}`}
+      dir={lang === "jw" ? "rtl" : "ltr"}
+      lang={lang === "jw" ? "ms-Arab" : lang}
+    >
+      {intro}
+      {/* HUD */}
+      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/95 pt-safe backdrop-blur">
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 py-2 lg:max-w-6xl lg:px-6">
+          <div className="avatar-bob shrink-0">
+            <Avatar skin={progress.avatar.skin} baju={bajuColor(progress.avatar.baju, progress.owned)} kepala={progress.avatar.kepala} size={34} lang={lang} />
+          </div>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-sm font-bold">{session.displayName}</p>
+            <p className="text-xs text-[var(--dim)]">@{session.username}</p>
+          </div>
+          <span className="rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.coinsAria(progress.coins)}>
+            ◉ {progress.coins}
+          </span>
+          <span className="rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.starsAria(starsTotal)}>
+            ★ {starsTotal}
+          </span>
+          <button
+            onClick={toggleSound}
+            aria-label={soundMuted ? t.soundUnmuteAria : t.soundMuteAria}
+            aria-pressed={!soundMuted}
+            className="flex items-center justify-center rounded-full border border-[var(--border)] bg-white px-2.5 py-1.5 text-[var(--dim)]"
+          >
+            {soundMuted ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+                <line x1="22" y1="9" x2="16" y2="15" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M18.4 5.6a9.2 9.2 0 0 1 0 12.8" />
+              </svg>
+            )}
+          </button>
+          <button
+            onClick={() => logoutMutation.mutate()}
+            aria-label={t.logoutAria}
+            className="rounded-full border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold text-[var(--dim)]"
+          >
+            {t.logout}
+          </button>
+        </div>
+        <nav className="mx-auto flex w-full max-w-3xl gap-1.5 px-3 pb-2 lg:max-w-6xl lg:px-6" aria-label={t.navAria}>
+          {([
+            ["peta", t.navPeta],
+            ["masjid", t.navMasjid],
+            ["kedai", t.navKedai],
+            ["huruf", t.navHuruf],
+            ["silibus", t.navSilibus],
+          ] as [View, string][]).map(([v, label]) => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              aria-pressed={view === v}
+              className={`font-display flex-1 rounded-xl px-2 py-2 text-sm font-bold ${view === v ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--dim)] border border-[var(--border)]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className="mx-auto w-full max-w-3xl px-3 pb-2.5 lg:max-w-6xl lg:px-6">
+          <LangPicker lang={lang} onChange={(l) => persist({ ...progress, lang: l })} />
+        </div>
+      </header>
+
+      {saveError && (
+        <p role="alert" className="mx-auto mt-2 w-full max-w-3xl px-3 text-sm font-medium text-red-700 lg:max-w-6xl lg:px-6">{saveError}</p>
+      )}
+
+      <main className="mx-auto w-full max-w-3xl px-3 pb-12 lg:max-w-6xl lg:px-6">
+        {view === "peta" && (
+          <WorldMap
+            progress={progress}
+            currentIdx={currentIdx}
+            examUnlocked={examUnlocked}
+            starsTotal={starsTotal}
+            onPlay={(i) => setPlaying({ type: "level", locIdx: i })}
+            onExam={() => setPlaying({ type: "exam" })}
+            lang={lang}
+          />
+        )}
+        {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
+        {view === "kedai" && <ShopView progress={progress} persist={persist} lang={lang} />}
+        {view === "huruf" && <HurufView lang={lang} />}
+        {view === "silibus" && <SilibusView lang={lang} />}
+      </main>
+    </div>
+  );
+}
+
+// ── Peta dunia masjid ───────────────────────────────────────────────────────
+function WorldMap({
+  progress,
+  currentIdx,
+  examUnlocked,
+  starsTotal,
+  onPlay,
+  onExam,
+  lang,
+}: {
+  progress: Progress;
+  currentIdx: number;
+  examUnlocked: boolean;
+  starsTotal: number;
+  onPlay: (i: number) => void;
+  onExam: () => void;
+  lang: Lang;
+}) {
+  const t = STR[lang];
+  return (
+    <div>
+      <div className="mt-4 rounded-3xl bg-gradient-to-b from-[#b7e4c7] to-[#95d5b2] px-4 pt-4 pb-2 shadow-inner">
+        <p className="font-display text-center text-lg font-bold text-[#07332a]">
+          {t.mapTagline}
+        </p>
+        {[1, 2, 3, 4, 5].map((year) => (
+          <section key={year} aria-label={t.yearLabel(year)} className="mt-2">
+            <h2 className="font-display mt-4 mb-1 text-center text-base font-bold text-[#14532d]">
+              {t.yearLabel(year)} — {t.yearTitles[year]}
+            </h2>
+            <div className="relative grid gap-x-3 gap-y-10 pt-2 sm:grid-cols-2 xl:grid-cols-4">
+              {LOCATIONS.map((loc, i) => {
+                if (loc.year !== year) return null;
+                const unlocked = i === 0 || (progress.stars[LOCATIONS[i - 1]?.id ?? ""] ?? 0) >= 1;
+                const stars = progress.stars[loc.id] ?? 0;
+                return (
+                  <div key={loc.id} className="relative">
+                    {i === currentIdx && (
+                      <div className="avatar-bob absolute -top-9 right-2 z-10">
+                        <Avatar
+                          skin={progress.avatar.skin}
+                          baju={bajuColor(progress.avatar.baju, progress.owned)}
+                          kepala={progress.avatar.kepala}
+                          size={36}
+                          lang={lang}
+                        />
+                      </div>
+                    )}
+                    <button
+                      disabled={!unlocked}
+                      onClick={() => onPlay(i)}
+                      aria-label={unlocked ? t.playAtAria(loc.name, year) : t.lockedAria(loc.name)}
+                      className={`flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-left shadow transition ${
+                        unlocked
+                          ? "border-white bg-white/95"
+                          : "border-transparent bg-white/50 opacity-70 saturate-50"
+                      }`}
+                    >
+                      <span className="shrink-0 rounded-2xl bg-[var(--sand)] p-1.5">
+                        <MosqueIcon color={loc.color} size={46} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="font-display block text-base leading-tight font-bold">{loc.name}</span>
+                        <span className="block text-xs text-[var(--dim)]">{loc.place}</span>
+                        {unlocked ? <Stars n={stars} size={15} lang={lang} /> : <LockBadge lang={lang} />}
+                      </span>
+                      {unlocked && (
+                        <span className="font-display shrink-0 rounded-full bg-[var(--accent)] px-3 py-1.5 text-sm font-bold text-white">
+                          {t.playBtn}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* Mod UPKK */}
+      <div className="mt-4 rounded-3xl bg-[var(--accent-dark)] p-5 text-white shadow">
+        <p className="font-display text-xl font-bold">{t.upkkCardTitle}</p>
+        <p className="mt-1 text-sm text-emerald-100">
+          {t.upkkDesc(progress.bestExam)}
+        </p>
+        {examUnlocked ? (
+          <button
+            onClick={onExam}
+            className="font-display mt-3 w-full rounded-2xl bg-[var(--gold)] px-4 py-3 text-lg font-bold text-[#4a3200]"
+          >
+            {t.startExam}
+          </button>
+        ) : (
+          <p className="mt-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-medium">
+            {t.upkkLocked(starsTotal)}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Kedai & avatar ──────────────────────────────────────────────────────────
+function ShopView({ progress, persist, lang }: { progress: Progress; persist: (p: Progress) => void; lang: Lang }) {
+  const t = STR[lang];
+  const [msg, setMsg] = useState<string | null>(null);
+  const avatar = progress.avatar;
+
+  const buy = (itemId: string, price: number) => {
+    if (progress.owned.includes(itemId)) return;
+    if (progress.coins < price) {
+      setMsg(t.notEnough);
+      return;
+    }
+    persist({ ...progress, coins: progress.coins - price, owned: [...progress.owned, itemId] });
+    setMsg(t.boughtMsg);
+    sfxCoin();
+  };
+
+  const kepalaOptions = [
+    { id: "tiada", name: t.noneOpt, color: "" },
+    ...SHOP_ITEMS.filter((i) => i.slot === "kepala" && progress.owned.includes(i.id)).map((i) => ({ id: i.id, name: i.name, color: i.color })),
+  ];
+  const bajuOptions = [
+    { id: "hijau", name: t.defaultBaju, color: "#2f9e44" },
+    ...SHOP_ITEMS.filter((i) => i.slot === "baju" && progress.owned.includes(i.id)).map((i) => ({ id: i.id, name: i.name, color: i.color })),
+  ];
+
+  return (
+    <div className="mt-4">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <div className="flex items-start gap-4">
+          <div className="avatar-bob rounded-3xl bg-[var(--sand)] px-3 pt-2">
+            <Avatar skin={avatar.skin} baju={bajuColor(avatar.baju, progress.owned)} kepala={avatar.kepala} size={92} lang={lang} />
+          </div>
+          <div className="flex-1">
+            <p className="font-display text-lg font-bold">{t.yourAvatar}</p>
+            <p className="text-sm text-[var(--dim)]">{t.coinsWord}: <strong className="text-[var(--text)]">{progress.coins}</strong></p>
+            <p className="mt-2 text-xs font-bold text-[var(--dim)]">{t.skinLabel}</p>
+            <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label={t.skinGroupAria}>
+              {SKIN_COLORS.map((c, i) => (
+                <button
+                  key={c}
+                  onClick={() => persist({ ...progress, avatar: { ...avatar, skin: i } })}
+                  aria-label={t.skinAria(i + 1)}
+                  aria-pressed={avatar.skin === i}
+                  className={`h-9 w-9 rounded-full border-2 ${avatar.skin === i ? "border-[var(--accent)]" : "border-white shadow"}`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 text-xs font-bold text-[var(--dim)]">{t.headLabel}</p>
+        <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label={t.headGroupAria}>
+          {kepalaOptions.map((o) => (
+            <button
+              key={o.id}
+              onClick={() => persist({ ...progress, avatar: { ...avatar, kepala: o.id } })}
+              aria-pressed={avatar.kepala === o.id}
+              className={`rounded-full px-3 py-2 text-sm font-bold ${avatar.kepala === o.id ? "bg-[var(--accent)] text-white" : "bg-[var(--sand)]"}`}
+            >
+              {o.color && <span className="mr-1.5 inline-block h-3 w-3 rounded-full align-middle" style={{ backgroundColor: o.color }} />}
+              {o.name}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-3 text-xs font-bold text-[var(--dim)]">{t.bajuLabel}</p>
+        <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label={t.bajuGroupAria}>
+          {bajuOptions.map((o) => (
+            <button
+              key={o.id}
+              onClick={() => persist({ ...progress, avatar: { ...avatar, baju: o.id } })}
+              aria-pressed={avatar.baju === o.id}
+              className={`rounded-full px-3 py-2 text-sm font-bold ${avatar.baju === o.id ? "bg-[var(--accent)] text-white" : "bg-[var(--sand)]"}`}
+            >
+              <span className="mr-1.5 inline-block h-3 w-3 rounded-full align-middle" style={{ backgroundColor: o.color }} />
+              {o.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {msg && <p role="status" className="mt-3 rounded-2xl bg-[var(--sand)] px-4 py-2.5 text-sm font-semibold">{msg}</p>}
+
+      <h2 className="font-display mt-5 text-lg font-bold">{t.shopTitle}</h2>
+      <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        {SHOP_ITEMS.map((item) => {
+          const owned = progress.owned.includes(item.id);
+          return (
+            <div key={item.id} className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-sm">
+              <span className="block h-10 w-10 rounded-2xl border border-black/10" style={{ backgroundColor: item.color }} aria-hidden="true" />
+              <p className="font-display mt-2 leading-tight font-bold">{item.name}</p>
+              <p className="text-xs text-[var(--dim)]">{item.desc}</p>
+              <button
+                disabled={owned}
+                onClick={() => buy(item.id, item.price)}
+                aria-label={owned ? t.ownedAria(item.name) : t.buyAria(item.name, item.price)}
+                className={`font-display mt-2 w-full rounded-xl px-3 py-2 text-sm font-bold ${owned ? "bg-[var(--sand)] text-[var(--dim)]" : "bg-[var(--gold)] text-[#4a3200]"}`}
+              >
+                {owned ? t.ownedBtn : `◉ ${item.price}`}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── Jalan-Jalan Masjid: dewan masjid 3D (three.js), avatar berjalan ───────
+// The 3D hall lives in Masjid3D.tsx; arriving at a station opens its
+// step-by-step activity here. Completing an activity pays coins (full
+// reward first time, 5 on repeats) and bumps the per-account completion
+// count in progress.masjid.
+function MasjidView({
+  progress,
+  persist,
+  lang,
+  playerName,
+}: {
+  progress: Progress;
+  persist: (p: Progress) => void;
+  lang: Lang;
+  playerName: string;
+}) {
+  const t = STR[lang];
+  const [active, setActive] = useState<MasjidActivity | null>(null);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [reward, setReward] = useState(0);
+
+  const counts = progress.masjid ?? {};
+  const doneCount = MASJID_ACTIVITIES.filter((a) => (counts[a.id] ?? 0) > 0).length;
+
+  const startActivity = (act: MasjidActivity) => {
+    setActive(act);
+    setStepIdx(0);
+    setPicked(null);
+    setFeedback(null);
+    setFinished(false);
+    setReward(0);
+  };
+
+  const step = active?.steps[stepIdx];
+
+  const advance = () => {
+    if (!active) return;
+    if (stepIdx >= active.steps.length - 1) {
+      setReward((counts[active.id] ?? 0) === 0 ? active.coins : 5);
+      setFinished(true);
+      sfxComplete();
+    } else {
+      setStepIdx(stepIdx + 1);
+      setPicked(null);
+      setFeedback(null);
+    }
+  };
+
+  const choose = (i: number) => {
+    if (!step || step.kind !== "pick" || feedback === "correct") return;
+    setPicked(i);
+    if (i === step.answer) {
+      setFeedback("correct");
+      sfxCorrect();
+    } else {
+      setFeedback("wrong");
+      sfxWrong();
+    }
+  };
+
+  const collect = () => {
+    if (!active) return;
+    sfxCoin();
+    persist({
+      ...progress,
+      coins: progress.coins + reward,
+      masjid: { ...counts, [active.id]: (counts[active.id] ?? 0) + 1 },
+    });
+    setActive(null);
+  };
+
+  return (
+    <div className="mt-4">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold">{t.masjidTitle}</h2>
+          <span className="rounded-full bg-[var(--sand)] px-3 py-1 text-sm font-bold">
+            {t.masjidDoneCount(doneCount, MASJID_ACTIVITIES.length)}
+          </span>
+        </div>
+        <p className="mt-1 text-sm text-[var(--dim)]">{t.masjidIntro}</p>
+      </div>
+
+      {/* Dewan masjid 3D: avatar berjalan dalam ruang three.js */}
+      <Masjid3D
+        playerName={playerName}
+        skinColor={SKIN_COLORS[progress.avatar.skin] ?? SKIN_COLORS[1] ?? "#f1c27d"}
+        bajuHex={bajuColor(progress.avatar.baju, progress.owned)}
+        kepalaId={progress.avatar.kepala}
+        kepalaColor={kepalaItem(progress.avatar.kepala)?.color ?? ""}
+        stations={MASJID_ACTIVITIES.map((act) => ({ act, done: (counts[act.id] ?? 0) > 0 }))}
+        disabled={!!active}
+        labels={{
+          walkHint: t.masjidWalkHint,
+          camHint: t.masjidCamHint,
+          loadError: t.masjidLoadError,
+          goAria: t.masjidGoAria,
+          doneBadge: t.masjidDoneBadge,
+        }}
+        onArrive={startActivity}
+      />
+
+      {/* panel aktiviti */}
+      {active && step && (
+        <div className="pop-in mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm" role="dialog" aria-label={active.name}>
+          {!finished ? (
+            <>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-display text-lg leading-tight font-bold">{active.name}</p>
+                  <p className="text-xs text-[var(--dim)]">{t.masjidStepOf(stepIdx + 1, active.steps.length)}</p>
+                </div>
+                <button
+                  onClick={() => setActive(null)}
+                  aria-label={t.quitAria}
+                  className="rounded-xl border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold text-[var(--dim)]"
+                >
+                  {t.quit}
+                </button>
+              </div>
+              <div className="mt-2 flex gap-1.5" aria-hidden="true">
+                {active.steps.map((_, i) => (
+                  <span key={i} className={`h-2 flex-1 rounded-full ${i <= stepIdx ? "bg-[var(--grass)]" : "bg-[var(--sand)]"}`} />
+                ))}
+              </div>
+
+              {step.kind === "read" && (
+                <div className="mt-3">
+                  <p className="font-display text-base font-bold">{step.title}</p>
+                  {step.arab && (
+                    <p className="jawi-baca mt-2 rounded-2xl bg-[var(--sand)] px-4 py-2 text-center text-3xl" lang="ms-Arab">
+                      {step.arab}
+                    </p>
+                  )}
+                  <p className="mt-2 text-base leading-relaxed">{step.body}</p>
+                  <button
+                    onClick={advance}
+                    className="font-display mt-4 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white shadow"
+                  >
+                    {t.masjidNext}
+                  </button>
+                </div>
+              )}
+
+              {step.kind === "pick" && (
+                <div className="mt-3">
+                  <p className="text-base font-semibold">{step.q}</p>
+                  <div className="mt-3 grid gap-2">
+                    {step.options.map((opt, i) => {
+                      let cls = "border-[var(--border)] bg-white";
+                      if (feedback === "correct" && i === step.answer) cls = "border-green-500 bg-green-50";
+                      else if (feedback === "wrong" && picked === i) cls = "border-red-400 bg-red-50";
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => choose(i)}
+                          disabled={feedback === "correct"}
+                          aria-pressed={picked === i}
+                          className={`rounded-2xl border-2 px-4 py-3 text-left text-base font-semibold transition ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {feedback === "wrong" && (
+                    <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+                      {t.masjidTryAgain}
+                    </p>
+                  )}
+                  {feedback === "correct" && (
+                    <div className="mt-3 rounded-2xl bg-green-50 px-4 py-3 text-green-900" role="status">
+                      <p className="text-sm">{step.explain}</p>
+                      <button
+                        onClick={advance}
+                        className="font-display mt-3 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white shadow"
+                      >
+                        {t.masjidNext}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="text-center">
+              <p className="font-display text-2xl font-bold">{t.masjidDoneTitle}</p>
+              <p className="font-display mt-1 text-3xl font-bold text-[var(--gold)]">{t.coinsPlus(reward)}</p>
+              <p className="mt-1 text-sm text-[var(--dim)]">{t.masjidDoneBody(reward)}</p>
+              <button
+                onClick={collect}
+                className="font-display mt-4 w-full rounded-2xl bg-[var(--gold)] px-4 py-3 text-lg font-bold text-[#4a3200] shadow"
+              >
+                {t.masjidCollect}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Carta huruf Jawi ────────────────────────────────────────────────────────
+function HurufView({ lang }: { lang: Lang }) {
+  const t = STR[lang];
+  const [selected, setSelected] = useState<number | null>(null);
+  const sel = selected !== null ? HURUF[selected] : null;
+  return (
+    <div className="mt-4">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <h2 className="font-display text-lg font-bold">{t.hurufTitle}</h2>
+        {sel && (
+          <div className="pop-in mt-3 flex items-center gap-4 rounded-2xl bg-[var(--sand)] px-4 py-3" role="status">
+            <span className="jawi-baca text-6xl" lang="ms-Arab">{sel.jawi}</span>
+            <div>
+              <p className="font-display text-xl font-bold">{sel.nama}</p>
+              <p className="text-sm text-[var(--dim)]">{t.sayIt}</p>
+            </div>
+          </div>
+        )}
+        <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-7 lg:grid-cols-9 xl:grid-cols-12">
+          {HURUF.map((h, i) => (
+            <button
+              key={h.nama + i}
+              onClick={() => setSelected(i)}
+              aria-label={t.letterAria(h.nama)}
+              aria-pressed={selected === i}
+              className={`rounded-2xl border-2 px-1 py-2 text-center ${selected === i ? "border-[var(--accent)] bg-emerald-50" : "border-[var(--border)] bg-white"}`}
+            >
+              <span className="jawi-baca block text-3xl" lang="ms-Arab">{h.jawi}</span>
+              <span className="block truncate text-[11px] font-semibold text-[var(--dim)]">{h.nama}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <p className="font-display font-bold">{t.saksiTitle}</p>
+          <p className="jawi-baca mt-1 text-3xl" lang="ms-Arab">ا و ي</p>
+          <p className="text-sm text-[var(--dim)]">{t.saksiDesc}</p>
+        </div>
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <p className="font-display font-bold">{t.ajnabiTitle}</p>
+          <p className="jawi-baca mt-1 text-3xl" lang="ms-Arab">ا ة د ذ ر ز و ؤ ى</p>
+          <p className="text-sm text-[var(--dim)]">{t.ajnabiDesc}</p>
+        </div>
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <p className="font-display font-bold">{t.tambahanTitle}</p>
+          <p className="jawi-baca mt-1 text-3xl" lang="ms-Arab">چ ڠ ڤ ݢ ۏ ڽ</p>
+          <p className="text-sm text-[var(--dim)]">{t.tambahanDesc}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Silibus & format UPKK ───────────────────────────────────────────────────
+function SilibusView({ lang }: { lang: Lang }) {
+  const t = STR[lang];
+  const marks = ["10", "10", "15", "25", "10"];
+  return (
+    <div className="mt-4 space-y-3">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <h2 className="font-display text-lg font-bold">{t.silibusTitle}</h2>
+        <div className="mt-2 grid gap-2.5 lg:grid-cols-2">
+          {[1, 2, 3, 4, 5].map((year) => (
+            <div key={year} className="rounded-2xl bg-[var(--sand)] px-4 py-3">
+              <p className="font-display font-bold">{t.yearLabel(year)} — {t.yearTitles[year]}</p>
+              <p className="text-sm leading-relaxed">{t.silibusTopics[year]}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[var(--dim)]">
+          {t.khatNote}
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+        <h2 className="font-display text-lg font-bold">{t.upkkFormatTitle}</h2>
+        <p className="mt-1 text-sm text-[var(--dim)]">{t.upkkFormatSub}</p>
+        <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)]">
+          {t.upkkRows.map(([a, b], i) => (
+            <div key={a} className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-2.5 last:border-b-0">
+              <div className="flex-1">
+                <p className="font-display text-sm font-bold">{a}</p>
+                <p className="text-xs text-[var(--dim)]">{b}</p>
+              </div>
+              <span className="font-display rounded-full bg-[var(--sand)] px-2.5 py-1 text-sm font-bold">{marks[i]} m</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[var(--dim)]">
+          {t.sourceNote}
+        </p>
+        <ul className="mt-2 space-y-1 text-sm">
+          <li><a className="font-semibold text-[var(--accent)] underline" href="https://fariz.my/upkk-2024/" target="_blank" rel="noreferrer">Format Instrumen UPKK Mulai 2024</a></li>
+          <li><a className="font-semibold text-[var(--accent)] underline" href="https://www.slideshare.net/slideshow/5-slide-format-upkk-05-jawi-dan-khat-mulai-2024-pdf/284360715" target="_blank" rel="noreferrer">Slaid Format UPKK 05 Jawi dan Khat (JAKIM)</a></li>
+          <li><a className="font-semibold text-[var(--accent)] underline" href="https://id.scribd.com/document/493173310/Cerakin-tajuk-JAWI" target="_blank" rel="noreferrer">Cerakin Tajuk Jawi (DSKP)</a></li>
+        </ul>
+      </div>
+    </div>
+  );
+}

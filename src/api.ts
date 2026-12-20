@@ -1,0 +1,208 @@
+// Klien API tempatan untuk versi statik Game Jawi (GitHub Pages / fail tempatan).
+//
+// Versi asal permainan ini menggunakan pelayan untuk akaun dan kemajuan.
+// Versi statik ini menyimpan akaun dan kemajuan dalam localStorage pelayar
+// pemain sendiri — tiada pelayan, tiada data dihantar ke mana-mana.
+// Antara muka (register/login/getState/saveProgress/logout) dan mesej ralat
+// dikekalkan sama seperti versi pelayan supaya kod permainan tidak berubah.
+
+export interface Progress {
+  coins: number;
+  stars: Record<string, number>;
+  owned: string[];
+  avatar: { skin: number; baju: string; kepala: string };
+  bestExam: number | null;
+  masjid: Record<string, number>;
+  lang: "ms" | "en" | "jw";
+}
+
+export interface Session {
+  token: string;
+  username: string;
+  displayName: string;
+  progress: Progress;
+}
+
+interface AccountRecord {
+  username: string;
+  displayName: string;
+  salt: string;
+  passHash: string;
+  progress: Progress;
+}
+
+const ACCOUNTS_KEY = "game-jawi-accounts-v1";
+const SESSIONS_KEY = "game-jawi-sessions-v1";
+
+const freshProgress = (): Progress => ({
+  coins: 0,
+  stars: {},
+  owned: [],
+  avatar: { skin: 1, baju: "hijau", kepala: "tiada" },
+  bestExam: null,
+  masjid: {},
+  lang: "ms",
+});
+
+function loadAccounts(): Record<string, AccountRecord> {
+  try {
+    const raw = localStorage.getItem(ACCOUNTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, AccountRecord>;
+    }
+  } catch {
+    // storan tidak tersedia — permainan berjalan tanpa simpanan kekal
+  }
+  return {};
+}
+
+function saveAccounts(accounts: Record<string, AccountRecord>): void {
+  try {
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+  } catch {
+    // abaikan: sesi semasa tetap berjalan dalam memori
+  }
+}
+
+function loadSessions(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(SESSIONS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, string>;
+    }
+  } catch {
+    // abaikan
+  }
+  return {};
+}
+
+function saveSessions(sessions: Record<string, string>): void {
+  try {
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+  } catch {
+    // abaikan
+  }
+}
+
+async function hashPassword(password: string, salt: string): Promise<string> {
+  const input = `${salt}:${password}`;
+  if (globalThis.crypto?.subtle) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  // Sandaran mudah jika WebCrypto tidak tersedia (konteks tidak selamat).
+  let h = 5381;
+  for (let i = 0; i < input.length; i++) h = ((h << 5) + h + input.charCodeAt(i)) >>> 0;
+  return `fallback-${h.toString(16)}`;
+}
+
+function newToken(): string {
+  if (typeof globalThis.crypto?.randomUUID === "function") return crypto.randomUUID();
+  return `tok-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function startSession(account: AccountRecord): Session {
+  const token = newToken();
+  const sessions = loadSessions();
+  sessions[token] = account.username;
+  saveSessions(sessions);
+  return {
+    token,
+    username: account.username,
+    displayName: account.displayName,
+    progress: account.progress,
+  };
+}
+
+function accountForToken(token: string): AccountRecord | null {
+  if (!token) return null;
+  const username = loadSessions()[token];
+  if (!username) return null;
+  return loadAccounts()[username] ?? null;
+}
+
+export const api = {
+  async register(args: {
+    username: string;
+    password: string;
+    displayName: string;
+  }): Promise<Session> {
+    const username = args.username.trim().toLowerCase();
+    const displayName = args.displayName.trim();
+    if (username.length < 3) throw new Error("Nama pengguna perlu sekurang-kurangnya 3 huruf");
+    if (username.length > 20 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+      throw new Error("Nama pengguna hanya huruf, nombor dan _");
+    }
+    if (args.password.length < 4) throw new Error("Kata laluan perlu sekurang-kurangnya 4 aksara");
+    if (!displayName) throw new Error("Nama panggilan diperlukan");
+    const accounts = loadAccounts();
+    if (accounts[username]) {
+      throw new Error("Nama pengguna ini sudah digunakan. Cuba nama lain.");
+    }
+    const salt = newToken();
+    const account: AccountRecord = {
+      username,
+      displayName,
+      salt,
+      passHash: await hashPassword(args.password, salt),
+      progress: freshProgress(),
+    };
+    accounts[username] = account;
+    saveAccounts(accounts);
+    return startSession(account);
+  },
+
+  async login(args: { username: string; password: string }): Promise<Session> {
+    const account = loadAccounts()[args.username.trim().toLowerCase()];
+    if (!account) {
+      throw new Error("Akaun tidak dijumpai. Semak nama pengguna atau daftar akaun baru.");
+    }
+    const hash = await hashPassword(args.password, account.salt);
+    if (hash !== account.passHash) {
+      throw new Error("Kata laluan salah. Cuba lagi.");
+    }
+    return startSession(account);
+  },
+
+  async getState(args: { token: string }): Promise<Session> {
+    const account = accountForToken(args.token);
+    if (!account) throw new Error("Sesi tamat. Sila log masuk semula.");
+    return {
+      token: args.token,
+      username: account.username,
+      displayName: account.displayName,
+      progress: account.progress,
+    };
+  },
+
+  async saveProgress(args: { token: string; progress: Progress }): Promise<{ ok: true }> {
+    const account = accountForToken(args.token);
+    if (!account) throw new Error("Sesi tamat. Sila log masuk semula.");
+    const accounts = loadAccounts();
+    const stored = accounts[account.username];
+    if (stored) {
+      stored.progress = args.progress;
+      saveAccounts(accounts);
+    }
+    return { ok: true as const };
+  },
+
+  async logout(args: { token: string }): Promise<{ ok: true }> {
+    const sessions = loadSessions();
+    delete sessions[args.token];
+    saveSessions(sessions);
+    return { ok: true as const };
+  },
+};
+
+export type ApiResponse<T, K extends keyof T> = T[K] extends (
+  ...args: never[]
+) => Promise<infer R>
+  ? R
+  : never;
