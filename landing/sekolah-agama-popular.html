@@ -486,6 +486,15 @@ var STATE_NOTES = {
       if(v === 'directory') loadDir();
     });
   });
+  function activateView(v){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.view === v); });
+    document.getElementById('view-popular').hidden = v !== 'popular';
+    document.getElementById('view-state').hidden = v !== 'state';
+    document.getElementById('view-directory').hidden = v !== 'directory';
+    if(v === 'directory') loadDir();
+  }
+  if(location.hash === '#direktori') activateView('directory');
+  else if(location.hash === '#negeri') activateView('state');
 
   /* I18N */
   var I18N = {ms:{

@@ -22,10 +22,10 @@
   "name": "game-jawi",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/jadual-upkk-2026.html landing/format-upkk.html dist/ && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png landing/icon-maskable-512.png landing/og-image.jpg dist/ && printf 'upkk.cloud' > dist/CNAME",
+    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/jadual-upkk-2026.html landing/format-upkk.html landing/sekolah-agama-popular.html landing/sekolah-data.json dist/ && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png landing/icon-maskable-512.png landing/og-image.jpg dist/ && printf 'upkk.cloud' > dist/CNAME",
     "dev": "vite",
     "preview": "vite preview"
   },
   "type": "module",
-  "version": "1.3.5"
+  "version": "1.3.6"
 }
