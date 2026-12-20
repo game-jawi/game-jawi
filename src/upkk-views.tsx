@@ -27,6 +27,16 @@ import {
   BATAL_SOLAT,
 } from "./amali-data";
 import { MAKHRAJ, NUN_RULES, MAD_RULES, QALQALAH, WAQAF_SIGNS, TAJWID_QUESTIONS } from "./tajwid-data";
+import {
+  CUTI_MISSIONS,
+  CUTI_WEEKS,
+  allMissionsDone,
+  currentStreak,
+  totalMissionsDone,
+  tri,
+  weekProgress,
+} from "./cuti-data";
+import { BACKEND_BASE } from "./chat-data";
 
 type Persist = (p: Progress) => void;
 
@@ -652,12 +662,14 @@ export function LatihView({
   lang,
   initialSubject,
   initialTopic,
+  onSimStateChange,
 }: {
   progress: Progress;
   persist: Persist;
   lang: Lang;
   initialSubject?: string;
   initialTopic?: string;
+  onSimStateChange?: (active: boolean) => void;
 }) {
   const t = STR[lang];
   const [subject, setSubject] = useState<UpkkSubjectId | null>((initialSubject as UpkkSubjectId) ?? null);
@@ -671,6 +683,14 @@ export function LatihView({
     if (initialSubject) setSubject(initialSubject as UpkkSubjectId);
     if (initialTopic) setTopic(initialTopic);
   }, [initialSubject, initialTopic]);
+
+  // Kunci e-UPKK AI semasa kertas simulasi sedang berjalan. Tiada
+  // pembersihan "false" semasa nyahpasang: jika pemain berpindah ke
+  // sembang, kunci kekal sehingga mereka kembali ke Latih Tubi
+  // (kesan ini melaporkan false semula apabila exam kosong).
+  useEffect(() => {
+    onSimStateChange?.(!!exam);
+  }, [exam, onSimStateChange]);
 
   const startLatihan = () => {
     if (!subject) return;
@@ -1625,9 +1645,41 @@ export function LaporanView({
     progress.upkk.simBest !== null ? `Simulasi UPKK terbaik: ${progress.upkk.simBest}%` : "",
     weak.length ? `Topik perlu ulangkaji: ${weak.map((w) => `${subjectLabel(w.subject)} — ${topicLabel(w.subject, w.topic)} (${w.pct}%)`).join("; ")}` : "Tiada topik lemah setakat ini.",
     `Sesi minggu ini: ${weekSessions} · Bintang: ${starsTotal} · Dinar: ${progress.coins}`,
+    `Program Cuti Sekolah: ${CUTI_WEEKS.map((w) => `Minggu ${w.week} ${weekProgress(progress.cuti, w.week).done}/5`).join(" · ")} (${totalMissionsDone(progress.cuti)}/20 misi)`,
+    `Rentetan misi harian: ${currentStreak(progress.cuti.activeDates, todayISO())} hari`,
+    `Hasil seni: ${progress.seni.artworks.length} karya (${progress.seni.artworks.filter((a) => a.kind === "mewarna").length} mewarna, ${progress.seni.artworks.filter((a) => a.kind === "lukis").length} lukisan bebas)`,
+    progress.chatTopics.length
+      ? `Topik e-UPKK AI terkini: ${[...new Set(progress.chatTopics.slice(-5).map((c) => c.topic))].join("; ")}`
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
+
+  // Topik sembang: cuba akaun backend dahulu, jika tidak senarai tempatan.
+  const [backendTopics, setBackendTopics] = useState<string[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`${BACKEND_BASE}/api/ai-chat/topics`, { credentials: "include", signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const data = (await res.json()) as { topics?: { topic: string }[] | string[] };
+        const topics = (data.topics ?? []).map((x) => (typeof x === "string" ? x : x.topic)).filter(Boolean);
+        if (!cancelled && topics.length) setBackendTopics(topics);
+      } catch {
+        // Luar talian — senarai tempatan digunakan.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const chatTopicsShown = backendTopics ?? [...new Set(progress.chatTopics.slice(-8).map((c) => c.topic))].reverse();
+  const seniMewarna = progress.seni.artworks.filter((a) => a.kind === "mewarna").length;
+  const seniLukis = progress.seni.artworks.filter((a) => a.kind === "lukis").length;
 
   return (
     <div className="mt-4 print-area">
@@ -1649,6 +1701,41 @@ export function LaporanView({
       </div>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{t.laporanIntro}</p>
       <p className="mt-1 text-sm font-bold">{playerName}</p>
+
+      <div className="mt-4 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-sm">
+        <h3 className="font-display text-lg font-bold">{t.laporanCuti}</h3>
+        <p className="mt-1 text-sm font-semibold">{t.laporanCutiLine(totalMissionsDone(progress.cuti), CUTI_MISSIONS.length)} · {t.laporanCutiStreak(currentStreak(progress.cuti.activeDates, todayISO()))}</p>
+        <div className="mt-3 grid gap-2.5">
+          {CUTI_WEEKS.map((w) => {
+            const wp = weekProgress(progress.cuti, w.week);
+            return (
+              <div key={w.week}>
+                <div className="flex items-center justify-between text-sm font-semibold">
+                  <span>{tri(w.title, lang)} — {tri(w.theme, lang)}</span>
+                  <span>{wp.done}/{wp.total}</span>
+                </div>
+                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-emerald-900/10">
+                  <div className="h-full rounded-full" style={{ width: `${wp.pct}%`, background: w.color }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {allMissionsDone(progress.cuti) && <p className="mt-3 text-sm font-bold text-emerald-800">{t.laporanCutiCert}</p>}
+        <h3 className="font-display mt-5 text-lg font-bold">{t.laporanSeni}</h3>
+        <p className="mt-1 text-sm font-semibold">{t.laporanSeniLine(progress.seni.artworks.length, seniMewarna, seniLukis)}</p>
+        <h3 className="font-display mt-5 text-lg font-bold">{t.laporanChat}</h3>
+        {chatTopicsShown.length ? (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {chatTopicsShown.map((topic, i) => (
+              <span key={`${topic}-${i}`} className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-900">{topic}</span>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-1 text-sm text-[var(--dim)]">{t.laporanChatEmpty}</p>
+        )}
+        <p className="mt-2 text-xs text-[var(--dim)]">{t.laporanChatNote}</p>
+      </div>
 
       {!hasData && <p className="mt-4 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm font-semibold">{t.laporanNoData}</p>}
 

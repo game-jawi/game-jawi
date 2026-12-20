@@ -511,3 +511,37 @@
   body { background: #fff !important; }
   .print-area { color: #000; }
 }
+
+/* Sijil Cuti Sekolah (v1.3.0): bingkai hiasan + cetakan bersih. */
+.cert-sheet {
+  background: #fffdf5;
+}
+.cert-border {
+  border: 3px double #0e7a4f;
+  outline: 1px solid #f2a541;
+  outline-offset: 6px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(242, 165, 65, 0.14), transparent 22%),
+    radial-gradient(circle at 92% 88%, rgba(14, 122, 79, 0.12), transparent 24%),
+    #fffdf5;
+}
+@media print {
+  .cert-sheet { box-shadow: none !important; }
+  .cert-border { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Penunjuk menaip e-UPKK AI (v1.3.0). */
+.chat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #0e7a4f;
+  animation: chat-dot-bounce 1s ease-in-out infinite;
+}
+@keyframes chat-dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-5px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-dot { animation-duration: 0.01s; }
+}

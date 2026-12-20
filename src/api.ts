@@ -6,6 +6,8 @@
 // Antara muka (register/login/getState/saveProgress/logout) dan mesej ralat
 // dikekalkan sama seperti versi pelayan supaya kod permainan tidak berubah.
 
+import { checkText } from "./filter-data";
+
 export interface AkhlakStat {
   correct: number;
   total: number;
@@ -56,6 +58,58 @@ export interface SessionLog {
   total: number;
 }
 
+// Program Cuti Sekolah UPKK (v1.3.0): misi berpandu 4 minggu, misi
+// harian dan sijil. Tarikh disimpan sebagai ISO yyyy-mm-dd tempatan.
+export interface CutiMissionDone {
+  date: string;
+  stars: number; // 1–3 (santai: siap sahaja sudah dapat bintang)
+  correct: number; // jawapan betul cubaan pertama
+  total: number;
+}
+
+export interface CutiActiveMission {
+  missionId: string;
+  stepIdx: number;
+  correct: number;
+  total: number;
+  results: { subject: string; topic: string; correct: boolean }[];
+  baselineSimPlays: number;
+}
+
+export interface CutiProgress {
+  doneMissions: Record<string, CutiMissionDone>;
+  activeMission: CutiActiveMission | null;
+  dailyDone: Record<string, string[]>; // tarikh -> id misi harian siap
+  dailyBonusDates: string[]; // tarikh bonus bintang harian dituntut
+  bonusStars: number; // jumlah bintang bonus misi harian
+  activeDates: string[]; // tarikh ada aktiviti cuti (untuk streak lembut)
+  certDate: string | null; // tarikh sijil pertama layak
+}
+
+// Mewarna & Lukis Islamik (v1.3.0): galeri "Hasil Saya".
+export interface Artwork {
+  id: string;
+  kind: "mewarna" | "lukis";
+  pageId?: string; // halaman mewarna (untuk sambung mewarna)
+  title: string;
+  date: string; // ISO yyyy-mm-dd
+  dataUrl: string; // PNG/JPEG data URL (kecil, untuk galeri/muat turun)
+  fills?: Record<string, string>; // isian mewarna: regionId -> warna/corak
+}
+
+export interface SeniProgress {
+  artworks: Artwork[];
+}
+
+export const SENI_MAX_ARTWORKS = 20;
+
+// e-UPKK AI (v1.3.0): topik sembang terkini untuk Laporan Ibu Bapa
+// (senarai tempatan; backend menyediakan senarai akaun apabila disambung).
+export interface ChatTopicLog {
+  topic: string;
+  date: string;
+}
+
 export interface Progress {
   coins: number;
   stars: Record<string, number>;
@@ -69,6 +123,9 @@ export interface Progress {
   upkk: UpkkProgress;
   hafazan: HafazanProgress;
   sessions: SessionLog[];
+  cuti: CutiProgress;
+  seni: SeniProgress;
+  chatTopics: ChatTopicLog[];
 }
 
 export interface Session {
@@ -98,6 +155,16 @@ const freshAkhlak = (): AkhlakProgress => ({
   cards: {},
 });
 
+const freshCuti = (): CutiProgress => ({
+  doneMissions: {},
+  activeMission: null,
+  dailyDone: {},
+  dailyBonusDates: [],
+  bonusStars: 0,
+  activeDates: [],
+  certDate: null,
+});
+
 const freshProgress = (): Progress => ({
   coins: 0,
   stars: {},
@@ -111,6 +178,9 @@ const freshProgress = (): Progress => ({
   upkk: { subjects: {}, topics: {}, latihanPlays: 0, simBest: null, simPlays: 0, simPass: 0 },
   hafazan: { surah: {}, doa: {} },
   sessions: [],
+  cuti: freshCuti(),
+  seni: { artworks: [] },
+  chatTopics: [],
 });
 
 // Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
@@ -130,6 +200,20 @@ function normalizeProgress(p: Partial<Progress> | undefined): Progress {
       doa: p.hafazan?.doa ?? {},
     },
     sessions: Array.isArray(p.sessions) ? p.sessions.slice(-200) : [],
+    cuti: {
+      ...freshCuti(),
+      ...(p.cuti ?? {}),
+      doneMissions: p.cuti?.doneMissions ?? {},
+      dailyDone: p.cuti?.dailyDone ?? {},
+      dailyBonusDates: Array.isArray(p.cuti?.dailyBonusDates) ? p.cuti.dailyBonusDates : [],
+      activeDates: Array.isArray(p.cuti?.activeDates) ? p.cuti.activeDates.slice(-400) : [],
+    },
+    seni: {
+      artworks: Array.isArray(p.seni?.artworks)
+        ? p.seni.artworks.filter((a) => a && typeof a.dataUrl === "string").slice(0, SENI_MAX_ARTWORKS)
+        : [],
+    },
+    chatTopics: Array.isArray(p.chatTopics) ? p.chatTopics.slice(-30) : [],
   };
 }
 
@@ -230,6 +314,9 @@ export const api = {
     }
     if (args.password.length < 4) throw new Error("Kata laluan perlu sekurang-kurangnya 4 aksara");
     if (!displayName) throw new Error("Nama panggilan diperlukan");
+    if (!checkText(displayName).ok || !checkText(username).ok) {
+      throw new Error("Nama itu mengandungi perkataan yang tidak sesuai. Jom guna nama yang baik.");
+    }
     const accounts = loadAccounts();
     if (accounts[username]) {
       throw new Error("Nama pengguna ini sudah digunakan. Cuba nama lain.");

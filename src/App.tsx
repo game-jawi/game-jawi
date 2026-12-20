@@ -31,6 +31,10 @@ type AkhlakTrait,
 } from "./akhlak-data";
 import { TIRU_GROUPS, TIRU_ITEMS, type TiruGroup, type TiruItem } from "./tiru-data";
 import { LatihView, HafazanView, AmaliView, TajwidView, LaporanView } from "./upkk-views";
+import { CutiView, DailyQuestCard } from "./cuti-views";
+import { SeniView } from "./mewarna-views";
+import { ChatView } from "./chat-views";
+import { checkText } from "./filter-data";
 
 // Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
 const FIELDS = {
@@ -121,7 +125,10 @@ function shuffled<T>(arr: T[], seed: number): T[] {
 }
 
 function totalStars(p: Progress): number {
-  return Object.values(p.stars).reduce((a, b) => a + b, 0);
+  const levelStars = Object.values(p.stars).reduce((a, b) => a + b, 0);
+  const cutiStars =
+    Object.values(p.cuti?.doneMissions ?? {}).reduce((a, d) => a + d.stars, 0) + (p.cuti?.bonusStars ?? 0);
+  return levelStars + cutiStars;
 }
 
 // ── Avatar SVG ──────────────────────────────────────────────────────────────
@@ -467,6 +474,7 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
     if (!username.trim()) return setError(t.errNoUsername);
     if (!password) return setError(t.errNoPassword);
     if (tab === "daftar" && !displayName.trim()) return setError(t.errNoDisplay);
+    if (tab === "daftar" && !checkText(displayName.trim()).ok) return setError(t.nameBlocked);
     if (tab === "login") login.mutate();
     else register.mutate();
   };
@@ -1143,7 +1151,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "laporan" | "kedai" | "huruf" | "silibus";
+type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1156,6 +1164,7 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [booted, setBooted] = useState(false);
   const [view, setView] = useState<View>("peta");
+  const [simActive, setSimActive] = useState(false);
   const [latihJump, setLatihJump] = useState<{ subject: string; topic: string } | null>(null);
   const [playing, setPlaying] = useState<Playing>(null);
   const [result, setResult] = useState<ResultState>(null);
@@ -1182,6 +1191,13 @@ export function App() {
     if (stateQuery.isError) storageRemove(TOKEN_KEY);
     if (!savedToken || stateQuery.isSuccess || stateQuery.isError) setBooted(true);
   }, [stateQuery.data, stateQuery.isError, stateQuery.isSuccess, savedToken, session]);
+
+  // Pautan dalam dari laman utama: game.html#cuti / #seni / #ai
+  useEffect(() => {
+    if (!session) return;
+    const hash = window.location.hash.replace("#", "");
+    if (hash === "cuti" || hash === "seni" || hash === "ai") setView(hash);
+  }, [session]);
 
   const saveMutation = useMutation({
     mutationFn: async (p: Progress) => {
@@ -1473,6 +1489,7 @@ export function App() {
         <nav className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-1.5 px-3 pb-2 lg:max-w-6xl lg:px-6" aria-label={t.navAria}>
           {([
             ["peta", t.navPeta],
+            ["cuti", t.navCuti],
             ["masjid", t.navMasjid],
             ["akhlak", t.navAkhlak],
             ["tiru", t.navTiru],
@@ -1480,6 +1497,8 @@ export function App() {
             ["hafazan", t.navHafazan],
             ["amali", t.navAmali],
             ["tajwid", t.navTajwid],
+            ["seni", t.navSeni],
+            ["ai", t.navAi],
             ["laporan", t.navLaporan],
             ["kedai", t.navKedai],
             ["huruf", t.navHuruf],
@@ -1506,21 +1525,42 @@ export function App() {
 
       <main className="mx-auto w-full max-w-3xl px-3 pb-12 lg:max-w-6xl lg:px-6">
         {view === "peta" && (
-          <WorldMap
+          <div className="grid gap-4">
+            <DailyQuestCard progress={progress} persist={persist} lang={lang} onOpenCuti={() => setView("cuti")} />
+            <button
+              onClick={() => setView("cuti")}
+              className="rounded-3xl bg-emerald-800 p-4 text-left text-white shadow-sm"
+            >
+              <span className="block text-lg font-black">{t.cutiBannerTitle}</span>
+              <span className="mt-1 block text-sm text-emerald-50/90">{t.cutiBannerDesc}</span>
+            </button>
+            <WorldMap
+              progress={progress}
+              currentIdx={currentIdx}
+              examUnlocked={examUnlocked}
+              starsTotal={starsTotal}
+              onPlay={(i) => setPlaying({ type: "level", locIdx: i })}
+              onExam={() => setPlaying({ type: "exam" })}
+              lang={lang}
+            />
+          </div>
+        )}
+        {view === "cuti" && (
+          <CutiView
             progress={progress}
-            currentIdx={currentIdx}
-            examUnlocked={examUnlocked}
-            starsTotal={starsTotal}
-            onPlay={(i) => setPlaying({ type: "level", locIdx: i })}
-            onExam={() => setPlaying({ type: "exam" })}
+            persist={persist}
             lang={lang}
+            accountName={session.displayName}
+            onNavigate={(v) => setView(v as View)}
           />
         )}
+        {view === "seni" && <SeniView progress={progress} persist={persist} lang={lang} />}
+        {view === "ai" && <ChatView progress={progress} persist={persist} lang={lang} simActive={simActive} />}
         {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
         {view === "akhlak" && <AkhlakView progress={progress} persist={persist} lang={lang} />}
         {view === "tiru" && <TiruView progress={progress} persist={persist} lang={lang} />}
         {view === "latih" && (
-          <LatihView progress={progress} persist={persist} lang={lang} initialSubject={latihJump?.subject} initialTopic={latihJump?.topic} />
+          <LatihView progress={progress} persist={persist} lang={lang} initialSubject={latihJump?.subject} initialTopic={latihJump?.topic} onSimStateChange={setSimActive} />
         )}
         {view === "hafazan" && <HafazanView progress={progress} persist={persist} lang={lang} />}
         {view === "amali" && <AmaliView progress={progress} persist={persist} lang={lang} />}

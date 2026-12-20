@@ -56,6 +56,9 @@ export interface Dict {
   navAmali: string;
   navTajwid: string;
   navLaporan: string;
+  navCuti: string;
+  navSeni: string;
+  navAi: string;
   saveError: string;
   avatarAria: string;
   // Quiz
@@ -324,6 +327,132 @@ export interface Dict {
   calQuran: string;
   calWritten: string;
   calNote: string;
+  // v1.3.0 — Program Cuti Sekolah UPKK
+  cutiTitle: string;
+  cutiIntro: string;
+  cutiBannerTitle: string;
+  cutiBannerDesc: string;
+  cutiOpen: string;
+  cutiProgressLine: (done: number, total: number) => string;
+  cutiStreak: (n: number) => string;
+  cutiStreakNone: string;
+  cutiStreakGentle: string;
+  cutiWeekOf: (done: number, total: number) => string;
+  cutiDayLabel: (d: number) => string;
+  cutiMinutes: (m: number) => string;
+  cutiStart: string;
+  cutiResume: string;
+  cutiReplay: string;
+  cutiDoneBadge: string;
+  cutiPeekHint: string;
+  cutiStepOf: (i: number, n: number) => string;
+  cutiStepLatih: string;
+  cutiStepHafazan: string;
+  cutiStepDoa: string;
+  cutiStepAmali: string;
+  cutiStepTajwid: string;
+  cutiStepAkhlak: string;
+  cutiStepTiru: string;
+  cutiStepSimulasi: string;
+  cutiStepSemak: string;
+  cutiGotoTiru: string;
+  cutiGotoSimulasi: string;
+  cutiGotoSemak: string;
+  cutiGotoBtn: string;
+  cutiGotoDone: string;
+  cutiGotoVerified: string;
+  cutiTryAgain: string;
+  cutiCorrectFirst: string;
+  cutiMissionDoneTitle: string;
+  cutiMissionDoneBody: (stars: number, coins: number) => string;
+  cutiBackHub: string;
+  cutiNextMission: string;
+  cutiQuitMission: string;
+  cutiAllDoneTitle: string;
+  cutiAllDoneBody: string;
+  certTitle: string;
+  certSubtitle: string;
+  certAwardedTo: string;
+  certBody: string;
+  certStarsLine: (n: number) => string;
+  certHafalLine: (h: number, t: number) => string;
+  certDateLine: (d: string) => string;
+  certPrint: string;
+  certView: string;
+  certLocked: string;
+  dailyTitle: string;
+  dailyIntro: string;
+  dailyDoneLine: (done: number, total: number) => string;
+  dailyBonusReady: string;
+  dailyBonusClaim: string;
+  dailyBonusClaimed: (stars: number, coins: number) => string;
+  dailyStart: string;
+  dailyFinished: string;
+  laporanCuti: string;
+  laporanCutiLine: (done: number, total: number) => string;
+  laporanCutiStreak: (n: number) => string;
+  laporanCutiCert: string;
+  // v1.3.0 — Mewarna & Lukis Islamik
+  seniTitle: string;
+  seniIntro: string;
+  seniTabMewarna: string;
+  seniTabLukis: string;
+  seniTabGaleri: string;
+  seniPickPage: string;
+  seniPickColour: string;
+  seniPattern: string;
+  seniPatternNone: string;
+  seniPatternDots: string;
+  seniPatternStars: string;
+  seniPatternGeo: string;
+  seniUndo: string;
+  seniReset: string;
+  seniResetConfirm: string;
+  seniSave: string;
+  seniSaved: string;
+  seniDownload: string;
+  seniPrint: string;
+  seniBrush: string;
+  seniEraser: string;
+  seniStamp: string;
+  seniStampStar: string;
+  seniStampMoon: string;
+  seniStampDome: string;
+  seniStampHeart: string;
+  seniStampFlower: string;
+  seniBg: string;
+  seniBgBlank: string;
+  seniBgLines: string;
+  seniBgDots: string;
+  seniClear: string;
+  seniGalleryEmpty: string;
+  seniGalleryCount: (n: number) => string;
+  seniDelete: string;
+  seniDeleteConfirm: string;
+  seniEditAgain: string;
+  seniGalleryFull: string;
+  seniKindMewarna: string;
+  seniKindLukis: string;
+  seniEncourage: string;
+  laporanSeni: string;
+  laporanSeniLine: (n: number, m: number, l: number) => string;
+  // v1.3.0 — e-UPKK AI + penapis perkataan
+  chatTitle: string;
+  chatSubtitle: string;
+  chatPlaceholder: string;
+  chatSend: string;
+  chatTyping: string;
+  chatWelcome: string;
+  chatBlocked: string;
+  chatPracticeCorrect: string;
+  chatPracticeRetry: string;
+  chatOfflineChip: string;
+  chatOnlineChip: string;
+  chatStarters: string;
+  laporanChat: string;
+  laporanChatEmpty: string;
+  laporanChatNote: string;
+  nameBlocked: string;
 }
 
 const ms: Dict = {
@@ -371,6 +500,9 @@ const ms: Dict = {
   navAmali: "Amali Solat",
   navTajwid: "Tajwid",
   navLaporan: "Laporan",
+  navCuti: "Cuti Sekolah",
+  navSeni: "Mewarna & Lukis",
+  navAi: "e-UPKK AI",
   saveError: "Progress gagal disimpan ke akaun. Semak internet dan cuba main semula.",
   avatarAria: "Avatar pemain",
   quit: "✕ Keluar",
@@ -656,6 +788,129 @@ const ms: Dict = {
   calQuran: "Al-Quran — bacaan (UPKK 01): Sep – Okt",
   calWritten: "Kertas bertulis (Akidah, Sirah, Adab, Jawi & Khat, Bahasa Arab, Ibadah): awal Nov",
   calNote: "Tarikh anggaran mengikut corak jadual JAKIM (kertas bertulis 2026: 2–5 Nov 2026). Semak jadual rasmi JAKIM untuk tarikh tepat.",
+  cutiTitle: "Program Cuti Sekolah UPKK",
+  cutiIntro: "Empat minggu berpandu, lima misi sehari. Setiap misi lebih kurang 15 minit — hafazan, latih tubi, amali dan tiru tulisan. Buat ikut rentak kamu; hari yang tertinggal tidak mengapa, sambung sahaja bila-bila masa.",
+  cutiBannerTitle: "Program Cuti Sekolah — 4 minggu berpandu UPKK",
+  cutiBannerDesc: "Misi harian 15 minit sepanjang cuti: hafazan, akidah, ibadah, sirah, Jawi dan simulasi penuh. Siapkan semua untuk Sijil Cuti Sekolah.",
+  cutiOpen: "Buka Program Cuti Sekolah",
+  cutiProgressLine: (done, total) => `${done} daripada ${total} misi siap`,
+  cutiStreak: (n) => `Rentetan ${n} hari berturut-turut`,
+  cutiStreakNone: "Mulakan misi hari ini untuk rentetan pertama kamu",
+  cutiStreakGentle: "Tertinggal sehari? Tidak mengapa — sambung bila-bila, tiada hukuman.",
+  cutiWeekOf: (done, total) => `${done}/${total} misi minggu ini`,
+  cutiDayLabel: (d) => `Hari ${d}`,
+  cutiMinutes: (m) => `±${m} minit`,
+  cutiStart: "Mula misi",
+  cutiResume: "Sambung misi",
+  cutiReplay: "Main semula",
+  cutiDoneBadge: "Siap",
+  cutiPeekHint: "Boleh intai dan buat awal — cadangan kami, siapkan minggu sebelumnya dahulu.",
+  cutiStepOf: (i, n) => `Langkah ${i} daripada ${n}`,
+  cutiStepLatih: "Latih tubi",
+  cutiStepHafazan: "Hafazan",
+  cutiStepDoa: "Doa harian",
+  cutiStepAmali: "Amali solat",
+  cutiStepTajwid: "Tajwid",
+  cutiStepAkhlak: "Akhlak terpuji",
+  cutiStepTiru: "Tiru tulisan Jawi",
+  cutiStepSimulasi: "Simulasi UPKK",
+  cutiStepSemak: "Semak hafazan",
+  cutiGotoTiru: "Pergi ke Tiru Tulisan dan siapkan tulisan yang ditanda. Kemudian kembali ke sini.",
+  cutiGotoSimulasi: "Pergi ke Latih Tubi dan buat satu kertas Simulasi format JAKIM hingga siap. Kemudian kembali ke sini.",
+  cutiGotoSemak: "Pergi ke Hafazan dan semak surah ini — tandakan Sedang atau Hafal selepas kamu menyemaknya. Kemudian kembali ke sini.",
+  cutiGotoBtn: "Pergi buat sekarang",
+  cutiGotoDone: "Saya dah buat — teruskan",
+  cutiGotoVerified: "Kami nampak langkah ini sudah siap. Bagus!",
+  cutiTryAgain: "Belum tepat — cuba lagi, kamu boleh!",
+  cutiCorrectFirst: "Betul pada cubaan pertama!",
+  cutiMissionDoneTitle: "Misi siap!",
+  cutiMissionDoneBody: (stars, coins) => `Kamu dapat ${stars} bintang misi dan ${coins} dinar. Rehat dahulu, atau teruskan misi seterusnya.`,
+  cutiBackHub: "Kembali ke Program Cuti Sekolah",
+  cutiNextMission: "Misi seterusnya",
+  cutiQuitMission: "Berhenti dahulu (kemajuan disimpan)",
+  cutiAllDoneTitle: "Tahniah! Semua 20 misi siap!",
+  cutiAllDoneBody: "Kamu telah menyiapkan Program Cuti Sekolah UPKK. Sijil Cuti Sekolah kamu sedia untuk dicetak dan ditunjukkan kepada ibu bapa.",
+  certTitle: "Sijil Cuti Sekolah",
+  certSubtitle: "Program Cuti Sekolah UPKK — Game Jawi",
+  certAwardedTo: "Dianugerahkan kepada",
+  certBody: "kerana berjaya menyiapkan 20 misi Program Cuti Sekolah UPKK: hafazan, akidah, ibadah, sirah, adab, Jawi dan khat, bahasa Arab serta simulasi penuh format JAKIM.",
+  certStarsLine: (n) => `Bintang misi terkumpul: ${n}`,
+  certHafalLine: (h, t) => `Surah hafal: ${h} daripada ${t}`,
+  certDateLine: (d) => `Tarikh: ${d}`,
+  certPrint: "Cetak sijil",
+  certView: "Lihat sijil saya",
+  certLocked: "Siapkan semua 20 misi untuk membuka Sijil Cuti Sekolah.",
+  dailyTitle: "Misi hari ini",
+  dailyIntro: "Tiga tugasan kecil untuk hari ini. Siapkan ketiga-tiganya untuk bintang bonus.",
+  dailyDoneLine: (done, total) => `${done}/${total} siap hari ini`,
+  dailyBonusReady: "Ketiga-tiga misi siap! Tuntut bintang bonus kamu.",
+  dailyBonusClaim: "Tuntut bintang bonus",
+  dailyBonusClaimed: (stars, coins) => `Bonus hari ini dituntut: +${stars} bintang dan +${coins} dinar. Jumpa lagi esok!`,
+  dailyStart: "Mula",
+  dailyFinished: "Siap",
+  laporanCuti: "Program Cuti Sekolah",
+  laporanCutiLine: (done, total) => `${done} daripada ${total} misi siap`,
+  laporanCutiStreak: (n) => `Rentetan semasa: ${n} hari`,
+  laporanCutiCert: "Sijil Cuti Sekolah telah layak — cetak dari halaman Program Cuti Sekolah.",
+  seniTitle: "Mewarna & Lukis Islamik",
+  seniIntro: "Warna gambar masjid, Kaabah, tanglung dan corak Islamik, atau lukis bebas dengan cap bintang dan bulan. Tiada markah, tiada tekanan — seronok sahaja.",
+  seniTabMewarna: "Mewarna",
+  seniTabLukis: "Lukis Bebas",
+  seniTabGaleri: "Hasil Saya",
+  seniPickPage: "Pilih gambar untuk diwarna",
+  seniPickColour: "Pilih warna, kemudian sentuh bahagian gambar",
+  seniPattern: "Corak isian",
+  seniPatternNone: "Warna penuh",
+  seniPatternDots: "Titik",
+  seniPatternStars: "Bintang",
+  seniPatternGeo: "Geometri",
+  seniUndo: "Undur",
+  seniReset: "Mula semula",
+  seniResetConfirm: "Tekan sekali lagi untuk padam semua warna",
+  seniSave: "Simpan dalam Hasil Saya",
+  seniSaved: "Disimpan dalam Hasil Saya!",
+  seniDownload: "Muat turun PNG",
+  seniPrint: "Cetak",
+  seniBrush: "Saiz berus",
+  seniEraser: "Pemadam",
+  seniStamp: "Cap",
+  seniStampStar: "Bintang",
+  seniStampMoon: "Bulan sabit",
+  seniStampDome: "Kubah",
+  seniStampHeart: "Hati",
+  seniStampFlower: "Bunga",
+  seniBg: "Latar",
+  seniBgBlank: "Kosong",
+  seniBgLines: "Garisan Jawi",
+  seniBgDots: "Titik-titik",
+  seniClear: "Padam semua",
+  seniGalleryEmpty: "Belum ada hasil lagi. Warna atau lukis gambar pertama kamu!",
+  seniGalleryCount: (n) => `${n} hasil tersimpan`,
+  seniDelete: "Padam",
+  seniDeleteConfirm: "Tekan sekali lagi untuk padam hasil ini",
+  seniEditAgain: "Sambung mewarna",
+  seniGalleryFull: "Hasil Saya sudah penuh. Padam satu hasil lama dahulu untuk menyimpan yang baharu.",
+  seniKindMewarna: "Mewarna",
+  seniKindLukis: "Lukisan bebas",
+  seniEncourage: "Cantik! Setiap warna yang kamu pilih membuat gambar ini istimewa.",
+  laporanSeni: "Hasil seni",
+  laporanSeniLine: (n, m, l) => `${n} karya tersimpan (${m} mewarna, ${l} lukisan bebas)`,
+  chatTitle: "e-UPKK AI",
+  chatSubtitle: "Kawan belajar UPKK kamu — tanya apa sahaja, santai sahaja.",
+  chatPlaceholder: "Tulis soalan kamu di sini…",
+  chatSend: "Hantar",
+  chatTyping: "e-UPKK AI sedang menulis",
+  chatWelcome: "Assalamualaikum! Saya e-UPKK AI. Saya boleh terangkan topik UPKK, beri kuiz, semak hafazan dan eja perkataan dalam Jawi. Cuba salah satu cadangan di bawah, atau tulis soalan kamu.",
+  chatBlocked: "Jom guna perkataan yang baik. Cuba tulis semula soalan kamu dengan perkataan yang sopan — saya sedia membantu belajar.",
+  chatPracticeCorrect: "Betul! Pandai kamu. Cuba tanya topik lain pula.",
+  chatPracticeRetry: "Belum tepat — cuba lagi, kamu boleh! Baca penerangannya dahulu.",
+  chatOfflineChip: "Mod luar talian (bank tempatan)",
+  chatOnlineChip: "Akaun disambung — AI penuh",
+  chatStarters: "Cadangan soalan",
+  laporanChat: "Topik sembang e-UPKK AI terkini",
+  laporanChatEmpty: "Belum ada sembang lagi. Anak boleh bertanya topik UPKK kepada e-UPKK AI pada bila-bila masa.",
+  laporanChatNote: "Senarai tempatan pada peranti ini; apabila akaun disambung, topik daripada akaun ditunjukkan.",
+  nameBlocked: "Nama itu mengandungi perkataan yang tidak sesuai. Jom guna nama yang baik.",
 };
 
 const en: Dict = {
@@ -703,6 +958,9 @@ const en: Dict = {
   navAmali: "Prayer Practice",
   navTajwid: "Tajwid",
   navLaporan: "Report",
+  navCuti: "School Holidays",
+  navSeni: "Colour & Draw",
+  navAi: "e-UPKK AI",
   saveError: "Progress could not be saved to your account. Check your internet and play again.",
   avatarAria: "Player avatar",
   quit: "✕ Quit",
@@ -986,6 +1244,129 @@ const en: Dict = {
   calQuran: "Quran — recitation (UPKK 01): Sep – Oct",
   calWritten: "Written papers (Creed, Biography, Manners, Jawi & Khat, Arabic, Worship): early Nov",
   calNote: "Estimated dates following the JAKIM schedule pattern (2026 written papers: 2–5 Nov 2026). Check the official JAKIM schedule for exact dates.",
+  cutiTitle: "UPKK School Holiday Programme",
+  cutiIntro: "Four guided weeks, five missions a day. Each mission takes about 15 minutes — memorisation, drills, practical prayer and Jawi tracing. Go at your own pace; a missed day is fine, just carry on whenever you are ready.",
+  cutiBannerTitle: "School Holiday Programme — 4 guided UPKK weeks",
+  cutiBannerDesc: "15-minute daily missions all holiday: memorisation, creed, worship, sirah, Jawi and a full simulation. Finish them all for the School Holiday Certificate.",
+  cutiOpen: "Open the School Holiday Programme",
+  cutiProgressLine: (done, total) => `${done} of ${total} missions done`,
+  cutiStreak: (n) => `${n}-day streak`,
+  cutiStreakNone: "Start today's mission for your first streak",
+  cutiStreakGentle: "Missed a day? No problem — just carry on, there is no penalty.",
+  cutiWeekOf: (done, total) => `${done}/${total} missions this week`,
+  cutiDayLabel: (d) => `Day ${d}`,
+  cutiMinutes: (m) => `±${m} min`,
+  cutiStart: "Start mission",
+  cutiResume: "Continue mission",
+  cutiReplay: "Play again",
+  cutiDoneBadge: "Done",
+  cutiPeekHint: "You may peek and play ahead — we suggest finishing the earlier week first.",
+  cutiStepOf: (i, n) => `Step ${i} of ${n}`,
+  cutiStepLatih: "Drills",
+  cutiStepHafazan: "Memorisation",
+  cutiStepDoa: "Daily dua",
+  cutiStepAmali: "Practical prayer",
+  cutiStepTajwid: "Tajwid",
+  cutiStepAkhlak: "Good character",
+  cutiStepTiru: "Trace Jawi writing",
+  cutiStepSimulasi: "UPKK simulation",
+  cutiStepSemak: "Memorisation check",
+  cutiGotoTiru: "Go to Trace Jawi Writing and finish the marked writing. Then come back here.",
+  cutiGotoSimulasi: "Go to UPKK Drills and complete one JAKIM-format simulation paper. Then come back here.",
+  cutiGotoSemak: "Go to Memorisation and check this surah — mark it In Progress or Memorised after checking. Then come back here.",
+  cutiGotoBtn: "Go and do it now",
+  cutiGotoDone: "I have done it — continue",
+  cutiGotoVerified: "We can see this step is done. Well done!",
+  cutiTryAgain: "Not quite — try again, you can do it!",
+  cutiCorrectFirst: "Correct on the first try!",
+  cutiMissionDoneTitle: "Mission complete!",
+  cutiMissionDoneBody: (stars, coins) => `You earned ${stars} mission stars and ${coins} dinars. Rest a while, or continue to the next mission.`,
+  cutiBackHub: "Back to the Holiday Programme",
+  cutiNextMission: "Next mission",
+  cutiQuitMission: "Stop for now (progress saved)",
+  cutiAllDoneTitle: "Congratulations! All 20 missions done!",
+  cutiAllDoneBody: "You have completed the UPKK School Holiday Programme. Your School Holiday Certificate is ready to print and show your parents.",
+  certTitle: "School Holiday Certificate",
+  certSubtitle: "UPKK School Holiday Programme — Game Jawi",
+  certAwardedTo: "Awarded to",
+  certBody: "for completing all 20 missions of the UPKK School Holiday Programme: memorisation, creed, worship, sirah, manners, Jawi and calligraphy, Arabic and a full JAKIM-format simulation.",
+  certStarsLine: (n) => `Mission stars collected: ${n}`,
+  certHafalLine: (h, t) => `Surahs memorised: ${h} of ${t}`,
+  certDateLine: (d) => `Date: ${d}`,
+  certPrint: "Print certificate",
+  certView: "View my certificate",
+  certLocked: "Complete all 20 missions to unlock the School Holiday Certificate.",
+  dailyTitle: "Today's missions",
+  dailyIntro: "Three small tasks for today. Finish all three for bonus stars.",
+  dailyDoneLine: (done, total) => `${done}/${total} done today`,
+  dailyBonusReady: "All three missions done! Claim your bonus stars.",
+  dailyBonusClaim: "Claim bonus stars",
+  dailyBonusClaimed: (stars, coins) => `Today's bonus claimed: +${stars} stars and +${coins} dinars. See you tomorrow!`,
+  dailyStart: "Start",
+  dailyFinished: "Done",
+  laporanCuti: "School Holiday Programme",
+  laporanCutiLine: (done, total) => `${done} of ${total} missions done`,
+  laporanCutiStreak: (n) => `Current streak: ${n} days`,
+  laporanCutiCert: "The School Holiday Certificate is earned — print it from the Holiday Programme page.",
+  seniTitle: "Islamic Colouring & Drawing",
+  seniIntro: "Colour mosques, the Kaaba, lanterns and Islamic patterns, or draw freely with star and moon stamps. No marks, no pressure — just fun.",
+  seniTabMewarna: "Colouring",
+  seniTabLukis: "Free Drawing",
+  seniTabGaleri: "My Artworks",
+  seniPickPage: "Choose a picture to colour",
+  seniPickColour: "Pick a colour, then tap part of the picture",
+  seniPattern: "Fill pattern",
+  seniPatternNone: "Solid colour",
+  seniPatternDots: "Dots",
+  seniPatternStars: "Stars",
+  seniPatternGeo: "Geometric",
+  seniUndo: "Undo",
+  seniReset: "Start again",
+  seniResetConfirm: "Tap again to clear all colours",
+  seniSave: "Save to My Artworks",
+  seniSaved: "Saved to My Artworks!",
+  seniDownload: "Download PNG",
+  seniPrint: "Print",
+  seniBrush: "Brush size",
+  seniEraser: "Eraser",
+  seniStamp: "Stamps",
+  seniStampStar: "Star",
+  seniStampMoon: "Crescent",
+  seniStampDome: "Dome",
+  seniStampHeart: "Heart",
+  seniStampFlower: "Flower",
+  seniBg: "Background",
+  seniBgBlank: "Blank",
+  seniBgLines: "Jawi lines",
+  seniBgDots: "Dots",
+  seniClear: "Clear all",
+  seniGalleryEmpty: "No artworks yet. Colour or draw your first picture!",
+  seniGalleryCount: (n) => `${n} saved artworks`,
+  seniDelete: "Delete",
+  seniDeleteConfirm: "Tap again to delete this artwork",
+  seniEditAgain: "Keep colouring",
+  seniGalleryFull: "My Artworks is full. Delete an old artwork first to save a new one.",
+  seniKindMewarna: "Colouring",
+  seniKindLukis: "Free drawing",
+  seniEncourage: "Beautiful! Every colour you choose makes this picture special.",
+  laporanSeni: "Artworks",
+  laporanSeniLine: (n, m, l) => `${n} saved artworks (${m} colouring, ${l} free drawing)`,
+  chatTitle: "e-UPKK AI",
+  chatSubtitle: "Your UPKK study friend — ask anything, no pressure.",
+  chatPlaceholder: "Write your question here…",
+  chatSend: "Send",
+  chatTyping: "e-UPKK AI is writing",
+  chatWelcome: "Assalamualaikum! I am e-UPKK AI. I can explain UPKK topics, give quizzes, check memorisation and spell words in Jawi. Try a suggestion below, or write your own question.",
+  chatBlocked: "Let us use kind words. Try writing your question again politely — I am happy to help you learn.",
+  chatPracticeCorrect: "Correct! Well done. Ask me another topic.",
+  chatPracticeRetry: "Not quite — try again, you can do it! Read the explanation first.",
+  chatOfflineChip: "Offline mode (local bank)",
+  chatOnlineChip: "Account connected — full AI",
+  chatStarters: "Suggested questions",
+  laporanChat: "Recent e-UPKK AI chat topics",
+  laporanChatEmpty: "No chats yet. Your child can ask e-UPKK AI about UPKK topics at any time.",
+  laporanChatNote: "Local list on this device; when an account is connected, account topics are shown.",
+  nameBlocked: "That name contains unsuitable words. Let us use a kind name.",
 };
 
 const jw: Dict = {
@@ -1033,6 +1414,9 @@ const jw: Dict = {
   navAmali: "عملي صلاة",
   navTajwid: "تجوید",
   navLaporan: "لافورن",
+  navCuti: "چوتي سکوله",
+  navSeni: "ميورنا دان لوکيس",
+  navAi: "e-UPKK AI",
   saveError: "ڤروݢريس ݢاݢل دسيمڤن ک اکاءون. سيمق اينترنيت دان چوبا ماءين سمولا.",
   avatarAria: "اۏاتر ڤماءين",
   quit: "کلوار ✕",
@@ -1315,6 +1699,129 @@ const jw: Dict = {
   calQuran: "القرءان — باچأن: سيڤتيمبر – اوکتوبر",
   calWritten: "کرتس برتوليس: اول نوۏيمبر",
   calNote: "تاريخ اڠݢرن مڠيکوت چورق جدوال JAKIM (2026: 2–5 نوۏيمبر 2026).",
+  cutiTitle: "ڤروݢرم چوتي سکوله UPKK",
+  cutiIntro: "امڤت ميڠݢو برڤندو، ليم ميسي سهاري. ستياڤ ميسي لبيه کورڠ ١٥ مينيت — حفظن، لاتيه توبي، عملي دان تيرو توليسن. بوات ايکوت رنتق کامو؛ هاري يڠ ترتيڠݢل تيدق مڠاڤ، سمبوڠ سهاج بيلا٢ ماس.",
+  cutiBannerTitle: "ڤروݢرم چوتي سکوله — ٤ ميڠݢو برڤندو UPKK",
+  cutiBannerDesc: "ميسي هارين ١٥ مينيت سڤنجڠ چوتي: حفظن، عقيدة، عبادة، سيرة، جاوي دان سيمولاسي ڤنوه. سياڤکن سموا اونتوق سيجيل چوتي سکوله.",
+  cutiOpen: "بوک ڤروݢرم چوتي سکوله",
+  cutiProgressLine: (done, total) => `${done} درڤد ${total} ميسي سياڤ`,
+  cutiStreak: (n) => `رنتاين ${n} هاري برتوروت٢`,
+  cutiStreakNone: "مولاکن ميسي هاري اين اونتوق رنتاين ڤرتام کامو",
+  cutiStreakGentle: "ترتيڠݢل سهاري؟ تيدق مڠاڤ — سمبوڠ بيلا٢، تياد حکومن.",
+  cutiWeekOf: (done, total) => `${done}/${total} ميسي ميڠݢو اين`,
+  cutiDayLabel: (d) => `هاري ${d}`,
+  cutiMinutes: (m) => `±${m} مينيت`,
+  cutiStart: "مولا ميسي",
+  cutiResume: "سمبوڠ ميسي",
+  cutiReplay: "ماءين سمولا",
+  cutiDoneBadge: "سياڤ",
+  cutiPeekHint: "بوله اينتاي دان بوات اول — چادڠن کامي، سياڤکن ميڠݢو سبلومڽ دهولو.",
+  cutiStepOf: (i, n) => `لڠکه ${i} درڤد ${n}`,
+  cutiStepLatih: "لاتيه توبي",
+  cutiStepHafazan: "حفظن",
+  cutiStepDoa: "دعا هارين",
+  cutiStepAmali: "عملي صلاة",
+  cutiStepTajwid: "تجوید",
+  cutiStepAkhlak: "اخلاق ترڤوجي",
+  cutiStepTiru: "تيرو توليسن جاوي",
+  cutiStepSimulasi: "سيمولاسي UPKK",
+  cutiStepSemak: "سيمق حفظن",
+  cutiGotoTiru: "ڤرݢي ک تيرو توليسن دان سياڤکن توليسن يڠ دتندا. کمودين کمبالي ک سيني.",
+  cutiGotoSimulasi: "ڤرݢي ک لاتيه توبي دان بوات ساتو کرتس سيمولاسي فورمت JAKIM هيڠݢ سياڤ. کمودين کمبالي ک سيني.",
+  cutiGotoSemak: "ڤرݢي ک حفظن دان سيمق سورة اين — تنداکن سداڠ اتاو حفظ سلڤس کامو مڽيمقڽ. کمودين کمبالي ک سيني.",
+  cutiGotoBtn: "ڤرݢي بوات سکاڠ",
+  cutiGotoDone: "ساي ده بوات — تروسکن",
+  cutiGotoVerified: "کامي نمڤق لڠکه اين سوده سياڤ. باݢوس!",
+  cutiTryAgain: "بلوم تڤت — چوبا لاݢي، کامو بوله!",
+  cutiCorrectFirst: "بتول ڤد چوباءن ڤرتام!",
+  cutiMissionDoneTitle: "ميسي سياڤ!",
+  cutiMissionDoneBody: (stars, coins) => `کامو داڤت ${stars} بينتڠ ميسي دان ${coins} دينار. رحات دهولو، اتاو تروسکن ميسي ستروسڽ.`,
+  cutiBackHub: "کمبالي ک ڤروݢرم چوتي سکوله",
+  cutiNextMission: "ميسي ستروسڽ",
+  cutiQuitMission: "برهنتي دهولو (کمواجوان دسيمڤن)",
+  cutiAllDoneTitle: "تهنيه! سموا ٢٠ ميسي سياڤ!",
+  cutiAllDoneBody: "کامو تله مڽياڤکن ڤروݢرم چوتي سکوله UPKK. سيجيل چوتي سکوله کامو سديا اونتوق دچيتق دان دتونجوقکن کڤد ايبو باڤ.",
+  certTitle: "سيجيل چوتي سکوله",
+  certSubtitle: "ڤروݢرم چوتي سکوله UPKK — Game Jawi",
+  certAwardedTo: "ديانوݢرهکن کڤد",
+  certBody: "کران برجاي مڽياڤکن ٢٠ ميسي ڤروݢرم چوتي سکوله UPKK: حفظن، عقيدة، عبادة، سيرة، ادب، جاوي دان خط، بهاس عرب سرتا سيمولاسي ڤنوه فورمت JAKIM.",
+  certStarsLine: (n) => `بينتڠ ميسي ترکومڤول: ${n}`,
+  certHafalLine: (h, t) => `سورة حفظ: ${h} درڤد ${t}`,
+  certDateLine: (d) => `تاريخ: ${d}`,
+  certPrint: "چيتق سيجيل",
+  certView: "ليهت سيجيل ساي",
+  certLocked: "سياڤکن سموا ٢٠ ميسي اونتوق ممبوک سيجيل چوتي سکوله.",
+  dailyTitle: "ميسي هاري اين",
+  dailyIntro: "تيݢ توݢسن کچيل اونتوق هاري اين. سياڤکن کتيݢ٢ڽ اونتوق بينتڠ بونوس.",
+  dailyDoneLine: (done, total) => `${done}/${total} سياڤ هاري اين`,
+  dailyBonusReady: "کتيݢ٢ ميسي سياڤ! تونتوت بينتڠ بونوس کامو.",
+  dailyBonusClaim: "تونتوت بينتڠ بونوس",
+  dailyBonusClaimed: (stars, coins) => `بونوس هاري اين دتونتوت: +${stars} بينتڠ دان +${coins} دينار. جمڤا لاݢي ايسوق!`,
+  dailyStart: "مولا",
+  dailyFinished: "سياڤ",
+  laporanCuti: "ڤروݢرم چوتي سکوله",
+  laporanCutiLine: (done, total) => `${done} درڤد ${total} ميسي سياڤ`,
+  laporanCutiStreak: (n) => `رنتاين سماس: ${n} هاري`,
+  laporanCutiCert: "سيجيل چوتي سکوله تله لايق — چيتق دري هلامن ڤروݢرم چوتي سکوله.",
+  seniTitle: "ميورنا دان لوکيس اسلاميک",
+  seniIntro: "ورنا ݢمبر مسجد، کعبة، تڠلوڠ دان چورق اسلاميک، اتاو لوکيس بيبس دڠن چڤ بينتڠ دان بولن. تياد مرکه، تياد تکنن — سرونوق سهاج.",
+  seniTabMewarna: "ميورنا",
+  seniTabLukis: "لوکيس بيبس",
+  seniTabGaleri: "حاصل ساي",
+  seniPickPage: "ڤيليه ݢمبر اونتوق ديورنا",
+  seniPickColour: "ڤيليه ورنا، کمودين سنتوه بهاݢين ݢمبر",
+  seniPattern: "چورق ايسين",
+  seniPatternNone: "ورنا ڤنوه",
+  seniPatternDots: "تيتيق",
+  seniPatternStars: "بينتڠ",
+  seniPatternGeo: "ݢيومتري",
+  seniUndo: "اوندور",
+  seniReset: "مولا سمولا",
+  seniResetConfirm: "تکن سکالي لاݢي اونتوق ڤادم سموا ورنا",
+  seniSave: "سيمڤن دالم حاصل ساي",
+  seniSaved: "دسيمڤن دالم حاصل ساي!",
+  seniDownload: "موت تورون PNG",
+  seniPrint: "چيتق",
+  seniBrush: "ساءيز بروس",
+  seniEraser: "ڤمادم",
+  seniStamp: "چڤ",
+  seniStampStar: "بينتڠ",
+  seniStampMoon: "بولن سابيت",
+  seniStampDome: "قبة",
+  seniStampHeart: "هاتي",
+  seniStampFlower: "بوڠا",
+  seniBg: "لاتر",
+  seniBgBlank: "کوسوڠ",
+  seniBgLines: "ݢاريسن جاوي",
+  seniBgDots: "تيتيق٢",
+  seniClear: "ڤادم سموا",
+  seniGalleryEmpty: "بلوم اد حاصل لاݢي. ورنا اتاو لوکيس ݢمبر ڤرتام کامو!",
+  seniGalleryCount: (n) => `${n} حاصل ترسيمڤن`,
+  seniDelete: "ڤادم",
+  seniDeleteConfirm: "تکن سکالي لاݢي اونتوق ڤادم حاصل اين",
+  seniEditAgain: "سمبوڠ ميورنا",
+  seniGalleryFull: "حاصل ساي سوده ڤنوه. ڤادم ساتو حاصل لاما دهولو اونتوق مڽيمڤن يڠ بهارو.",
+  seniKindMewarna: "ميورنا",
+  seniKindLukis: "لوکيسن بيبس",
+  seniEncourage: "چنتيق! ستياڤ ورنا يڠ کامو ڤيليه ممبوات ݢمبر اين ايستيميوا.",
+  laporanSeni: "حاصل سني",
+  laporanSeniLine: (n, m, l) => `${n} کاريا ترسيمڤن (${m} ميورنا، ${l} لوکيسن بيبس)`,
+  chatTitle: "e-UPKK AI",
+  chatSubtitle: "کاون بلاجر UPKK کامو — تاڽ اڤ سهاج، سانتاي سهاج.",
+  chatPlaceholder: "توليس سوءالن کامو د سيني…",
+  chatSend: "هنتر",
+  chatTyping: "e-UPKK AI سداڠ منوليس",
+  chatWelcome: "السلام عليکم! ساي e-UPKK AI. ساي بوله ترڠکن توڤيق UPKK، بري کوييز، سيمق حفظن دان ايجا ڤرکاتاان دالم جاوي. چوبا ساله ساتو چادڠن د باوه، اتاو توليس سوءالن کامو.",
+  chatBlocked: "جوم ݢونا ڤرکاتاان يڠ بااءيق. چوبا توليس سمولا سوءالن کامو دڠن ڤرکاتاان يڠ سوڤن — ساي سديا ممبنتو بلاجر.",
+  chatPracticeCorrect: "بتول! ڤنداي کامو. چوبا تاڽ توڤيق لا ءين ڤولا.",
+  chatPracticeRetry: "بلوم تڤت — چوبا لاݢي، کامو بوله! باچ ڤنرڠنڽ دهولو.",
+  chatOfflineChip: "مود لوار تاليان (بڠک تمڤتن)",
+  chatOnlineChip: "اکاون دسمبوڠ — AI ڤنوه",
+  chatStarters: "چادڠن سوءالن",
+  laporanChat: "توڤيق سمبڠ e-UPKK AI ترکيني",
+  laporanChatEmpty: "بلوم اد سمبڠ لاݢي. انق بوله برتاڽ توڤيق UPKK کڤد e-UPKK AI ڤد بيلا٢ ماس.",
+  laporanChatNote: "سناراي تمڤتن ڤد ڤرنتي اين؛ اڤبيلا اکاون دسمبوڠ، توڤيق درڤد اکاون دتونجوقکن.",
+  nameBlocked: "نام ايت مڠندوڠي ڤرکاتاان يڠ تيدق سسواي. جوم ݢونا نام يڠ بااءيق.",
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };
