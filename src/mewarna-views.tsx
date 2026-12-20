@@ -225,7 +225,7 @@ function PalettePicker({
   const t = STR[lang];
   return (
     <div>
-      <div className="flex flex-wrap gap-2" aria-label={t.seniPickColour}>
+      <div className="gj-palette flex flex-wrap gap-2" aria-label={t.seniPickColour}>
         {PALETTE_NAMED.map((c) => (
           <button
             key={c.hex + (c.pattern ?? "")}
@@ -887,7 +887,7 @@ export function SeniView({
 
       {tab === "lukis" && (
         <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm">
-          <div className="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-white" style={{ aspectRatio: "4/3" }}>
+          <div className="gj-draw-canvas relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-white" style={{ aspectRatio: "4/3" }}>
             <div
               ref={wrapRef}
               className="absolute inset-0 touch-none"

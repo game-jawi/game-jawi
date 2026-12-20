@@ -244,6 +244,146 @@ function LangPicker({
   );
 }
 
+// ── Ikon navigasi (tab bar mobile + sheet "Lagi", v1.3.4) ──────────────────
+// Ikon garisan ringkas 24×24; saiz dikawal CSS (.gj-tab-icon / .gj-sheet-icon)
+// supaya skrin kecil (≤360px) boleh mengecilkan ikon kepada 22px.
+function NavIcon({ id }: { id: string }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true,
+  };
+  switch (id) {
+    case "peta":
+    case "masjid":
+      return (
+        <svg {...common}>
+          <path d="M12 3c-2.5 2.6-4 4.6-4 7h8c0-2.4-1.5-4.4-4-7z" />
+          <path d="M5 21v-8M19 21v-8M3 21h18" />
+          <path d="M10 21v-3a2 2 0 0 1 4 0v3" />
+          <path d="M4 13V9M20 13V9" />
+        </svg>
+      );
+    case "latih":
+      return (
+        <svg {...common}>
+          <path d="M12 6c-1.5-1.4-3.8-2-7-2v14c3.2 0 5.5.6 7 2 1.5-1.4 3.8-2 7-2V4c-3.2 0-5.5.6-7 2z" />
+          <path d="M12 6v14" />
+        </svg>
+      );
+    case "cuti":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      );
+    case "ai":
+      return (
+        <svg {...common}>
+          <rect x="5" y="9" width="14" height="10" rx="3" />
+          <path d="M12 9V5M9 5h6" />
+          <circle cx="9.5" cy="14" r="0.6" fill="currentColor" />
+          <circle cx="14.5" cy="14" r="0.6" fill="currentColor" />
+          <path d="M9.5 17h5" />
+        </svg>
+      );
+    case "laporan":
+      return (
+        <svg {...common}>
+          <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+        </svg>
+      );
+    case "more":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+        </svg>
+      );
+    case "akhlak":
+      return (
+        <svg {...common}>
+          <path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z" />
+        </svg>
+      );
+    case "tiru":
+      return (
+        <svg {...common}>
+          <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" />
+          <path d="M14.5 6.5l3 3" />
+          <path d="M3 23h18" strokeDasharray="2.5 3" />
+        </svg>
+      );
+    case "hafazan":
+      return (
+        <svg {...common}>
+          <path d="M12 6c-1.5-1.4-3.8-2-7-2v14c3.2 0 5.5.6 7 2 1.5-1.4 3.8-2 7-2V4c-3.2 0-5.5.6-7 2z" />
+          <path d="M15.5 8.2a2.6 2.6 0 1 0 1.7 4.4 3.2 3.2 0 0 1-1.7-4.4z" />
+        </svg>
+      );
+    case "amali":
+      return (
+        <svg {...common}>
+          <path d="M5 21V11a7 7 0 0 1 14 0v10" />
+          <path d="M3 21h18" />
+          <path d="M12 3v3M9.5 12.5a2.5 2.5 0 0 1 5 0" />
+        </svg>
+      );
+    case "tajwid":
+      return (
+        <svg {...common}>
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
+        </svg>
+      );
+    case "huruf":
+      return (
+        <svg {...common}>
+          <text x="12" y="18" textAnchor="middle" fontSize="17" fontWeight="700" fill="currentColor" stroke="none" style={{ fontFamily: "'Noto Naskh Arabic', serif" }}>
+            ا
+          </text>
+        </svg>
+      );
+    case "silibus":
+      return (
+        <svg {...common}>
+          <path d="M9 6h11M9 12h11M9 18h11" />
+          <path d="M4 5.5l1.2 1.2L7.5 4.5M4 11.5l1.2 1.2 2.3-2.2M4 17.5l1.2 1.2 2.3-2.2" />
+        </svg>
+      );
+    case "seni":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="8.5" cy="9" r="1.1" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="8" r="1.1" fill="currentColor" stroke="none" />
+          <circle cx="16.5" cy="13.5" r="1.1" fill="currentColor" stroke="none" />
+          <path d="M12 21c-1 0-1.6-.8-1.6-1.6 0-1.2 1.3-1.7 2.4-2.2.8-.4 1.7-.9 2.7-.9" />
+        </svg>
+      );
+    case "kedai":
+      return (
+        <svg {...common}>
+          <path d="M5 8h14l-1.2 12H6.2L5 8z" />
+          <path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+      );
+  }
+}
+
 // ── Skrin intro: pintu Masjid Nabawi terbuka, kemudian salam ───────────────
 // The ornate bronze doors of Masjid Nabawi slide open (left panel left,
 // right panel right, disappearing behind the wall), golden light and the
@@ -440,6 +580,7 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
   const [remember, setRemember] = useState(remembered !== null);
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [showPw, setShowPw] = useState(false);
 
   const persistRemember = () => {
     if (remember) {
@@ -510,7 +651,8 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
       </div>
 
       <div className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm lg:mt-4">
-        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[var(--sand)] p-1.5" role="tablist" aria-label="Pilih log masuk atau daftar">
+        <h2 className="font-display text-center text-2xl font-bold">{tab === "login" ? t.authWelcome : t.authRegisterTitle}</h2>
+        <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-[var(--sand)] p-1.5" role="tablist" aria-label="Pilih log masuk atau daftar">
           <button
             role="tab"
             aria-selected={tab === "login"}
@@ -530,7 +672,7 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
         </div>
 
         <form
-          className="mt-4 space-y-3"
+          className="mt-5 space-y-4"
           onSubmit={(e) => { e.preventDefault(); submit(); }}
         >
           {tab === "daftar" && (
@@ -542,7 +684,7 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder={t.displayNamePh}
-                className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
+                className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-3 text-base"
               />
             </div>
           )}
@@ -556,21 +698,37 @@ function AuthScreen({ onDone }: { onDone: (s: Session, chosenLang: Lang | null) 
               placeholder={t.usernamePh}
               autoCapitalize="none"
               autoComplete="username"
-              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
+              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-3 text-base"
             />
           </div>
           <div>
             <label htmlFor="password" className="text-sm font-semibold">{t.password}</label>
-            <input
-              id="password"
-              type="password"
-              {...FIELDS.register.password}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t.passwordPh}
-              autoComplete={tab === "login" ? "current-password" : "new-password"}
-              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-base"
-            />
+            <div className="relative mt-1.5">
+              <input
+                id="password"
+                type={showPw ? "text" : "password"}
+                {...FIELDS.register.password}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={t.passwordPh}
+                autoComplete={tab === "login" ? "current-password" : "new-password"}
+                className="min-h-[48px] w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-3 pe-14 text-base"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                aria-pressed={showPw}
+                aria-label={showPw ? t.hidePassword : t.showPassword}
+                title={showPw ? t.hidePassword : t.showPassword}
+                className="absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--dim)] hover:text-[var(--accent)]"
+              >
+                {showPw ? (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.9A9.8 9.8 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.3 3.9M6.6 7.2A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                ) : (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                )}
+              </button>
+            </div>
           </div>
           <label htmlFor="rememberMe" className="flex cursor-pointer items-center gap-2.5 px-0.5 py-1 text-sm font-semibold">
             <input
@@ -1164,6 +1322,7 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [booted, setBooted] = useState(false);
   const [view, setView] = useState<View>("peta");
+  const [moreOpen, setMoreOpen] = useState(false);
   const [simActive, setSimActive] = useState(false);
   const [latihJump, setLatihJump] = useState<{ subject: string; topic: string } | null>(null);
   const [simResume, setSimResume] = useState(false);
@@ -1201,6 +1360,26 @@ export function App() {
     const hash = window.location.hash.replace("#", "");
     if (hash === "cuti" || hash === "seni" || hash === "ai") setView(hash);
   }, [session]);
+
+  // Sheet "Lagi" (mobile): Escape menutup, latar tidak boleh diskrol.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [moreOpen]);
+
+  const goView = (v: View) => {
+    setView(v);
+    setMoreOpen(false);
+  };
 
   const saveMutation = useMutation({
     mutationFn: async (p: Progress) => {
@@ -1446,26 +1625,26 @@ export function App() {
     >
       {intro}
       {/* HUD */}
-      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/95 pt-safe backdrop-blur">
-        <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 py-2 lg:max-w-6xl lg:px-6">
-          <div className="avatar-bob shrink-0">
+      <header className="gj-topbar sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/95 pt-safe backdrop-blur">
+        <div className="gj-topbar-row mx-auto flex w-full max-w-3xl items-center gap-2 px-3 py-2 lg:max-w-6xl lg:px-6">
+          <div className="gj-topbar-avatar avatar-bob shrink-0">
             <Avatar skin={progress.avatar.skin} baju={bajuColor(progress.avatar.baju, progress.owned)} kepala={progress.avatar.kepala} size={34} lang={lang} />
           </div>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-sm font-bold">{session.displayName}</p>
-            <p className="text-xs text-[var(--dim)]">@{session.username}</p>
+            <p className="gj-topbar-name truncate text-sm font-bold">{session.displayName}</p>
+            <p className="gj-topbar-username text-xs text-[var(--dim)]">@{session.username}</p>
           </div>
-          <span className="rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.coinsAria(progress.coins)}>
-            ◉ {progress.coins}
+          <span className="gj-chip rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.coinsAria(progress.coins)}>
+            <span className="gj-chip-glyph" aria-hidden="true">◉ </span>{progress.coins}
           </span>
-          <span className="rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.starsAria(starsTotal)}>
-            ★ {starsTotal}
+          <span className="gj-chip rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.starsAria(starsTotal)}>
+            <span className="gj-chip-glyph" aria-hidden="true">★ </span>{starsTotal}
           </span>
           <button
             onClick={toggleSound}
             aria-label={soundMuted ? t.soundUnmuteAria : t.soundMuteAria}
             aria-pressed={!soundMuted}
-            className="flex items-center justify-center rounded-full border border-[var(--border)] bg-white px-2.5 py-1.5 text-[var(--dim)]"
+            className="gj-topbar-btn flex items-center justify-center rounded-full border border-[var(--border)] bg-white px-2.5 py-1.5 text-[var(--dim)]"
           >
             {soundMuted ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1484,11 +1663,15 @@ export function App() {
           <button
             onClick={() => logoutMutation.mutate()}
             aria-label={t.logoutAria}
-            className="rounded-full border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold text-[var(--dim)]"
+            className="gj-logout rounded-full border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold text-[var(--dim)]"
           >
             {t.logout}
           </button>
         </div>
+        {/* Navigasi desktop/tablet (>640px): grid penuh kekal seperti asal.
+            Pada mobile (≤640px) blok ini disembunyikan oleh CSS dan
+            diganti tab bar bawah + sheet "Lagi" (v1.3.4). */}
+        <div className="gj-desktop-nav">
         <nav className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-1.5 px-3 pb-2 lg:max-w-6xl lg:px-6" aria-label={t.navAria}>
           {([
             ["peta", t.navPeta],
@@ -1520,13 +1703,14 @@ export function App() {
         <div className="mx-auto w-full max-w-3xl px-3 pb-2.5 lg:max-w-6xl lg:px-6">
           <LangPicker lang={lang} onChange={(l) => persist({ ...progress, lang: l })} />
         </div>
+        </div>
       </header>
 
       {saveError && (
         <p role="alert" className="mx-auto mt-2 w-full max-w-3xl px-3 text-sm font-medium text-red-700 lg:max-w-6xl lg:px-6">{saveError}</p>
       )}
 
-      <main className="mx-auto w-full max-w-3xl px-3 pb-12 lg:max-w-6xl lg:px-6">
+      <main className="gj-main mx-auto w-full max-w-3xl px-3 pb-12 lg:max-w-6xl lg:px-6">
         {view === "peta" && (
           <div className="grid gap-4">
             <DailyQuestCard progress={progress} persist={persist} lang={lang} onOpenCuti={() => setView("cuti")} />
@@ -1598,6 +1782,115 @@ export function App() {
         {view === "huruf" && <HurufView lang={lang} />}
         {view === "silibus" && <SilibusView lang={lang} />}
       </main>
+
+      {/* ── Navigasi mobile (≤640px): tab bar bawah + sheet "Lagi" ──
+          Disembunyikan sepenuhnya pada desktop/tablet oleh CSS. */}
+      <nav className="gj-tabbar" aria-label={t.navAria}>
+        {([
+          ["peta", t.navPeta, t.tabShortPeta],
+          ["latih", t.navLatih, t.tabShortLatih],
+          ["cuti", t.navCuti, t.tabShortCuti],
+          ["ai", t.navAi, t.tabShortAi],
+          ["laporan", t.navLaporan, t.tabShortLaporan],
+        ] as [View, string, string][]).map(([v, label, shortLabel]) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => goView(v)}
+            aria-pressed={view === v}
+            aria-current={view === v ? "page" : undefined}
+            className={`gj-tab ${view === v ? "gj-tab-active" : ""}`}
+          >
+            <span className="gj-tab-icon"><NavIcon id={v} /></span>
+            <span className="gj-tab-label-full">{label}</span>
+            <span className="gj-tab-label-short">{shortLabel}</span>
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setMoreOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={moreOpen}
+          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai"] as View[]).includes(view)}
+          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
+        >
+          <span className="gj-tab-icon"><NavIcon id="more" /></span>
+          <span className="gj-tab-label-full">{t.navMore}</span>
+          <span className="gj-tab-label-short">{t.navMore}</span>
+        </button>
+      </nav>
+
+      {moreOpen && (
+        <>
+          <div className="gj-sheet-backdrop" onClick={() => setMoreOpen(false)} aria-hidden="true" />
+          <div className="gj-sheet" role="dialog" aria-modal="true" aria-label={t.navMore}>
+            <div className="gj-sheet-head">
+              <p className="gj-sheet-title">{t.navMore}</p>
+              <button
+                type="button"
+                onClick={() => setMoreOpen(false)}
+                aria-label={t.navSheetClose}
+                className="gj-sheet-close"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <h3 className="gj-sheet-group-title">{t.navGroupBelajar}</h3>
+            <div className="gj-sheet-grid">
+              {([
+                ["masjid", t.navMasjid],
+                ["akhlak", t.navAkhlak],
+                ["tiru", t.navTiru],
+                ["hafazan", t.navHafazan],
+                ["amali", t.navAmali],
+                ["tajwid", t.navTajwid],
+                ["huruf", t.navHuruf],
+                ["silibus", t.navSilibus],
+              ] as [View, string][]).map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => goView(v)}
+                  aria-pressed={view === v}
+                  aria-current={view === v ? "page" : undefined}
+                  className={`gj-sheet-item ${view === v ? "gj-sheet-item-active" : ""}`}
+                >
+                  <span className="gj-sheet-icon"><NavIcon id={v} /></span>
+                  <span className="gj-sheet-label">{label}</span>
+                </button>
+              ))}
+            </div>
+
+            <h3 className="gj-sheet-group-title">{t.navGroupKreatif}</h3>
+            <div className="gj-sheet-grid">
+              {([
+                ["seni", t.navSeni],
+                ["kedai", t.navKedai],
+              ] as [View, string][]).map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => goView(v)}
+                  aria-pressed={view === v}
+                  aria-current={view === v ? "page" : undefined}
+                  className={`gj-sheet-item ${view === v ? "gj-sheet-item-active" : ""}`}
+                >
+                  <span className="gj-sheet-icon"><NavIcon id={v} /></span>
+                  <span className="gj-sheet-label">{label}</span>
+                </button>
+              ))}
+            </div>
+
+            <h3 className="gj-sheet-group-title">{t.language}</h3>
+            <div className="gj-sheet-lang">
+              <LangPicker lang={lang} onChange={(l) => persist({ ...progress, lang: l })} />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -31,6 +31,10 @@ export interface Dict {
   loginBtn: string;
   registerBtn: string;
   authNote: string;
+  authWelcome: string;
+  authRegisterTitle: string;
+  showPassword: string;
+  hidePassword: string;
   errNoUsername: string;
   errNoPassword: string;
   errNoDisplay: string;
@@ -59,6 +63,16 @@ export interface Dict {
   navCuti: string;
   navSeni: string;
   navAi: string;
+  // Navigasi mobile (v1.3.4): tab bar bawah + sheet "Lagi"
+  navMore: string;
+  navGroupBelajar: string;
+  navGroupKreatif: string;
+  navSheetClose: string;
+  tabShortPeta: string;
+  tabShortLatih: string;
+  tabShortCuti: string;
+  tabShortAi: string;
+  tabShortLaporan: string;
   saveError: string;
   avatarAria: string;
   // Quiz
@@ -479,6 +493,7 @@ export interface Dict {
   laporanChatEmpty: string;
   laporanChatNote: string;
   laporanBelumSiap: string;
+  laporanContact: string;
   belumSiapIntro: string;
   belumSiapEmpty: string;
   sambungBtn: string;
@@ -510,6 +525,10 @@ const ms: Dict = {
   rememberMe: "Ingat nama pengguna & kata laluan saya",
   wait: "Sila tunggu…",
   loginBtn: "Masuk & Main",
+  authWelcome: "Selamat kembali!",
+  authRegisterTitle: "Daftar akaun anak",
+  showPassword: "Tunjuk kata laluan",
+  hidePassword: "Sembunyi kata laluan",
   registerBtn: "Daftar & Main",
   authNote:
     "Progress, dinar dan avatar disimpan dalam akaun kamu — log masuk di telefon mana pun, progress ikut sama.",
@@ -540,6 +559,15 @@ const ms: Dict = {
   navCuti: "Cuti Sekolah",
   navSeni: "Mewarna & Lukis",
   navAi: "e-UPKK AI",
+  navMore: "Lagi",
+  navGroupBelajar: "Belajar",
+  navGroupKreatif: "Kreatif",
+  navSheetClose: "Tutup menu",
+  tabShortPeta: "Peta",
+  tabShortLatih: "Latih",
+  tabShortCuti: "Cuti",
+  tabShortAi: "AI",
+  tabShortLaporan: "Laporan",
   saveError: "Progress gagal disimpan ke akaun. Semak internet dan cuba main semula.",
   avatarAria: "Avatar pemain",
   quit: "✕ Keluar",
@@ -974,6 +1002,7 @@ const ms: Dict = {
   laporanChatEmpty: "Belum ada sembang lagi. Anak boleh bertanya topik UPKK kepada e-UPKK AI pada bila-bila masa.",
   laporanChatNote: "Senarai tempatan pada peranti ini; apabila akaun disambung, topik daripada akaun ditunjukkan.",
   laporanBelumSiap: "Latihan Belum Siap",
+  laporanContact: "Hubungi kami di WhatsApp",
   belumSiapIntro: "Kerja yang sedang diusahakan — sambung bila-bila masa, tiada tekanan.",
   belumSiapEmpty: "Semua latihan sudah siap. Tahniah!",
   sambungBtn: "Sambung",
@@ -1005,6 +1034,10 @@ const en: Dict = {
   rememberMe: "Remember my username & password",
   wait: "Please wait…",
   loginBtn: "Log In & Play",
+  authWelcome: "Welcome back!",
+  authRegisterTitle: "Register a child account",
+  showPassword: "Show password",
+  hidePassword: "Hide password",
   registerBtn: "Register & Play",
   authNote:
     "Your progress, dinars and avatar are saved in your account — log in on any phone and your progress follows you.",
@@ -1035,6 +1068,15 @@ const en: Dict = {
   navCuti: "School Holidays",
   navSeni: "Colour & Draw",
   navAi: "e-UPKK AI",
+  navMore: "More",
+  navGroupBelajar: "Learn",
+  navGroupKreatif: "Creative",
+  navSheetClose: "Close menu",
+  tabShortPeta: "Map",
+  tabShortLatih: "Drills",
+  tabShortCuti: "Break",
+  tabShortAi: "AI",
+  tabShortLaporan: "Report",
   saveError: "Progress could not be saved to your account. Check your internet and play again.",
   avatarAria: "Player avatar",
   quit: "✕ Quit",
@@ -1467,6 +1509,7 @@ const en: Dict = {
   laporanChatEmpty: "No chats yet. Your child can ask e-UPKK AI about UPKK topics at any time.",
   laporanChatNote: "Local list on this device; when an account is connected, account topics are shown.",
   laporanBelumSiap: "Unfinished Work",
+  laporanContact: "Contact us on WhatsApp",
   belumSiapIntro: "Work in progress — continue anytime, no pressure.",
   belumSiapEmpty: "All work is finished. Well done!",
   sambungBtn: "Continue",
@@ -1498,6 +1541,10 @@ const jw: Dict = {
   rememberMe: "ايڠت نام ڤڠݢونا & کات لالوان ساي",
   wait: "سيلا توڠݢو…",
   loginBtn: "ماسوق & ماءين",
+  authWelcome: "سلامت كمبالي!",
+  authRegisterTitle: "دفتر اكاون انق",
+  showPassword: "تونجوق كات لالوان",
+  hidePassword: "سمبوڽي كات لالوان",
   registerBtn: "دفتر & ماءين",
   authNote:
     "ڤروݢريس، دينر دان اۏاتر دسيمڤن دالم اکاءون کامو — لوݢ ماسوق د تيليفون مان ڤون، ڤروݢريس ايکوت سام.",
@@ -1528,6 +1575,15 @@ const jw: Dict = {
   navCuti: "چوتي سکوله",
   navSeni: "ميورنا دان لوکيس",
   navAi: "e-UPKK AI",
+  navMore: "لاݢي",
+  navGroupBelajar: "بلاجر",
+  navGroupKreatif: "کرياتيف",
+  navSheetClose: "توتوڤ مينو",
+  tabShortPeta: "ڤتا",
+  tabShortLatih: "لاتيه",
+  tabShortCuti: "چوتي",
+  tabShortAi: "AI",
+  tabShortLaporan: "لافورن",
   saveError: "ڤروݢريس ݢاݢل دسيمڤن ک اکاءون. سيمق اينترنيت دان چوبا ماءين سمولا.",
   avatarAria: "اۏاتر ڤماءين",
   quit: "کلوار ✕",
@@ -1959,6 +2015,7 @@ const jw: Dict = {
   laporanChatEmpty: "بلوم اد سمبڠ لاݢي. انق بوله برتاڽ توڤيق UPKK کڤد e-UPKK AI ڤد بيلا٢ ماس.",
   laporanChatNote: "سناراي تمڤتن ڤد ڤرنتي اين؛ اڤبيلا اکاون دسمبوڠ، توڤيق درڤد اکاون دتونجوقکن.",
   laporanBelumSiap: "لاتيهن بلوم سياڤ",
+  laporanContact: "هوبوڠي كامي د WhatsApp",
   belumSiapIntro: "كرجا يڠ سدڠ دأوسهاكن — سمبوڠ بيلا٢ ماس، تيادا تكنن.",
   belumSiapEmpty: "سموا لاتيهن سوده سياڤ. تهنيه!",
   sambungBtn: "سمبوڠ",
