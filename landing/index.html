@@ -312,7 +312,7 @@ summary{min-height:44px;display:flex;align-items:center}
       <a href="#soalan-lazim" data-i18n="nav.faq">FAQ</a>
       <a class="btn" href="game.html" data-i18n="nav.play">Main Percuma</a>
       <span class="lang" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-setlang="ms" aria-pressed="true">BM</button><span aria-hidden="true">|</span><button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        <button type="button" class="on" data-setlang="ms" aria-pressed="true">BM</button><span aria-hidden="true">|</span><button type="button" data-setlang="en" aria-pressed="false">EN</button>
       </span>
     </nav>
   </div>
@@ -710,7 +710,10 @@ summary{min-height:44px;display:flex;align-items:center}
   window.__setLang = apply;
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null; try{ saved = localStorage.getItem('upkk-lang'); }catch(e){}
-  apply(q==='en'||q==='ms' ? q : (saved==='en' ? 'en' : 'ms'));
+  // The shipped HTML is already BM (text, meta, WhatsApp hrefs, toggle
+  // state), so the default BM load skips the full apply() rewrite pass.
+  if(q==='en' || (q!=='ms' && saved==='en')) apply('en');
+  else cur = 'ms';
   document.querySelectorAll('[data-setlang]').forEach(function(b){
     b.addEventListener('click', function(){ apply(b.getAttribute('data-setlang')); });
   });

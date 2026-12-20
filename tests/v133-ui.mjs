@@ -58,13 +58,21 @@ function makeLanding(fetchImpl, seedSession = {}) {
   const payload = { parents_registered: 128, children_profiles: 203, questions_answered_total: 15420, games_completed_total: 1876, generated_at: "2026-12-21 00:40:00" };
   const { dom } = makeLanding(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(payload) }));
   const { document } = dom.window;
-  await sleep(3500);
+  // Stats fetch is idle-deferred in production; poll until count-up lands.
   const grid = document.getElementById("statsGrid");
+  const readByKey = () => {
+    const out = {};
+    grid.querySelectorAll(".stat.live").forEach((e) => { out[e.getAttribute("data-stat")] = e.querySelector("b").textContent.replace(/[^\d]/g, ""); });
+    return out;
+  };
+  let byKey = readByKey();
+  for (let waited = 0; waited < 8000 && !(byKey.parents_registered === "128" && byKey.questions_answered_total === "15420"); waited += 200) {
+    await sleep(200);
+    byKey = readByKey();
+  }
   check("data-live ditetapkan bila backend menjawab", grid.getAttribute("data-live") === "1");
   const liveVisible = [...grid.querySelectorAll(".stat.live")].filter((e) => !e.hidden);
   check("4 kiraan langsung dipapar", liveVisible.length === 4);
-  const byKey = {};
-  grid.querySelectorAll(".stat.live").forEach((e) => { byKey[e.getAttribute("data-stat")] = e.querySelector("b").textContent.replace(/[^\d]/g, ""); });
   check("ibu bapa 128", byKey.parents_registered === "128");
   check("anak 203", byKey.children_profiles === "203");
   check("soalan dijawab 15420 (count-up siap)", byKey.questions_answered_total === "15420");
@@ -81,9 +89,11 @@ function makeLanding(fetchImpl, seedSession = {}) {
 // --- Kes 3: nilai sifar tidak dipapar sebagai kiraan langsung ---
 {
   const payload = { parents_registered: 0, children_profiles: 0, questions_answered_total: 0, games_completed_total: 0 };
-  const { dom } = makeLanding(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(payload) }));
+  let fetched = false;
+  const { dom } = makeLanding(() => { fetched = true; return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(payload) }); });
   const { document } = dom.window;
-  await sleep(600);
+  for (let waited = 0; waited < 8000 && !fetched; waited += 100) await sleep(100);
+  await sleep(400);
   const grid = document.getElementById("statsGrid");
   const liveVisible = [...grid.querySelectorAll(".stat.live")].filter((e) => !e.hidden);
   check("sifar tidak dipapar (tiada angka kosong)", liveVisible.length === 0 && !grid.hasAttribute("data-live"));

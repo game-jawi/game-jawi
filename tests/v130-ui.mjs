@@ -2,18 +2,9 @@
 // Mewarna & Lukis, e-UPKK AI, penapis perkataan, kunci simulasi, sijil.
 // Jalankan dari folder yang ada jsdom: node test-v130.mjs
 import { JSDOM } from "jsdom";
-import { readFileSync } from "fs";
+import { loadGameHtml } from "./helpers/game-bundle.mjs";
 
-let html = readFileSync("/home/hatch/workspace/github-islamik/game-jawi/dist/game.html", "utf8");
-const startTag = '<script type="module" crossorigin>';
-const si = html.indexOf(startTag);
-if (si >= 0) {
-  const bodyEnd = html.lastIndexOf("</body>");
-  const endTag = html.lastIndexOf("</script>", bodyEnd);
-  const code = html.slice(si + startTag.length, endTag);
-  html = html.slice(0, si) + html.slice(endTag + "</script>".length);
-  html = html.replace("</body>", () => `<script>${code}<\/script></body>`);
-}
+const html = loadGameHtml();
 
 function makeDom(seedStorage = {}) {
   const errors = [];
@@ -24,6 +15,7 @@ function makeDom(seedStorage = {}) {
     beforeParse(window) {
       window.addEventListener("error", (e) => errors.push(String(e.message)));
       window.HTMLCanvasElement.prototype.getContext = () => null;
+      window.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) });
       window.speechSynthesis = { cancel() {}, speak() {}, getVoices: () => [] };
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
       window.scrollTo = () => {};

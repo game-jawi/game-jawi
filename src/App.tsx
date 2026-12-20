@@ -1,8 +1,27 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
 import logoJawi from "./assets/logo-jawi.webp";
-import { Masjid3D } from "./Masjid3D";
+// Masjid3D (three.js, ~660KB) loads lazily: the first paint and the
+// login/home screens never wait for the 3D hall. Prefetched on idle below.
+const Masjid3D = lazy(() => import("./Masjid3D").then((m) => ({ default: m.Masjid3D })));
+// Heavier view modules load on first open (warmed on idle below) so the
+// login/home first paint does not parse the mini-games or drawing studio.
+const MiniHubView = lazy(() => import("./mini-views").then((m) => ({ default: m.MiniHubView })));
+const SeniView = lazy(() => import("./mewarna-views").then((m) => ({ default: m.SeniView })));
+
+// Warm the lazy chunks during idle time so opening those views feels
+// instant, without paying their parse cost during first paint.
+if (typeof window !== "undefined") {
+  const warm = () => {
+    void import("./Masjid3D").catch(() => {});
+    void import("./mini-views").catch(() => {});
+    void import("./mewarna-views").catch(() => {});
+  };
+  const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+  if (ric) ric(warm, { timeout: 4000 });
+  else window.setTimeout(warm, 2500);
+}
 import { isSoundMuted, setSoundMuted, sfxCoin, sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
 import { STR, LANGS, type Lang } from "./i18n";
 import {
@@ -32,9 +51,7 @@ type AkhlakTrait,
 import { TIRU_GROUPS, TIRU_ITEMS, type TiruGroup, type TiruItem } from "./tiru-data";
 import { LatihView, HafazanView, AmaliView, TajwidView, LaporanView } from "./upkk-views";
 import { CutiView, DailyQuestCard } from "./cuti-views";
-import { SeniView } from "./mewarna-views";
 import { ChatView } from "./chat-views";
-import { MiniHubView } from "./mini-views";
 import type { MiniGameId } from "./mini-data";
 import { MascotOverlay } from "./mascot";
 import { checkText } from "./filter-data";
@@ -1776,7 +1793,11 @@ export function App() {
             onNavigate={(v) => setView(v as View)}
           />
         )}
-        {view === "seni" && <SeniView progress={progress} persist={persist} lang={lang} initialTab={seniJump?.tab} initialPage={seniJump?.pageId} />}
+        {view === "seni" && (
+          <Suspense fallback={<div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]" aria-busy="true">{t.loading}</div>}>
+            <SeniView progress={progress} persist={persist} lang={lang} initialTab={seniJump?.tab} initialPage={seniJump?.pageId} />
+          </Suspense>
+        )}
         {view === "ai" && <ChatView progress={progress} persist={persist} lang={lang} simActive={simActive} />}
         {view === "masjid" && <MasjidView progress={progress} persist={persist} lang={lang} playerName={session.displayName} />}
         {view === "akhlak" && <AkhlakView progress={progress} persist={persist} lang={lang} />}
@@ -1820,7 +1841,11 @@ export function App() {
         {view === "kedai" && <ShopView progress={progress} persist={persist} lang={lang} />}
         {view === "huruf" && <HurufView lang={lang} />}
         {view === "silibus" && <SilibusView lang={lang} />}
-        {view === "mini" && <MiniHubView progress={progress} persist={persist} lang={lang} initialGame={miniJump} />}
+        {view === "mini" && (
+          <Suspense fallback={<div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]" aria-busy="true">{t.loading}</div>}>
+            <MiniHubView progress={progress} persist={persist} lang={lang} initialGame={miniJump} />
+          </Suspense>
+        )}
       </main>
       <MascotOverlay lang={lang} />
 
@@ -2235,7 +2260,8 @@ function MasjidView({
         <p className="mt-1 text-sm text-[var(--dim)]">{t.masjidIntro}</p>
       </div>
 
-      {/* Dewan masjid 3D: avatar berjalan dalam ruang three.js */}
+      {/* Dewan masjid 3D: avatar berjalan dalam ruang three.js (chunk lazy) */}
+      <Suspense fallback={<div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]" aria-busy="true">{t.loading}</div>}>
       <Masjid3D
         playerName={playerName}
         skinColor={SKIN_COLORS[progress.avatar.skin] ?? SKIN_COLORS[1] ?? "#f1c27d"}
@@ -2253,6 +2279,7 @@ function MasjidView({
         }}
         onArrive={startActivity}
       />
+      </Suspense>
 
       {/* panel aktiviti */}
       {active && step && (

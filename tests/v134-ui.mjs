@@ -5,18 +5,9 @@
 // ujian tingkah laku DOM pada lebar tetingkap 320/360/390.
 // Jalankan: bun tests/v134-ui.mjs (jsdom tersedia)
 import { JSDOM } from "jsdom";
-import { readFileSync } from "fs";
+import { loadGameHtml } from "./helpers/game-bundle.mjs";
 
-let html = readFileSync(new URL("../dist/game.html", import.meta.url), "utf8");
-const startTag = '<script type="module" crossorigin>';
-const si = html.indexOf(startTag);
-if (si >= 0) {
-  const bodyEnd = html.lastIndexOf("</body>");
-  const endTag = html.lastIndexOf("</script>", bodyEnd);
-  const code = html.slice(si + startTag.length, endTag);
-  html = html.slice(0, si) + html.slice(endTag + "</script>".length);
-  html = html.replace("</body>", () => `<script>${code}<\/script></body>`);
-}
+const html = loadGameHtml();
 // CSS yang dihantar (singlefile: <style> dalam <head>)
 const cssText = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
 
@@ -65,6 +56,7 @@ function makeDom(width) {
     beforeParse(window) {
       window.addEventListener("error", (e) => errors.push(String(e.message)));
       window.HTMLCanvasElement.prototype.getContext = () => null;
+      window.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) });
       window.speechSynthesis = { cancel() {}, speak() {}, getVoices: () => [] };
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
       window.scrollTo = () => {};
