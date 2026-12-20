@@ -4,22 +4,24 @@
     <loc>https://upkk.cloud/</loc>
     <xhtml:link rel="alternate" hreflang="ms" href="https://upkk.cloud/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://upkk.cloud/?lang=en"/>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://upkk.cloud/?lang=en</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://upkk.cloud/game.html</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url><loc>https://upkk.cloud/#subjek</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://upkk.cloud/#latihan-subjek</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://upkk.cloud/#ciri</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://upkk.cloud/#harga</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://upkk.cloud/#soalan-lazim</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://upkk.cloud/#subjek</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://upkk.cloud/#latihan-subjek</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://upkk.cloud/#ciri</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://upkk.cloud/#harga</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://upkk.cloud/#soalan-lazim</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://upkk.cloud/jadual-upkk-2026.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://upkk.cloud/format-upkk.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
