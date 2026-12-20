@@ -1,3 +1,9 @@
+# upkk.cloud — Persediaan UPKK & Game Jawi
+
+**Live: https://upkk.cloud/** (halaman utama) · **Game: https://upkk.cloud/game.html**
+
+Halaman utama upkk.cloud memperkenalkan persediaan UPKK Tahun 5 — bank soalan 9 subjek JAKIM, simulasi format peperiksaan sebenar, hafazan, amali solat, tajwid dan laporan ibu bapa — dengan Pas Semusim Peperiksaan RM19 (harga pelancaran). Permainan percuma boleh dimainkan terus di `/game.html`.
+
 # Game Jawi — Belajar Jawi Sambil Bermain
 
 ![Game Jawi](docs/screenshot.png)

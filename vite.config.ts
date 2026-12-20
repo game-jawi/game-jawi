@@ -11,5 +11,6 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 100000000,
     chunkSizeWarningLimit: 4096,
+    rollupOptions: { input: "game.html" },
   },
 });
