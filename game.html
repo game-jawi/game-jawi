@@ -17,12 +17,25 @@
   <body>
     <div id="root">
       <div
+        id="boot-loader"
+        role="status"
+        aria-label="Game Jawi sedang dimuatkan"
         style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fdf8ec;color:#14342a;font-family:system-ui,sans-serif;text-align:center;padding:24px;"
       >
-        <p style="font-size:20px;font-weight:700;margin:0;">Game Jawi sedang dimuat…</p>
-        <p style="font-size:14px;color:#5c7268;margin:0;">
-          Kalau skrin ini kekal lama, semak sambungan internet dan buka semula game.
+        <img src="icon-192.png" alt="" width="88" height="88" style="border-radius:22px;border:1px solid #ddd8c8;background:#fcf6e6;" />
+        <p style="font-size:22px;font-weight:800;color:#0b4f3a;margin:4px 0 0;">upkk.cloud</p>
+        <p style="font-size:16px;font-weight:700;margin:0;">Memuatkan…</p>
+        <div aria-hidden="true" style="width:180px;height:5px;border-radius:99px;background:#e9e4d2;overflow:hidden;">
+          <div id="boot-bar" style="height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0e6b4f,#e9c46a,#0e6b4f);background-size:200% 100%;animation:bootShimmer 1.2s linear infinite;"></div>
+        </div>
+        <p id="boot-slow" style="font-size:14px;color:#5c7268;margin:6px 0 0;max-width:320px;opacity:0;visibility:hidden;animation:bootSlow .5s ease 6s forwards;">
+          Sambungan perlahan — game sedang dimuatkan, sila tunggu sebentar. Kalau skrin ini kekal lama, semak sambungan internet dan buka semula game.
         </p>
+        <style>
+          @keyframes bootShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+          @keyframes bootSlow { to { opacity: 1; visibility: visible; } }
+          @media (prefers-reduced-motion: reduce) { #boot-bar { animation: none; width: 100%; } }
+        </style>
         <noscript>
           <p style="font-size:14px;color:#b3261e;margin:0;">
             Game ini perlukan JavaScript. Sila benarkan JavaScript dalam pelayar anda.
