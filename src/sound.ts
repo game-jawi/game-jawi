@@ -35,6 +35,11 @@ export function isSoundMuted(): boolean {
   if (mutedCache !== null) return mutedCache;
   try {
     mutedCache = window.localStorage.getItem(MUTE_KEY) === "1";
+    // v1.4.0: gj-settings ({sound:false}) also mutes — one settings home.
+    if (!mutedCache) {
+      const raw = window.localStorage.getItem("gj-settings");
+      if (raw && (JSON.parse(raw) as { sound?: unknown }).sound === false) mutedCache = true;
+    }
   } catch {
     mutedCache = false;
   }
@@ -43,6 +48,7 @@ export function isSoundMuted(): boolean {
 
 export function setSoundMuted(m: boolean): void {
   mutedCache = m;
+  if (m) stopAmbient();
   try {
     if (m) window.localStorage.setItem(MUTE_KEY, "1");
     else window.localStorage.removeItem(MUTE_KEY);
@@ -253,4 +259,158 @@ export function sfxComplete(): void {
   tone(ac, 1175, 0.98, 0.7, { type: "sine", vol: 0.09, attack: 0.05 });
   clink(ac, 1.0, 2637);
   clink(ac, 1.12, 2093);
+}
+
+// ── v1.4.0 additions ────────────────────────────────────────────────────────
+// Extra UI/game sounds for the interactivity layer + mini-games. Same
+// hijaz palette and master chain as the originals; existing API untouched.
+
+/** Card/tile flip: a soft whoosh sweeping up. */
+export function sfxFlip(): void {
+  const ac = ready();
+  if (!ac) return;
+  tone(ac, 420, 0, 0.16, { type: "sine", vol: 0.07, attack: 0.02, slideTo: 840 });
+  const t0 = ac.currentTime;
+  const len = Math.floor(ac.sampleRate * 0.14);
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (i / len) * (1 - i / len) * 4 * 0.25;
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 1.1;
+  bp.frequency.setValueAtTime(500, t0);
+  bp.frequency.exponentialRampToValueAtTime(2400, t0 + 0.13);
+  const g = ac.createGain();
+  g.gain.value = 0.16;
+  src.connect(bp).connect(g).connect(output(ac));
+  src.start(t0);
+}
+
+/** Tile snap into place: short daf rim + bright click. */
+export function sfxSnap(): void {
+  const ac = ready();
+  if (!ac) return;
+  drum(ac, 0, true);
+  tone(ac, 1568, 0, 0.07, { type: "sine", vol: 0.07 });
+  tone(ac, 1046, 0.015, 0.09, { vol: 0.06 });
+}
+
+/** Bubble / chip pop. */
+export function sfxPop(): void {
+  const ac = ready();
+  if (!ac) return;
+  tone(ac, 520, 0, 0.13, { type: "sine", vol: 0.11, attack: 0.008, slideTo: 1040 });
+}
+
+/** Win chime arpeggio: hijaz climb landing home, with Dinar shimmer. */
+export function sfxWinArpeggio(): void {
+  const ac = ready();
+  if (!ac) return;
+  const notes = [587, 740, 880, 932, 1175, 1479];
+  notes.forEach((f, i) => {
+    tone(ac, f, i * 0.09, 0.5, { type: "sine", vol: 0.11, attack: 0.01 });
+    tone(ac, f * 2, i * 0.09, 0.24, { type: "sine", vol: 0.035, attack: 0.01 });
+  });
+  drum(ac, 0, false);
+  clink(ac, 0.5, 2637);
+  clink(ac, 0.62, 3135);
+}
+
+/** Softer wrong: a kind two-note sigh, quieter than sfxWrong. */
+export function sfxWrongSoft(): void {
+  const ac = ready();
+  if (!ac) return;
+  tone(ac, 440, 0, 0.26, { type: "sine", vol: 0.055, attack: 0.03 });
+  tone(ac, 349, 0.15, 0.4, { type: "sine", vol: 0.055, attack: 0.03 });
+}
+
+// ── Ambient nasheed-style pad (OFF by default) ──────────────────────────────
+// A very quiet, slow-moving pad on a D-major pentatonic colour (the gentle
+// side of the hijaz family): three detuned sine voices crossfading between
+// soft chords every ~7 seconds through a lowpass. Nothing auto-starts —
+// call startAmbient() from an explicit toggle. Muting stops it.
+
+let ambientOn = false;
+let ambientTimer: number | null = null;
+let ambientNodes: { gain: GainNode; oscs: OscillatorNode[] } | null = null;
+
+const AMBIENT_CHORDS: number[][] = [
+  [293.66, 440.0, 587.33], // D4 A4 D5
+  [246.94, 369.99, 493.88], // B3 F#4 B4
+  [220.0, 329.63, 440.0], // A3 E4 A4
+  [261.63, 392.0, 523.25], // C4 G4 C5
+];
+
+export function isAmbientOn(): boolean {
+  return ambientOn;
+}
+
+export function startAmbient(): boolean {
+  const ac = ready();
+  if (!ac || ambientOn) return ambientOn;
+  try {
+    const lp = ac.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 900;
+    const gain = ac.createGain();
+    gain.gain.setValueAtTime(0.0001, ac.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.045, ac.currentTime + 2.5);
+    lp.connect(gain).connect(output(ac));
+    const oscs = [0, 1, 2].map((i) => {
+      const osc = ac.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = AMBIENT_CHORDS[0]?.[i] ?? 440;
+      osc.detune.value = (i - 1) * 4;
+      osc.connect(lp);
+      osc.start();
+      return osc;
+    });
+    ambientNodes = { gain, oscs };
+    ambientOn = true;
+    let step = 0;
+    ambientTimer = window.setInterval(() => {
+      if (!ambientNodes || !ctx) return;
+      step = (step + 1) % AMBIENT_CHORDS.length;
+      const chord = AMBIENT_CHORDS[step] ?? AMBIENT_CHORDS[0]!;
+      ambientNodes.oscs.forEach((osc, i) => {
+        osc.frequency.setTargetAtTime(chord[i] ?? 440, ctx!.currentTime, 1.8);
+      });
+    }, 7000);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function stopAmbient(): void {
+  ambientOn = false;
+  if (ambientTimer !== null) {
+    try { window.clearInterval(ambientTimer); } catch { /* noop */ }
+    ambientTimer = null;
+  }
+  if (ambientNodes && ctx) {
+    const { gain, oscs } = ambientNodes;
+    try {
+      gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4);
+      window.setTimeout(() => oscs.forEach((o) => { try { o.stop(); } catch { /* already stopped */ } }), 1600);
+    } catch {
+      oscs.forEach((o) => { try { o.stop(); } catch { /* noop */ } });
+    }
+  }
+  ambientNodes = null;
+}
+
+/** Persist + apply the ambient toggle (gj-settings.ambient). */
+export function setAmbientEnabled(on: boolean): boolean {
+  try {
+    const raw = window.localStorage.getItem("gj-settings");
+    const parsed = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+    parsed.ambient = on;
+    window.localStorage.setItem("gj-settings", JSON.stringify(parsed));
+  } catch {
+    // storage unavailable — session-only toggle
+  }
+  return on ? startAmbient() : (stopAmbient(), false);
 }

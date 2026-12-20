@@ -258,6 +258,54 @@ function makeNameTag(name: string): THREE.Sprite {
   return sprite;
 }
 
+// Floating station label (v1.4.0): camera-facing pill above each hotspot,
+// gold-rimmed when selected, green tick when the activity is done. Only the
+// nearest few labels render at full opacity (subset visible) so the hall
+// never looks cluttered — see the frame loop.
+function makeStationLabel(name: string, done: boolean, color: string): THREE.Sprite {
+  const label = done ? `${name} \u2713` : name;
+  const font = "700 40px 'Baloo 2', system-ui, sans-serif";
+  const meas = document.createElement("canvas").getContext("2d");
+  let textW = 180;
+  if (meas) {
+    meas.font = font;
+    textW = Math.ceil(meas.measureText(label).width);
+  }
+  const padX = 30;
+  const w = Math.min(560, textW + padX * 2);
+  const h = 72;
+  const c = document.createElement("canvas");
+  c.width = w * 2;
+  c.height = h * 2;
+  const g = c.getContext("2d");
+  if (g) {
+    g.scale(2, 2);
+    g.beginPath();
+    g.roundRect(3, 3, w - 6, h - 6, (h - 6) / 2);
+    g.fillStyle = done ? "rgba(11, 79, 58, 0.92)" : "rgba(255, 253, 245, 0.94)";
+    g.fill();
+    g.lineWidth = 4;
+    g.strokeStyle = color;
+    g.stroke();
+    g.font = font;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = done ? "#ffffff" : "#17352a";
+    g.fillText(label, w / 2, h / 2 + 3, w - padX * 1.4);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }),
+  );
+  const worldH = 0.62;
+  sprite.scale.set(worldH * (w / h), worldH, 1);
+  sprite.userData.baseScale = { x: worldH * (w / h), y: worldH };
+  sprite.renderOrder = 9;
+  return sprite;
+}
+
 function buildAvatar(skin: string, baju: string, kepalaId: string, kepalaColor: string, playerName: string): AvatarRig {
   const group = new THREE.Group();
   const mat = (color: string, rough = 0.65) =>
@@ -319,6 +367,7 @@ function buildAvatar(skin: string, baju: string, kepalaId: string, kepalaColor: 
 export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName, stations, disabled, labels, onArrive }: Masjid3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [failed, setFailed] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // Live mirrors for the render loop (avoid re-creating the scene on renders)
   const stationsRef = useRef(stations);
@@ -565,6 +614,7 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
 
       // ── Station props ──
       const stationHit = new Map<string, THREE.Mesh>();
+      const stationLabels = new Map<string, THREE.Sprite>();
       const beacons = new Map<string, { ring: THREE.Mesh; pillar: THREE.Mesh; orb: THREE.Mesh }>();
       const addBeacon = (act: MasjidActivity) => {
         const p = stationWorld(act);
@@ -589,11 +639,16 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
         orb.position.set(p.x, 5.1, p.z);
         scene.add(orb);
         beacons.set(act.id, { ring, pillar, orb });
+        const label = makeStationLabel(act.name, false, act.color);
+        label.position.set(p.x, 3.55, p.z);
+        scene.add(label);
+        stationLabels.set(act.id, label);
+        // invisible hit sphere: generous tap target around the prop
         const hit = new THREE.Mesh(
-          new THREE.BoxGeometry(3.4, 3.2, 3.4),
+          new THREE.SphereGeometry(2.1, 10, 8),
           new THREE.MeshBasicMaterial({ visible: false }),
         );
-        hit.position.set(p.x, 1.6, p.z);
+        hit.position.set(p.x, 1.7, p.z);
         hit.userData.actId = act.id;
         scene.add(hit);
         stationHit.set(act.id, hit);
@@ -704,11 +759,25 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
       avatar.group.rotation.y = Math.PI; // face into the hall (north)
       scene.add(avatar.group);
 
+      // Avatar destination marker: a gold ring that glides (tweens) to the
+      // selected station ahead of the avatar, then pulses while walking.
+      const marker = new THREE.Mesh(
+        new THREE.RingGeometry(0.55, 0.78, 32),
+        new THREE.MeshBasicMaterial({ color: "#e8a91c", transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }),
+      );
+      marker.rotation.x = -Math.PI / 2;
+      marker.position.set(3, 0.05, 2);
+      marker.visible = false;
+      scene.add(marker);
+      const markerPos = { x: 3, z: 2 };
+
       const state = {
         pos: new THREE.Vector3(3, 0, 2),
         target: null as { x: number; z: number } | null,
         pendingAct: null as MasjidActivity | null,
         yaw: 0, // camera orbit: 0 = camera south of avatar looking north
+        yawTarget: null as number | null, // camera ease-to heading on selection
+        selectedId: null as string | null,
         rotY: Math.PI,
         walkPhase: 0,
         moving: false,
@@ -719,6 +788,11 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
         const f = stationFront(act);
         state.target = { x: f.x, z: f.z };
         state.pendingAct = act;
+        state.selectedId = act.id;
+        setSelectedId(act.id);
+        // Ease the camera around so the chosen station is framed ahead of
+        // the avatar (view direction = -(sin yaw, cos yaw)).
+        state.yawTarget = Math.atan2(-(f.x - state.pos.x), -(f.z - state.pos.z));
       };
 
       const rebuildAvatar = () => {
@@ -751,6 +825,16 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
           (b.pillar.material as THREE.MeshBasicMaterial).color.copy(color);
           (b.pillar.material as THREE.MeshBasicMaterial).opacity = s.done ? 0.12 : 0.22;
           (b.orb.material as THREE.MeshBasicMaterial).color.copy(color);
+          const label = stationLabels.get(s.act.id);
+          if (label) {
+            const fresh = makeStationLabel(s.act.name, s.done, s.done ? "#37b24d" : s.act.color);
+            const mat = label.material as THREE.SpriteMaterial;
+            mat.map?.dispose();
+            mat.map = (fresh.material as THREE.SpriteMaterial).map;
+            mat.needsUpdate = true;
+            label.scale.copy(fresh.scale);
+            label.userData.baseScale = fresh.userData.baseScale;
+          }
         }
       };
 
@@ -775,7 +859,10 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
         const dx = e.clientX - lastX;
         lastX = e.clientX;
         if (Math.abs(e.clientX - downAt.x) + Math.abs(e.clientY - downAt.y) > 7) dragging = true;
-        if (dragging) state.yaw -= dx * 0.006;
+        if (dragging) {
+          state.yaw -= dx * 0.006;
+          state.yawTarget = null; // manual orbit wins over the ease-to
+        }
       };
       const onPointerUp = (e: PointerEvent) => {
         const wasDrag = dragging;
@@ -810,6 +897,8 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
         else {
           state.target = { x: tx, z: tz };
           state.pendingAct = null;
+          state.selectedId = null;
+          setSelectedId(null);
         }
       };
       el.addEventListener("pointerdown", onPointerDown);
@@ -922,6 +1011,44 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
               : Math.sin(t * 2) * 0.02;
           avatar.group.position.set(state.pos.x, bob, state.pos.z);
           avatar.group.rotation.y = state.rotY;
+
+          // Camera ease-to: shortest-angle lerp toward the selection heading
+          if (state.yawTarget !== null) {
+            let diff = state.yawTarget - state.yaw;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            state.yaw += diff * Math.min(1, dt * 3.2);
+            if (Math.abs(diff) < 0.01) state.yawTarget = null;
+          }
+
+          // Destination marker tweens to the target, then pulses in place
+          const markerGoal = state.target;
+          marker.visible = markerGoal !== null;
+          if (markerGoal) {
+            const k = reduced ? 1 : Math.min(1, dt * 5);
+            markerPos.x += (markerGoal.x - markerPos.x) * k;
+            markerPos.z += (markerGoal.z - markerPos.z) * k;
+            marker.position.set(markerPos.x, 0.05, markerPos.z);
+            const mp = reduced ? 1 : 1 + Math.sin(t * 5) * 0.1;
+            marker.scale.setScalar(mp);
+          }
+
+          // Floating labels: nearest 3 to the avatar at full opacity (plus
+          // the selected one); the rest fade back so the hall stays readable
+          if (stationLabels.size > 0) {
+            const ranked = [...stationLabels.entries()]
+              .map(([id, label]) => ({ id, label, d: Math.hypot(label.position.x - state.pos.x, label.position.z - state.pos.z) }))
+              .sort((a, b) => a.d - b.d);
+            ranked.forEach((r, i) => {
+              const mat = r.label.material as THREE.SpriteMaterial;
+              const full = i < 3 || r.id === state.selectedId;
+              mat.opacity = full ? 1 : 0.22;
+              const base = (r.label.userData.baseScale as { x: number; y: number } | undefined) ?? { x: r.label.scale.x, y: r.label.scale.y };
+              const mul = r.id === state.selectedId ? 1.18 : 1;
+              r.label.scale.set(base.x * mul, base.y * mul, 1);
+              r.label.position.y = (r.id === state.selectedId ? 3.7 : 3.55) + (reduced ? 0 : Math.sin(t * 1.8 + i) * 0.05);
+            });
+          }
 
           // beacon pulse + chandelier sway (one moving element each)
           if (!reduced) {
@@ -1064,7 +1191,8 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
             disabled={disabled}
             onClick={() => rigRef.current?.walkToStation(act)}
             aria-label={labels.goAria(act.name)}
-            className="font-display flex-1 rounded-xl px-2 py-2 text-sm font-bold whitespace-nowrap text-white shadow disabled:opacity-50"
+            aria-pressed={selectedId === act.id}
+            className="gj-station-chip font-display flex-1 rounded-xl px-2 py-2 text-sm font-bold whitespace-nowrap text-white shadow disabled:opacity-50"
             style={{ backgroundColor: act.color, minWidth: "30%" }}
           >
             {act.name}

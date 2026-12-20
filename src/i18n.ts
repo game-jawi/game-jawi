@@ -505,6 +505,70 @@ export interface Dict {
   belumSiapMewarna: (name: string) => string;
   belumSiapPct: (pct: number) => string;
   nameBlocked: string;
+  // v1.4.0 — maskot e-UPKK AI (mascot.*)
+  mascotAria: string;
+  mascotHide: string;
+  mascotIdle: string[];
+  mascotThinking: string[];
+  mascotCelebrating: string[];
+  mascotEncouraging: string[];
+  // v1.4.0 — tetapan fx (bunyi latar / getaran)
+  ambientLabel: string;
+  hapticsLabel: string;
+  // v1.4.0 — Permainan Mini (mini.*)
+  navMini: string;
+  miniTitle: string;
+  miniIntro: string;
+  miniBack: string;
+  miniPlay: string;
+  miniPlayAgain: string;
+  miniDoneTitle: string;
+  miniEarned: (coins: number, stars: number) => string;
+  miniBestStars: (n: number) => string;
+  miniNotPlayed: string;
+  miniKeepGoing: string;
+  miniPadanName: string;
+  miniPadanDesc: string;
+  miniPadanHow: string;
+  miniPairs: (n: number) => string;
+  miniMoves: (n: number) => string;
+  miniMatched: (a: number, b: number) => string;
+  miniPadanBestMoves: (n: number) => string;
+  miniSusunName: string;
+  miniSusunDesc: string;
+  miniSusunHow: string;
+  miniSusunCheck: string;
+  miniSusunCorrect: string;
+  miniSusunTryAgain: string;
+  miniSusunNext: string;
+  miniSusunRound: (a: number, b: number) => string;
+  miniSusunClear: string;
+  miniSusunPlacedHint: string;
+  miniTekaName: string;
+  miniTekaDesc: string;
+  miniTekaHow: string;
+  miniTekaHint: string;
+  miniTekaClue: string;
+  miniTekaWin: string;
+  miniTekaNext: string;
+  miniTekaRound: (a: number, b: number) => string;
+  miniTekaWrongLetter: string;
+  miniKiraName: string;
+  miniKiraDesc: string;
+  miniKiraHow: string;
+  miniKiraStart: string;
+  miniKiraTimeLeft: (n: number) => string;
+  miniKiraScore: (n: number) => string;
+  miniKiraBest: (n: number) => string;
+  miniKiraNewBest: string;
+  miniKiraCorrect: string;
+  miniKiraWrong: (a: number) => string;
+  miniKiraDone: string;
+  miniKiraAnswered: (a: number, b: number) => string;
+  laporanMini: string;
+  laporanMiniLine: (plays: number, done: number) => string;
+  laporanMiniBest: (kiraBest: number, stars: number) => string;
+  belumSiapMini: (name: string) => string;
 }
 
 const ms: Dict = {
@@ -1014,6 +1078,67 @@ const ms: Dict = {
   belumSiapMewarna: (name) => `Mewarna: ${name}`,
   belumSiapPct: (pct) => `${pct}% siap`,
   nameBlocked: "Nama itu mengandungi perkataan yang tidak sesuai. Jom guna nama yang baik.",
+  mascotAria: "Maskot e-UPKK AI",
+  mascotHide: "Sembunyikan maskot",
+  mascotIdle: ["Assalamualaikum! Jom belajar Jawi.", "Sedikit demi sedikit, lama-lama jadi bukit.", "Kamu boleh! Teruskan usaha.", "Baca dengan tenang, sebut dengan yakin."],
+  mascotThinking: ["Fikir perlahan-lahan…", "Ingat hurufnya, kamu pernah belajar ni.", "Hmm, yang mana satu ya?"],
+  mascotCelebrating: ["Masya-Allah, betul!", "Hebat! Kamu pandai!", "Alhamdulillah, tepat sekali!", "Teruskan, bintang menanti!"],
+  mascotEncouraging: ["Tidak mengapa, cuba lagi ya.", "Hampir! Baca penerangannya dahulu.", "Kesilapan itu guru yang baik.", "Perlahan-lahan, kamu boleh!"],
+  ambientLabel: "Bunyi latar lembut",
+  hapticsLabel: "Getaran",
+  navMini: "Permainan Mini",
+  miniTitle: "Permainan Mini",
+  miniIntro: "Empat permainan santai untuk belajar Jawi, Bahasa Arab dan kira. Tiada kalah — cuba sampai berjaya!",
+  miniBack: "Kembali",
+  miniPlay: "Main",
+  miniPlayAgain: "Main Lagi",
+  miniDoneTitle: "Tahniah! Siap!",
+  miniEarned: (coins, stars) => `Kamu dapat ${stars} bintang dan ${coins} dinar.`,
+  miniBestStars: (n) => `Bintang terbaik: ${n}`,
+  miniNotPlayed: "Belum main lagi",
+  miniKeepGoing: "Teruskan, kamu boleh!",
+  miniPadanName: "Padan Pasangan",
+  miniPadanDesc: "Balikkan kad dan cari pasangan perkataan Arab dengan maknanya.",
+  miniPadanHow: "Tekan kad untuk membalikkannya. Cari pasangan perkataan Arab dan maknanya dalam Bahasa Melayu. Tiada had balikan — santai sahaja!",
+  miniPairs: (n) => `${n} pasangan`,
+  miniMoves: (n) => `Gerakan: ${n}`,
+  miniMatched: (a, b) => `Berpadan: ${a}/${b}`,
+  miniPadanBestMoves: (n) => `Gerakan terbaik: ${n}`,
+  miniSusunName: "Susun Ayat Jawi",
+  miniSusunDesc: "Susun perkataan Jawi menjadi ayat yang betul.",
+  miniSusunHow: "Tekan perkataan untuk menyusun ayat. Tekan perkataan yang sudah diletak untuk membuangnya. Bila siap, tekan Semak.",
+  miniSusunCheck: "Semak",
+  miniSusunCorrect: "Betul! Ayatnya sudah siap.",
+  miniSusunTryAgain: "Hampir! Cuba susun semula perlahan-lahan.",
+  miniSusunNext: "Ayat Seterusnya",
+  miniSusunRound: (a, b) => `Ayat ${a} daripada ${b}`,
+  miniSusunClear: "Kosongkan",
+  miniSusunPlacedHint: "Ayat kamu akan muncul di sini",
+  miniTekaName: "Teka Perkataan",
+  miniTekaDesc: "Teka perkataan Jawi daripada petunjuk.",
+  miniTekaHow: "Baca petunjuk, kemudian tekan huruf untuk mendedahkan perkataan. Huruf salah hanya bergoyang perlahan — tiada kalah. Butang petunjuk percuma!",
+  miniTekaHint: "Petunjuk Huruf",
+  miniTekaClue: "Petunjuk",
+  miniTekaWin: "Betul! Perkataan sudah diteka.",
+  miniTekaNext: "Perkataan Seterusnya",
+  miniTekaRound: (a, b) => `Perkataan ${a} daripada ${b}`,
+  miniTekaWrongLetter: "Huruf itu tiada dalam perkataan ini. Cuba huruf lain!",
+  miniKiraName: "Kira Cepat",
+  miniKiraDesc: "Kira, rakaat dan soalan Islam dalam 60 saat.",
+  miniKiraHow: "Jawab seberapa banyak yang kamu boleh dalam 60 saat. Tiada kalah — markah terbaik kamu disimpan!",
+  miniKiraStart: "Mula Kira",
+  miniKiraTimeLeft: (n) => `Masa: ${n} saat`,
+  miniKiraScore: (n) => `Markah: ${n}`,
+  miniKiraBest: (n) => `Markah terbaik: ${n}`,
+  miniKiraNewBest: "Rekod baharu! Markah terbaik kamu.",
+  miniKiraCorrect: "Betul!",
+  miniKiraWrong: (a) => `Belum tepat. Jawapannya ialah ${a}.`,
+  miniKiraDone: "Masa tamat! Kira siap.",
+  miniKiraAnswered: (a, b) => `Betul ${a} daripada ${b} soalan`,
+  laporanMini: "Permainan Mini",
+  laporanMiniLine: (plays, done) => `Dimain ${plays} kali · Siap ${done} kali`,
+  laporanMiniBest: (kiraBest, stars) => `Markah terbaik Kira Cepat: ${kiraBest} · Jumlah bintang permainan: ${stars}`,
+  belumSiapMini: (name) => `Permainan Mini: ${name}`,
 };
 
 const en: Dict = {
@@ -1521,6 +1646,67 @@ const en: Dict = {
   belumSiapMewarna: (name) => `Colouring: ${name}`,
   belumSiapPct: (pct) => `${pct}% done`,
   nameBlocked: "That name contains unsuitable words. Let us use a kind name.",
+  mascotAria: "e-UPKK AI mascot",
+  mascotHide: "Hide mascot",
+  mascotIdle: ["Assalamualaikum! Let us learn Jawi.", "Little by little, you will get there.", "You can do it! Keep going.", "Read calmly, say it with confidence."],
+  mascotThinking: ["Think slowly…", "Remember the letters, you learned this.", "Hmm, which one is it?"],
+  mascotCelebrating: ["Masha-Allah, correct!", "Great job! You are clever!", "Alhamdulillah, exactly right!", "Keep going, stars are waiting!"],
+  mascotEncouraging: ["That is okay, try again.", "So close! Read the explanation first.", "Mistakes are good teachers.", "Slowly now, you can do it!"],
+  ambientLabel: "Soft background sound",
+  hapticsLabel: "Vibration",
+  navMini: "Mini Games",
+  miniTitle: "Mini Games",
+  miniIntro: "Four relaxed games to learn Jawi, Arabic and counting. No losing — keep trying until you succeed!",
+  miniBack: "Back",
+  miniPlay: "Play",
+  miniPlayAgain: "Play Again",
+  miniDoneTitle: "Well done! Finished!",
+  miniEarned: (coins, stars) => `You earned ${stars} stars and ${coins} dinar.`,
+  miniBestStars: (n) => `Best stars: ${n}`,
+  miniNotPlayed: "Not played yet",
+  miniKeepGoing: "Keep going, you can do it!",
+  miniPadanName: "Match the Pairs",
+  miniPadanDesc: "Flip the cards and find Arabic words with their meanings.",
+  miniPadanHow: "Tap a card to flip it. Find each Arabic word and its Malay meaning. Unlimited flips — take your time!",
+  miniPairs: (n) => `${n} pairs`,
+  miniMoves: (n) => `Moves: ${n}`,
+  miniMatched: (a, b) => `Matched: ${a}/${b}`,
+  miniPadanBestMoves: (n) => `Best moves: ${n}`,
+  miniSusunName: "Build the Jawi Sentence",
+  miniSusunDesc: "Arrange Jawi words into the correct sentence.",
+  miniSusunHow: "Tap words to build the sentence. Tap a placed word to remove it. When ready, tap Check.",
+  miniSusunCheck: "Check",
+  miniSusunCorrect: "Correct! The sentence is complete.",
+  miniSusunTryAgain: "Almost! Try arranging it again slowly.",
+  miniSusunNext: "Next Sentence",
+  miniSusunRound: (a, b) => `Sentence ${a} of ${b}`,
+  miniSusunClear: "Clear",
+  miniSusunPlacedHint: "Your sentence will appear here",
+  miniTekaName: "Guess the Word",
+  miniTekaDesc: "Guess the Jawi word from the clue.",
+  miniTekaHow: "Read the clue, then tap letters to reveal the word. A wrong letter only wobbles gently — no losing. The hint button is free!",
+  miniTekaHint: "Letter Hint",
+  miniTekaClue: "Clue",
+  miniTekaWin: "Correct! You guessed the word.",
+  miniTekaNext: "Next Word",
+  miniTekaRound: (a, b) => `Word ${a} of ${b}`,
+  miniTekaWrongLetter: "That letter is not in this word. Try another letter!",
+  miniKiraName: "Quick Count",
+  miniKiraDesc: "Counting, rak'ahs and Islam questions in 60 seconds.",
+  miniKiraHow: "Answer as many as you can in 60 seconds. No losing — your best score is saved!",
+  miniKiraStart: "Start Counting",
+  miniKiraTimeLeft: (n) => `Time: ${n}s`,
+  miniKiraScore: (n) => `Score: ${n}`,
+  miniKiraBest: (n) => `Best score: ${n}`,
+  miniKiraNewBest: "New record! Your best score yet.",
+  miniKiraCorrect: "Correct!",
+  miniKiraWrong: (a) => `Not quite. The answer is ${a}.`,
+  miniKiraDone: "Time's up! Counting finished.",
+  miniKiraAnswered: (a, b) => `${a} correct out of ${b} questions`,
+  laporanMini: "Mini Games",
+  laporanMiniLine: (plays, done) => `Played ${plays} times · Finished ${done} times`,
+  laporanMiniBest: (kiraBest, stars) => `Quick Count best score: ${kiraBest} · Total game stars: ${stars}`,
+  belumSiapMini: (name) => `Mini Games: ${name}`,
 };
 
 const jw: Dict = {
@@ -2027,6 +2213,67 @@ const jw: Dict = {
   belumSiapMewarna: (name) => `موارنا: ${name}`,
   belumSiapPct: (pct) => `${pct}% سياڤ`,
   nameBlocked: "نام ايت مڠندوڠي ڤرکاتاان يڠ تيدق سسواي. جوم ݢونا نام يڠ بااءيق.",
+  mascotAria: "مسکوت e-UPKK AI",
+  mascotHide: "سمبوڽيکن مسکوت",
+  mascotIdle: ["السلام عليکم! جوم بلاجر جاوي.", "سديکيت دمي سديکيت، لاما٢ جادي بوکيت.", "کامو بوله! تروسکن اوسها.", "باچ دڠن تنڠ، سبوت دڠن يقين."],
+  mascotThinking: ["فيکير ڤرلاهن٢…", "ايڠت حروفڽ، کامو ڤرنه بلاجر ني.", "همم، يڠ مان ساتو يا؟"],
+  mascotCelebrating: ["ماشاء الله، بتول!", "هيبت! کامو ڤنداي!", "الحمد لله، تڤت سکالي!", "تروسکن، بينتڠ مننتي!"],
+  mascotEncouraging: ["تيدق مڠاڤ، چوبا لاݢي يا.", "همڤير! باچ ڤنرڠنڽ دهولو.", "کسيلاڤن ايت ݢورو يڠ بااءيق.", "ڤرلاهن٢، کامو بوله!"],
+  ambientLabel: "بوڽي لاتر لمبوت",
+  hapticsLabel: "ݢترن",
+  navMini: "ڤرماءينن ميني",
+  miniTitle: "ڤرماءينن ميني",
+  miniIntro: "امڤت ڤرماءينن سانتاي اونتوق بلاجر جاوي، بهاس عرب دان کيرا. تيادا کاله — چوبا سمڤاي برجاي!",
+  miniBack: "کمبالي",
+  miniPlay: "ماءين",
+  miniPlayAgain: "ماءين لاݢي",
+  miniDoneTitle: "تهنيه! سياڤ!",
+  miniEarned: (coins, stars) => `کامو داڤت ${stars} بينتڠ دان ${coins} دينر.`,
+  miniBestStars: (n) => `بينتڠ ترباءيق: ${n}`,
+  miniNotPlayed: "بلوم ماءين لاݢي",
+  miniKeepGoing: "تروسکن، کامو بوله!",
+  miniPadanName: "ڤادن ڤاسڠن",
+  miniPadanDesc: "باليقکن کاد دان چاري ڤاسڠن ڤرکاتاان عرب دڠن معناڽ.",
+  miniPadanHow: "تکن کاد اونتوق ممباليقکنڽ. چاري ڤاسڠن ڤرکاتاان عرب دان معناڽ دالم بهاس ملايو. تيادا حد باليقن — سانتاي سهاج!",
+  miniPairs: (n) => `${n} ڤاسڠن`,
+  miniMoves: (n) => `ݢرقن: ${n}`,
+  miniMatched: (a, b) => `برڤادن: ${a}/${b}`,
+  miniPadanBestMoves: (n) => `ݢرقن ترباءيق: ${n}`,
+  miniSusunName: "سوسون ايات جاوي",
+  miniSusunDesc: "سوسون ڤرکاتاان جاوي منجادي ايات يڠ بتول.",
+  miniSusunHow: "تکن ڤرکاتاان اونتوق مڽوسون ايات. تکن ڤرکاتاان يڠ سوده دلتق اونتوق ممبواڠڽ. بيلا سياڤ، تکن سيمق.",
+  miniSusunCheck: "سيمق",
+  miniSusunCorrect: "بتول! اياتڽ سوده سياڤ.",
+  miniSusunTryAgain: "همڤير! چوبا سوسون سمولا ڤرلاهن٢.",
+  miniSusunNext: "ايات سترسڽ",
+  miniSusunRound: (a, b) => `ايات ${a} درڤد ${b}`,
+  miniSusunClear: "کوسوڠکن",
+  miniSusunPlacedHint: "ايات کامو اکن مونچول د سيني",
+  miniTekaName: "تيکا ڤرکاتاان",
+  miniTekaDesc: "تيکا ڤرکاتاان جاوي درڤد ڤتونجوق.",
+  miniTekaHow: "باچ ڤتونجوق، کمودين تکن حروف اونتوق منددهکن ڤرکاتاان. حروف ساله هاڽ برݢوياڠ ڤرلاهن — تيادا کاله. بوتڠ ڤتونجوق ڤرچوما!",
+  miniTekaHint: "ڤتونجوق حروف",
+  miniTekaClue: "ڤتونجوق",
+  miniTekaWin: "بتول! ڤرکاتاانڽ سوده دتيکا.",
+  miniTekaNext: "ڤرکاتاان سترسڽ",
+  miniTekaRound: (a, b) => `ڤرکاتاان ${a} درڤد ${b}`,
+  miniTekaWrongLetter: "حروف ايت تيادا دالم ڤرکاتاان اين. چوبا حروف لاءين!",
+  miniKiraName: "کيرا چڤت",
+  miniKiraDesc: "کيرا، رکعة دان سوءالن اسلام دالم 60 ساعت.",
+  miniKiraHow: "جواب سبراڤ باڽق يڠ کامو بوله دالم 60 ساعت. تيادا کاله — مارکه ترباءيق کامو دسيمڤن!",
+  miniKiraStart: "مولا کيرا",
+  miniKiraTimeLeft: (n) => `ماس: ${n} ساعت`,
+  miniKiraScore: (n) => `مارکه: ${n}`,
+  miniKiraBest: (n) => `مارکه ترباءيق: ${n}`,
+  miniKiraNewBest: "ريکود بهارو! مارکه ترباءيق کامو.",
+  miniKiraCorrect: "بتول!",
+  miniKiraWrong: (a) => `بلوم تڤت. جواڤنڽ اياله ${a}.`,
+  miniKiraDone: "ماس تامت! کيرا سياڤ.",
+  miniKiraAnswered: (a, b) => `بتول ${a} درڤد ${b} سوءالن`,
+  laporanMini: "ڤرماءينن ميني",
+  laporanMiniLine: (plays, done) => `دماءين ${plays} کالي · سياڤ ${done} کالي`,
+  laporanMiniBest: (kiraBest, stars) => `مارکه ترباءيق کيرا چڤت: ${kiraBest} · جومله بينتڠ ڤرماءينن: ${stars}`,
+  belumSiapMini: (name) => `ڤرماءينن ميني: ${name}`,
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };

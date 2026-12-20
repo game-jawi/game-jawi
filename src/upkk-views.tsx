@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Progress, SessionLog } from "./api";
 import { STR, type Lang } from "./i18n";
 import { sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
+import { mascotForAnswer } from "./mascot";
+import { confettiBurst, flyReward, haptic } from "./fx";
 import {
   UPKK_SUBJECTS,
   UPKK_QUESTIONS,
@@ -37,6 +39,7 @@ import {
   weekProgress,
 } from "./cuti-data";
 import { belumSiapSummaryLine, buildBelumSiap, type BelumSiapItem } from "./belum-siap";
+import { loadMiniProgress, totalMiniCompletions, totalMiniPlays, type MiniGameId } from "./mini-data";
 import { BACKEND_BASE } from "./chat-data";
 
 type Persist = (p: Progress) => void;
@@ -232,6 +235,16 @@ function DrillPlayer({
     setChecked(true);
     if (correctNow) sfxCorrect();
     else sfxWrong();
+    // v1.4.0: mascot + fx react to the answer moment (first check only)
+    if (!checked) {
+      mascotForAnswer(correctNow);
+      haptic(correctNow ? "correct" : "wrong");
+      if (correctNow) {
+        const el = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        confettiBurst(el, { count: 45 });
+        flyReward(el, "dinar");
+      }
+    }
   };
 
   const next = () => {
@@ -1185,6 +1198,8 @@ function HafazanLengkap({ surah, progress, persist, lang, onAyatReached }: { sur
       setScore(score + 1);
       sfxCorrect();
     } else sfxWrong();
+    mascotForAnswer(ok);
+    haptic(ok ? "correct" : "wrong");
     const cur = progress.hafazan.surah[surah.id] ?? { status: "belum" as const, repeats: 0, best: 0 };
     persist({
       ...recordDrill(progress, [{ subject: "quran", topic: "hafazan", correct: ok }], "hafazan", ok ? 5 : 0),
@@ -1265,6 +1280,9 @@ function HafazanSusun({ surah, progress, persist, lang, onAyatReached }: { surah
     setChecked(true);
     if (correct) sfxCorrect();
     else sfxWrong();
+    mascotForAnswer(correct);
+    haptic(correct ? "win" : "wrong");
+    if (correct) confettiBurst(document.activeElement instanceof HTMLElement ? document.activeElement : null);
     const cur = progress.hafazan.surah[surah.id] ?? { status: "belum" as const, repeats: 0, best: 0 };
     persist({
       ...recordDrill(progress, [{ subject: "quran", topic: "hafazan", correct }], "hafazan", correct ? 15 : 0),
@@ -1676,6 +1694,7 @@ export function LaporanView({
   onResumeSim,
   onJumpHafazan,
   onJumpSeni,
+  onJumpMini,
 }: {
   progress: Progress;
   lang: Lang;
@@ -1686,6 +1705,7 @@ export function LaporanView({
   onResumeSim?: () => void;
   onJumpHafazan?: (surahId: string) => void;
   onJumpSeni?: (tab: "mewarna" | "lukis", pageId?: string) => void;
+  onJumpMini?: (game: MiniGameId) => void;
 }) {
   const t = STR[lang];
   const [copied, setCopied] = useState(false);
@@ -1742,6 +1762,7 @@ export function LaporanView({
     if (it.kind === "simulasi") return t.belumSiapSimulasi(it.label);
     if (it.kind === "lukisan") return t.belumSiapLukisan;
     if (it.kind === "mewarna") return t.belumSiapMewarna(it.label);
+    if (it.kind === "mini") return t.belumSiapMini(it.miniGame === "teka" ? t.miniTekaName : t.miniSusunName);
     return it.label;
   };
   const belumSiapAction = (it: BelumSiapItem) => {
@@ -1750,8 +1771,15 @@ export function LaporanView({
     else if (it.kind === "hafazan" && it.surahId) onJumpHafazan?.(it.surahId);
     else if (it.kind === "mewarna") onJumpSeni?.("mewarna", it.pageId);
     else if (it.kind === "lukisan") onJumpSeni?.("lukis");
+    else if (it.kind === "mini" && it.miniGame) onJumpMini?.(it.miniGame);
     else if (it.subject && it.topic) onJumpTopic(it.subject, it.topic);
   };
+
+  // Permainan Mini (v1.4.0): rekod dalam gj-mini-v1.
+  const mini = loadMiniProgress();
+  const miniPlays = totalMiniPlays(mini);
+  const miniDone = totalMiniCompletions(mini);
+  const miniStars = mini.bestStars.padan + mini.bestStars.susun + mini.bestStars.teka + mini.bestStars.kira;
 
   const summaryText = [
     `Laporan Game Jawi — ${playerName}`,
@@ -1768,6 +1796,9 @@ export function LaporanView({
     `Hasil seni: ${progress.seni.artworks.length} karya (${progress.seni.artworks.filter((a) => a.kind === "mewarna").length} mewarna, ${progress.seni.artworks.filter((a) => a.kind === "lukis").length} lukisan bebas)`,
     progress.chatTopics.length
       ? `Topik e-UPKK AI terkini: ${[...new Set(progress.chatTopics.slice(-5).map((c) => c.topic))].join("; ")}`
+      : "",
+    miniPlays > 0
+      ? `Permainan Mini: dimain ${miniPlays} kali, siap ${miniDone} kali, markah terbaik Kira Cepat ${mini.kiraBest}, bintang permainan ${miniStars}`
       : "",
     belumSiapSummaryLine(belumSiap) ?? "",
   ]
@@ -1854,6 +1885,10 @@ export function LaporanView({
           <p className="mt-1 text-sm text-[var(--dim)]">{t.laporanChatEmpty}</p>
         )}
         <p className="mt-2 text-xs text-[var(--dim)]">{t.laporanChatNote}</p>
+        <h3 className="font-display mt-5 text-lg font-bold">{t.laporanMini}</h3>
+        <p className="mt-1 text-sm font-semibold">
+          {t.laporanMiniLine(miniPlays, miniDone)} · {t.laporanMiniBest(mini.kiraBest, miniStars)}
+        </p>
       </div>
 
       {!hasData && <p className="mt-4 rounded-2xl bg-[var(--sand)] px-4 py-3 text-sm font-semibold">{t.laporanNoData}</p>}

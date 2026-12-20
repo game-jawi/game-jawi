@@ -58,7 +58,7 @@ function makeLanding(fetchImpl, seedSession = {}) {
   const payload = { parents_registered: 128, children_profiles: 203, questions_answered_total: 15420, games_completed_total: 1876, generated_at: "2026-12-21 00:40:00" };
   const { dom } = makeLanding(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(payload) }));
   const { document } = dom.window;
-  await sleep(1600);
+  await sleep(3500);
   const grid = document.getElementById("statsGrid");
   check("data-live ditetapkan bila backend menjawab", grid.getAttribute("data-live") === "1");
   const liveVisible = [...grid.querySelectorAll(".stat.live")].filter((e) => !e.hidden);

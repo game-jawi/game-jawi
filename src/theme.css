@@ -729,3 +729,340 @@
 @media (prefers-reduced-motion: reduce) {
   .gj-sheet { animation: none; }
 }
+
+/* ── Permainan Mini (v1.4.0) ──────────────────────────────────────────────
+   Kad Padan Pasangan berbalik 3D (rotateY + backface-visibility), goyangan
+   lembut untuk huruf salah Teka Perkataan, dan sasaran sentuh ≥44px untuk
+   semua jubin/kunci pada skrin 320–360px. */
+.gj-mini-card {
+  perspective: 600px;
+  min-width: 44px;
+  min-height: 56px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gj-mini-card-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.gj-mini-card.flipped .gj-mini-card-inner {
+  transform: rotateY(180deg);
+}
+.gj-mini-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+  overflow: hidden;
+}
+.gj-mini-face-back {
+  background: var(--accent);
+  border: 2px solid var(--accent-dark);
+  color: var(--gold);
+}
+.gj-mini-face-front {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text);
+  transform: rotateY(180deg);
+}
+.gj-mini-card.matched .gj-mini-face-front {
+  border-color: var(--gold);
+  background: #fdf3d7;
+}
+.gj-mini-card.matched {
+  cursor: default;
+}
+
+@keyframes gj-soft-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  55% { transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+.gj-soft-shake {
+  animation: gj-soft-shake 0.4s ease-in-out;
+}
+
+.gj-mini-tile {
+  min-width: 44px;
+  min-height: 48px;
+}
+.gj-mini-key {
+  min-width: 44px;
+  min-height: 48px;
+}
+.gj-mini-choice {
+  min-height: 56px;
+}
+
+@media (max-width: 360px) {
+  /* Jubin/kunci kekal ≥44px pada skrin paling kecil (320–360px) */
+  .gj-mini-card { min-height: 52px; }
+  .gj-mini-tile { min-width: 44px; min-height: 46px; }
+  .gj-mini-key { min-width: 44px; min-height: 46px; }
+  .gj-mini-choice { min-height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gj-mini-card-inner { transition: none; }
+  .gj-soft-shake { animation: none; }
+}
+
+/* ── v1.4.0 interactivity layer ──────────────────────────────────────────
+   All motion is transform/opacity only (compositor-friendly, no layout
+   thrash) and every animation is disabled under prefers-reduced-motion. */
+
+/* 3D flip card (memory/matching mini-games): wrap in .gj-flip3d, toggle
+   .is-flipped on the inner element. */
+.gj-flip3d { perspective: 800px; }
+.gj-flip3d-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.gj-flip3d-inner.is-flipped { transform: rotateY(180deg); }
+.gj-flip3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.gj-flip3d-back { transform: rotateY(180deg); }
+
+/* Draggable tile: lift while held, snap back with a springy ease. The
+   soft shadow is a pseudo-element whose opacity fades (no box-shadow
+   animation). */
+.gj-tile {
+  position: relative;
+  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+  will-change: transform;
+}
+.gj-tile::after {
+  content: "";
+  position: absolute;
+  inset: 6% 4% -4% 4%;
+  border-radius: inherit;
+  background: rgba(7, 51, 42, 0.28);
+  filter: blur(8px);
+  opacity: 0.35;
+  z-index: -1;
+  transition: opacity 0.18s ease;
+}
+.gj-tile:hover { transform: translateY(-2px); }
+.gj-tile.is-lifted, .gj-tile:active {
+  transform: translateY(-6px) scale(1.05);
+}
+.gj-tile.is-lifted::after, .gj-tile:active::after { opacity: 0.65; }
+.gj-tile.is-snapped { transition: transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* Button press: quick scale squash. */
+.gj-btn-press { transition: transform 0.12s ease, opacity 0.12s ease; }
+.gj-btn-press:active { transform: scale(0.95); }
+
+/* Progress bars: fill scales on X (transform only). Set width:100% and
+   drive --gj-progress (0..1), or keep width % — both animate. */
+.gj-progress { overflow: hidden; }
+.gj-progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--gj-progress, 1));
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1), width 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+[dir="rtl"] .gj-progress-fill { transform-origin: right center; }
+
+/* Counter pulse when a reward lands (fx.flyReward adds .gj-counter-pop). */
+@keyframes gj-counter-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.gj-counter-pop { animation: gj-counter-pop 0.42s ease-out; }
+
+/* Confetti canvas + flying reward chip (fx.ts). */
+.gj-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+}
+.gj-fly-reward {
+  position: fixed;
+  z-index: 91;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 22px;
+  font-weight: 800;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+.gj-fly-reward-star {
+  color: #b7791f;
+  background: radial-gradient(circle at 35% 30%, #fff3bf, #ffd43b 70%);
+  box-shadow: 0 0 14px rgba(255, 212, 59, 0.85);
+}
+.gj-fly-reward-dinar {
+  color: #7c5f1a;
+  background: radial-gradient(circle at 32% 30%, #ffe98a, #e8a91c 75%);
+  border: 2px solid #a86e0a;
+  box-shadow: 0 0 14px rgba(232, 169, 28, 0.8);
+}
+
+/* Mascot overlay (mascot.tsx). Sits above the mobile tab bar. */
+.gj-mascot {
+  position: fixed;
+  inset-inline-end: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+@media (min-width: 641px) {
+  .gj-mascot { bottom: 20px; }
+}
+.gj-mascot-btn {
+  pointer-events: auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 9999px;
+  border: 3px solid var(--gold);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(7, 51, 42, 0.25);
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+.gj-mascot-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes gj-mascot-idle {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  48% { transform: translateY(-4px) scale(1, 1); }
+  52% { transform: translateY(-4px) scale(1.02, 0.94); } /* blink squash */
+  56% { transform: translateY(-4px) scale(1, 1); }
+}
+.gj-mascot-idle { animation: gj-mascot-idle 3.2s ease-in-out infinite; }
+@keyframes gj-mascot-thinking {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-3px); }
+}
+.gj-mascot-thinking { animation: gj-mascot-thinking 1.6s ease-in-out infinite; }
+@keyframes gj-mascot-celebrating {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12px) scale(1.08) rotate(-4deg); }
+  55% { transform: translateY(0) scale(1.02) rotate(3deg); }
+  75% { transform: translateY(-7px) scale(1.05) rotate(-2deg); }
+}
+.gj-mascot-celebrating { animation: gj-mascot-celebrating 0.9s ease-in-out 3; }
+@keyframes gj-mascot-encouraging {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.gj-mascot-encouraging { animation: gj-mascot-encouraging 1.4s ease-in-out 3; }
+.gj-mascot-bubble {
+  pointer-events: auto;
+  position: relative;
+  max-width: 220px;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 6px 16px rgba(7, 51, 42, 0.18);
+  animation: pop-in 0.2s ease-out;
+}
+.gj-mascot-bubble::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 30px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-inline-end: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  transform: rotate(45deg);
+}
+.gj-mascot-bubble-celebrating { border-color: var(--gold); }
+.gj-mascot-bubble-encouraging { border-color: var(--grass); }
+.gj-mascot-hide {
+  pointer-events: auto;
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Daily quest: animated SVG ring + streak flame (cuti-views.tsx).
+   Ring progress is driven by stroke-dashoffset with a CSS transition. */
+.gj-quest-ring { transform: rotate(-90deg); }
+.gj-quest-ring-track { stroke: #fde9c8; }
+.gj-quest-ring-fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes gj-flame-flicker {
+  0%, 100% { transform: scale(var(--flame-scale, 1)) rotate(-2deg); }
+  50% { transform: scale(calc(var(--flame-scale, 1) * 1.12)) rotate(2deg); }
+}
+.gj-streak-flame {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  animation: gj-flame-flicker 1.1s ease-in-out infinite;
+  filter: drop-shadow(0 0 calc(var(--flame-glow, 2px)) rgba(242, 165, 65, 0.85));
+}
+.gj-streak-flame-off { filter: grayscale(1); opacity: 0.4; animation: none; }
+
+/* Masjid 3D station chips: selected state (Masjid3D.tsx). */
+.gj-station-chip { transition: transform 0.15s ease, opacity 0.15s ease; }
+.gj-station-chip:active { transform: scale(0.96); }
+.gj-station-chip[aria-pressed="true"] {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gj-flip3d-inner, .gj-tile, .gj-tile::after, .gj-btn-press,
+  .gj-progress-fill, .gj-quest-ring-fill, .gj-station-chip {
+    transition: none;
+  }
+  .gj-mascot-idle, .gj-mascot-thinking, .gj-mascot-celebrating,
+  .gj-mascot-encouraging, .gj-mascot-bubble, .gj-counter-pop,
+  .gj-streak-flame {
+    animation: none;
+  }
+}

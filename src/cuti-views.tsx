@@ -3,7 +3,7 @@
 // Peraturan santai: semua minggu boleh dibuka awal, tiada kunci keras,
 // hari tertinggal tidak dihukum ("sambung bila-bila").
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import type { Progress } from "./api";
 import { STR, type Lang } from "./i18n";
 import {
@@ -267,10 +267,39 @@ export function DailyQuestCard({
           {t.dailyDoneLine(doneToday.length, quests.length)}
         </span>
       </div>
-      <p className="mt-1 text-sm text-amber-900/80">{t.dailyIntro}</p>
-      <p className="mt-1 text-sm font-semibold text-amber-900">
-        {streak > 0 ? t.cutiStreak(streak) : t.cutiStreakNone}
-      </p>
+      <div className="mt-2 flex items-center gap-3">
+        {/* Animated progress ring: stroke-dashoffset transitions in theme.css */}
+        <svg className="gj-quest-ring shrink-0" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label={t.dailyDoneLine(doneToday.length, quests.length)}>
+          <circle className="gj-quest-ring-track" cx="28" cy="28" r="24" fill="none" strokeWidth="7" />
+          <circle
+            className="gj-quest-ring-fill"
+            cx="28"
+            cy="28"
+            r="24"
+            fill="none"
+            strokeWidth="7"
+            strokeDasharray={2 * Math.PI * 24}
+            strokeDashoffset={2 * Math.PI * 24 * (1 - (quests.length ? doneToday.length / quests.length : 0))}
+          />
+        </svg>
+        <div className="min-w-0">
+          <p className="text-sm text-amber-900/80">{t.dailyIntro}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-900">
+            {/* Streak flame grows + glows with streak days (CSS vars in theme.css) */}
+            <span
+              className={`gj-streak-flame ${streak > 0 ? "" : "gj-streak-flame-off"}`}
+              style={{ "--flame-scale": streak >= 7 ? 1.5 : streak >= 3 ? 1.25 : 1, "--flame-glow": streak >= 7 ? "10px" : streak >= 3 ? "6px" : "2px" } as CSSProperties}
+              aria-hidden="true"
+            >
+              <svg width="18" height="22" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+                <path d="M12 1c1 5-4 7-4 12a5 5 0 0 0 10 0c0-2-1-3.5-2-5 2.5 1.2 4.5 4 4.5 7.5A8.5 8.5 0 0 1 3.5 15C3.5 8 10 5.5 12 1z" fill="#f2994a" />
+                <path d="M12 12c.6 2.4-2 3.4-2 5.8a3.2 3.2 0 0 0 6.4 0c0-2.4-2.6-3.4-4.4-5.8z" fill="#ffd43b" />
+              </svg>
+            </span>
+            {streak > 0 ? t.cutiStreak(streak) : t.cutiStreakNone}
+          </p>
+        </div>
+      </div>
       <div className="mt-3 grid gap-2">
         {quests.map((quest) => {
           const done = doneToday.includes(quest.id);

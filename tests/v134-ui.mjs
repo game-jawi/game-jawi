@@ -7,7 +7,7 @@
 import { JSDOM } from "jsdom";
 import { readFileSync } from "fs";
 
-let html = readFileSync("/home/hatch/workspace/github-islamik/game-jawi/dist/game.html", "utf8");
+let html = readFileSync(new URL("../dist/game.html", import.meta.url), "utf8");
 const startTag = '<script type="module" crossorigin>';
 const si = html.indexOf(startTag);
 if (si >= 0) {
@@ -128,7 +128,7 @@ for (const width of [320, 360, 390]) {
 
   // Desktop grid kekal dalam DOM (disembunyi oleh CSS pada mobile sahaja)
   const desktopNav = document.querySelector(".gj-desktop-nav nav");
-  check(`${width}px: grid desktop kekal (15 butang)`, !!desktopNav && desktopNav.querySelectorAll("button").length === 15);
+  check(`${width}px: grid desktop kekal (16 butang)`, !!desktopNav && desktopNav.querySelectorAll("button").length === 16);
 
   // Top bar padat: cip kiraan + Keluar kekal
   check(`${width}px: top bar ada cip + Keluar`, !!document.querySelector(".gj-chip") && buttons().some((b) => b.textContent.trim() === "Keluar"));

@@ -7,8 +7,9 @@ import { CUTI_MISSIONS, missionById } from "./cuti-data";
 import { filledCount, isPageComplete, COLOUR_PAGES } from "./mewarna-data";
 import { SURAHS } from "./hafazan-data";
 import { UPKK_SUBJECTS } from "./upkk-data";
+import { loadMiniProgress, miniBelumSiap } from "./mini-data";
 
-export type BelumSiapKind = "misi" | "latihan" | "topik" | "simulasi" | "hafazan" | "mewarna" | "lukisan";
+export type BelumSiapKind = "misi" | "latihan" | "topik" | "simulasi" | "hafazan" | "mewarna" | "lukisan" | "mini";
 
 export interface BelumSiapItem {
   kind: BelumSiapKind;
@@ -29,6 +30,8 @@ export interface BelumSiapItem {
   topic?: string;
   surahId?: string;
   pageId?: string;
+  /** Permainan Mini yang separuh jalan (v1.4.0). */
+  miniGame?: "susun" | "teka";
 }
 
 function subjectName(id: string): string {
@@ -150,18 +153,32 @@ export function buildBelumSiap(progress: Progress): BelumSiapItem[] {
     });
   }
 
+  // 8) Permainan Mini yang dimulakan tetapi belum siap (Susun/Teka,
+  // v1.4.0) — kemajuan disimpan dalam gj-mini-v1, bukan Progress.
+  for (const m of miniBelumSiap(loadMiniProgress())) {
+    items.push({
+      kind: "mini",
+      key: `mini-${m.game}`,
+      label: m.game === "susun" ? "Susun Ayat Jawi" : "Teka Perkataan",
+      pct: m.pct,
+      date: m.date,
+      miniGame: m.game,
+    });
+  }
+
   return items;
 }
 
 /** Baris ringkasan WhatsApp: "Belum siap: Misi Minggu 2 Hari 3 (60%), Hafazan Al-Fil (ayat 3/5)". */
 export function belumSiapSummaryLine(items: BelumSiapItem[]): string | null {
   if (items.length === 0) return null;
-  const priority: BelumSiapKind[] = ["misi", "hafazan", "simulasi", "latihan", "topik", "mewarna", "lukisan"];
+  const priority: BelumSiapKind[] = ["misi", "hafazan", "simulasi", "latihan", "topik", "mini", "mewarna", "lukisan"];
   const ordered = [...items].sort((a, b) => priority.indexOf(a.kind) - priority.indexOf(b.kind));
   const parts = ordered.slice(0, 3).map((it) => {
     if (it.kind === "misi") return `Misi Minggu ${it.week} Hari ${it.day} (${it.pct}%)`;
     if (it.kind === "hafazan") return `Hafazan ${it.label} (ayat ${it.ayat}/${it.ayatTotal})`;
     if (it.kind === "simulasi") return `Simulasi ${it.label} (${it.pct}%)`;
+    if (it.kind === "mini") return `Permainan Mini ${it.label} (${it.pct}%)`;
     return `${it.label} (${it.pct}%)`;
   });
   return `Belum siap: ${parts.join(", ")}`;

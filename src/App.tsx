@@ -34,6 +34,9 @@ import { LatihView, HafazanView, AmaliView, TajwidView, LaporanView } from "./up
 import { CutiView, DailyQuestCard } from "./cuti-views";
 import { SeniView } from "./mewarna-views";
 import { ChatView } from "./chat-views";
+import { MiniHubView } from "./mini-views";
+import type { MiniGameId } from "./mini-data";
+import { MascotOverlay } from "./mascot";
 import { checkText } from "./filter-data";
 
 // Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
@@ -373,6 +376,14 @@ function NavIcon({ id }: { id: string }) {
         <svg {...common}>
           <path d="M5 8h14l-1.2 12H6.2L5 8z" />
           <path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" />
+        </svg>
+      );
+    case "mini":
+      return (
+        <svg {...common}>
+          <rect x="3" y="7" width="10" height="13" rx="2" />
+          <rect x="11" y="3" width="10" height="13" rx="2" fill="#fff" />
+          <path d="M16 6.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none" />
         </svg>
       );
     default:
@@ -1309,7 +1320,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus";
+type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus" | "mini";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1328,6 +1339,7 @@ export function App() {
   const [simResume, setSimResume] = useState(false);
   const [hafazanJump, setHafazanJump] = useState<string | undefined>(undefined);
   const [seniJump, setSeniJump] = useState<{ tab: "mewarna" | "lukis"; pageId?: string } | null>(null);
+  const [miniJump, setMiniJump] = useState<MiniGameId | null>(null);
   const [playing, setPlaying] = useState<Playing>(null);
   const [result, setResult] = useState<ResultState>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -1354,11 +1366,32 @@ export function App() {
     if (!savedToken || stateQuery.isSuccess || stateQuery.isError) setBooted(true);
   }, [stateQuery.data, stateQuery.isError, stateQuery.isSuccess, savedToken, session]);
 
-  // Pautan dalam dari laman utama: game.html#cuti / #seni / #ai
+  // Pautan dalam dari laman utama: game.html#cuti / #seni / #ai dan
+  // Permainan Mini: #mini, #mini-padan, #mini-susun, #mini-teka, #mini-kira.
+  // Hash yang sama tidak digunakan semula supaya navigasi manual pemain
+  // tidak dilompatkan kembali apabila sesi disimpan.
+  const appliedHashRef = useRef<string | null>(null);
   useEffect(() => {
     if (!session) return;
-    const hash = window.location.hash.replace("#", "");
-    if (hash === "cuti" || hash === "seni" || hash === "ai") setView(hash);
+    const applyHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === appliedHashRef.current) return;
+      appliedHashRef.current = hash;
+      if (hash === "cuti" || hash === "seni" || hash === "ai") setView(hash);
+      else if (hash === "mini") {
+        setMiniJump(null);
+        setView("mini");
+      } else if (hash.startsWith("mini-")) {
+        const game = hash.slice("mini-".length);
+        if (game === "padan" || game === "susun" || game === "teka" || game === "kira") {
+          setMiniJump(game);
+          setView("mini");
+        }
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
   }, [session]);
 
   // Sheet "Lagi" (mobile): Escape menutup, latar tidak boleh diskrol.
@@ -1377,6 +1410,7 @@ export function App() {
   }, [moreOpen]);
 
   const goView = (v: View) => {
+    if (v === "mini") setMiniJump(null);
     setView(v);
     setMoreOpen(false);
   };
@@ -1689,10 +1723,11 @@ export function App() {
             ["kedai", t.navKedai],
             ["huruf", t.navHuruf],
             ["silibus", t.navSilibus],
+            ["mini", t.navMini],
           ] as [View, string][]).map(([v, label]) => (
             <button
               key={v}
-              onClick={() => setView(v)}
+              onClick={() => { if (v === "mini") setMiniJump(null); setView(v); }}
               aria-pressed={view === v}
               className={`font-display rounded-xl px-2 py-2 text-sm font-bold ${view === v ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--dim)] border border-[var(--border)]"}`}
             >
@@ -1776,12 +1811,18 @@ export function App() {
               setSeniJump({ tab, pageId });
               setView("seni");
             }}
+            onJumpMini={(game) => {
+              setMiniJump(game);
+              setView("mini");
+            }}
           />
         )}
         {view === "kedai" && <ShopView progress={progress} persist={persist} lang={lang} />}
         {view === "huruf" && <HurufView lang={lang} />}
         {view === "silibus" && <SilibusView lang={lang} />}
+        {view === "mini" && <MiniHubView progress={progress} persist={persist} lang={lang} initialGame={miniJump} />}
       </main>
+      <MascotOverlay lang={lang} />
 
       {/* ── Navigasi mobile (≤640px): tab bar bawah + sheet "Lagi" ──
           Disembunyikan sepenuhnya pada desktop/tablet oleh CSS. */}
@@ -1811,8 +1852,8 @@ export function App() {
           onClick={() => setMoreOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
-          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai"] as View[]).includes(view)}
-          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
+          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini"] as View[]).includes(view)}
+          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
         >
           <span className="gj-tab-icon"><NavIcon id="more" /></span>
           <span className="gj-tab-label-full">{t.navMore}</span>
@@ -1849,6 +1890,7 @@ export function App() {
                 ["tajwid", t.navTajwid],
                 ["huruf", t.navHuruf],
                 ["silibus", t.navSilibus],
+                ["mini", t.navMini],
               ] as [View, string][]).map(([v, label]) => (
                 <button
                   key={v}
