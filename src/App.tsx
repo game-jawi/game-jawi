@@ -29,6 +29,8 @@ if (typeof window !== "undefined") {
   else window.setTimeout(warm, 2500);
 }
 import { isSoundMuted, setSoundMuted, sfxCoin, sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
+import { markBismillahShown, shouldShowBismillah } from "./zikir";
+import { BismillahCard } from "./zikir-ui";
 import { STR, LANGS, type Lang } from "./i18n";
 import {
 EXAM_EXTRA,
@@ -1497,6 +1499,19 @@ export function App() {
 
   const intro = showIntro ? <IntroSplash onDone={() => setShowIntro(false)} /> : null;
 
+  // Bismillah masa baru main (v1.7.1): sekali setiap sesi, selepas intro.
+  const [showBismillah, setShowBismillah] = useState<boolean>(() => shouldShowBismillah());
+  const bismillahCard =
+    showBismillah && !showIntro ? (
+      <BismillahCard
+        lang={session?.progress.lang ?? "ms"}
+        onDone={() => {
+          markBismillahShown();
+          setShowBismillah(false);
+        }}
+      />
+    ) : null;
+
   if (!booted || (savedToken && !session && stateQuery.isPending)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]">
@@ -1922,6 +1937,7 @@ export function App() {
       {view !== "dunia" && (
         <PrayerAskCard progress={progress} persist={persist} lang={lang} blocked={simActive || playing !== null || result !== null} />
       )}
+      {view !== "dunia" && bismillahCard}
 
       {/* ── Navigasi mobile (≤640px): tab bar bawah + sheet "Lagi" ──
           Disembunyikan sepenuhnya pada desktop/tablet oleh CSS. */}

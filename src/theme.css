@@ -197,6 +197,17 @@
   animation: pop-in 0.18s ease-out;
 }
 
+/* Cip zikir terapung (v1.7.1): timbul lembut, naik sedikit, kemudian pudar. */
+@keyframes zikir-chip {
+  0% { transform: translateY(10px) scale(0.9); opacity: 0; }
+  12% { transform: translateY(0) scale(1); opacity: 1; }
+  78% { transform: translateY(-6px) scale(1); opacity: 1; }
+  100% { transform: translateY(-14px) scale(0.97); opacity: 0; }
+}
+.zikir-chip {
+  animation: zikir-chip 1.7s ease-out forwards;
+}
+
 /* Quiz reward — "Royale Kingdoms"-style celebration (user requests: replace
    the confetti + Dinar rain, which they found unexciting, with the big
    match-3 reward moment — but the hero pieces must be Dinar coins, the

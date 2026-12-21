@@ -673,6 +673,14 @@ export interface Dict {
   solatCityLabel: string;
   solatParentNote: string;
   solatTimesTitle: string;
+  bismillahMeaning: string;
+  bismillahContinue: string;
+  bismillahTapHint: string;
+  zikirSettingLabel: string;
+  zikirVoiceLabel: string;
+  zikirVoiceBoy: string;
+  zikirVoiceGirl: string;
+  zikirVoiceAdult: string;
 }
 
 const ms: Dict = {
@@ -1344,6 +1352,14 @@ const ms: Dict = {
   solatCityLabel: "Bandar (waktu solat)",
   solatParentNote: "Rekod ini untuk ibu bapa memantau amalan solat anak. Tiada hukuman — hanya galakan lembut.",
   solatTimesTitle: "Waktu Solat Hari Ini",
+  bismillahMeaning: "Dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani.",
+  bismillahContinue: "Mula Bermain",
+  bismillahTapHint: "Sentuh di mana-mana untuk teruskan",
+  zikirSettingLabel: "Suara zikir (Bismillah & zikir masa dapat point)",
+  zikirVoiceLabel: "Suara zikir",
+  zikirVoiceBoy: "Kanak-kanak lelaki",
+  zikirVoiceGirl: "Kanak-kanak perempuan",
+  zikirVoiceAdult: "Dewasa",
 };
 
 const en: Dict = {
@@ -2013,6 +2029,14 @@ const en: Dict = {
   solatCityLabel: "City (prayer times)",
   solatParentNote: "This record helps parents follow their child's prayer practice. No punishment — only gentle encouragement.",
   solatTimesTitle: "Today's Prayer Times",
+  bismillahMeaning: "In the name of Allah, the Most Gracious, the Most Merciful.",
+  bismillahContinue: "Start Playing",
+  bismillahTapHint: "Tap anywhere to continue",
+  zikirSettingLabel: "Zikir voice (Bismillah & zikir when earning points)",
+  zikirVoiceLabel: "Zikir voice",
+  zikirVoiceBoy: "Young boy",
+  zikirVoiceGirl: "Young girl",
+  zikirVoiceAdult: "Adult",
 };
 
 const jw: Dict = {
@@ -2681,6 +2705,14 @@ const jw: Dict = {
   solatCityLabel: "بندر (وقتو صلاة)",
   solatParentNote: "ريکود اين اونتوق ايبو باڤ ممنتاو عملن صلاة انق. تيادا هوکومن — هاڽ ݢلاقن لمبوت.",
   solatTimesTitle: "وقتو صلاة هاري اين",
+  bismillahMeaning: "دڠن نام الله يڠ مها ڤموره لاݢي مها مڠاسيهاني.",
+  bismillahContinue: "مولا برماءين",
+  bismillahTapHint: "سنتوه د مانا-مانا اونتوق تروسکن",
+  zikirSettingLabel: "سوارا ذکر (بسم الله دان ذکر ماسا داڤت ڤوءين)",
+  zikirVoiceLabel: "سوارا ذکر",
+  zikirVoiceBoy: "کانق-کانق للاکي",
+  zikirVoiceGirl: "کانق-کانق ڤرمڤوان",
+  zikirVoiceAdult: "ديواسا",
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };

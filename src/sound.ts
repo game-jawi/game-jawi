@@ -326,6 +326,35 @@ export function sfxWrongSoft(): void {
   tone(ac, 349, 0.15, 0.4, { type: "sine", vol: 0.055, attack: 0.03 });
 }
 
+// ── v1.7.1 additions (Dunia Jawi movement + gate) ───────────────────────────
+
+/** Jump: a soft upward sweep, like a little spring. */
+export function sfxJump(): void {
+  const ac = ready();
+  if (!ac) return;
+  tone(ac, 330, 0, 0.18, { type: "sine", vol: 0.07, attack: 0.01, slideTo: 660 });
+}
+
+/** Landing safely: a gentle low thud with a soft rim tap. */
+export function sfxLand(): void {
+  const ac = ready();
+  if (!ac) return;
+  drum(ac, 0, false);
+  tone(ac, 262, 0.02, 0.14, { type: "sine", vol: 0.05, attack: 0.01 });
+}
+
+/** Checkpoint gate opens: daf beat + rising hijaz chime + Dinar shimmer. */
+export function sfxGateOpen(): void {
+  const ac = ready();
+  if (!ac) return;
+  drum(ac, 0, false);
+  drum(ac, 0.16, true);
+  tone(ac, 587, 0.02, 0.3, { vol: 0.13 }); // D5
+  tone(ac, 784, 0.14, 0.34, { vol: 0.13 }); // G5
+  tone(ac, 1175, 0.26, 0.6, { type: "sine", vol: 0.1, attack: 0.03 }); // D6
+  clink(ac, 0.34, 2637);
+}
+
 // ── Ambient nasheed-style pad (OFF by default) ──────────────────────────────
 // A very quiet, slow-moving pad on a D-major pentatonic colour (the gentle
 // side of the hijaz family): three detuned sine voices crossfading between

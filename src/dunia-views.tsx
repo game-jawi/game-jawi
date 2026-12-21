@@ -48,7 +48,10 @@ import {
 } from "./dunia-data";
 import { dateKey } from "./solat-data";
 import { PrayerAskCard } from "./solat-ui";
-import { primeAudio, sfxCoin, sfxComplete, sfxCorrect, sfxPop, sfxTap, sfxWrongSoft } from "./sound";
+import { primeAudio, sfxCoin, sfxComplete, sfxCorrect, sfxGateOpen, sfxJump, sfxLand, sfxPop, sfxTap, sfxWrongSoft } from "./sound";
+import { fireZikir, onZikirSpoken, readZikirSettings, writeZikirSettings, type ZikirPhrase } from "./zikir";
+import { playLetterClip, preloadPhraseClips } from "./voice-clips";
+import { BismillahCard, ZikirChip } from "./zikir-ui";
 import { confettiBurst, haptic } from "./fx";
 import { emitMascot } from "./mascot";
 
@@ -86,19 +89,8 @@ function todayStr(): string {
   return dateKey(new Date());
 }
 
-function speakLetter(name: string, word: string): void {
-  try {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(`Huruf ${name}. Contoh perkataan: ${word}.`);
-    u.lang = "ms-MY";
-    u.rate = 0.88;
-    synth.speak(u);
-  } catch {
-    // sebutan tidak disokong — kad huruf masih menunjukkan nama + contoh
-  }
-}
+// Sebutan huruf: klip prajana (voice-clips.ts) — speechSynthesis dibuang
+// kerana bunyinya pelik dalam Chrome macOS dan tidak berfungsi dalam Safari.
 
 // ── Muzik latar lembut (instrumental hijaz, dijana WebAudio) ────────────────
 class DuniaMusic {
@@ -798,6 +790,9 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
   const [webglOk, setWebglOk] = useState(true);
   const [overlay, setOverlay] = useState<Overlay>({ kind: "none" });
   const [quiz, setQuiz] = useState<QuizState | null>(null);
+  const [showBismillah, setShowBismillah] = useState(true);
+  const [zikirChip, setZikirChip] = useState<{ phrase: ZikirPhrase; key: number } | null>(null);
+  const [zikirSettings, setZikirSettings] = useState(() => readZikirSettings());
   const [toast, setToast] = useState<{ text: string; key: number } | null>(null);
   const [prompt, setPrompt] = useState<{ kind: "station"; subject: UpkkSubjectId } | { kind: "npc"; npc: Npc } | null>(null);
   const [npcLine, setNpcLine] = useState(0);
@@ -826,6 +821,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
   const sessionStartRef = useRef<number>(0);
   const minutesAccRef = useRef(0);
   const speedRef = useRef(0);
+  const airTimeRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
 
   const dunia = progress.dunia;
@@ -839,22 +835,41 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
     toastTimerRef.current = window.setTimeout(() => setToast(null), 3600);
   };
 
+  // Cip zikir terapung: muncul apabila frasa zikir bersuara (v1.7.1).
+  useEffect(() => onZikirSpoken((phrase) => setZikirChip({ phrase, key: Date.now() })), []);
+
+  const updateZikirSettings = (next: { enabled: boolean }) => {
+    setZikirSettings(next);
+    writeZikirSettings(next);
+  };
+
+  // Pra-muat klip Bismillah/zikir supaya sebutan serta-merta.
+  useEffect(() => {
+    preloadPhraseClips();
+  }, []);
+
   // Komit perubahan Dunia + semak ganjaran misi automatik.
   const commitDunia = (mutate: (d: DuniaProgress) => DuniaProgress, coinsDelta = 0, extra?: Partial<Progress>) => {
     const p = progressRef.current;
     let d = mutate(p.dunia);
     let coins = p.coins + coinsDelta;
+    let missionDone = false;
     // Misi berantai: beri ganjaran sebaik sahaja syarat dipenuhi.
     for (;;) {
       const q = activeQuest(d);
       if (!q || !questComplete(d, q)) break;
       coins += q.reward;
+      missionDone = true;
       d = { ...d, questsDone: [...d.questsDone, q.id], questIndex: d.questIndex + 1 };
       showToast(t.duniaQuestComplete(q.title[lang], q.reward));
       sfxComplete();
       haptic("win");
       emitMascot("celebrating");
     }
+    // Zikir ikut konteks: misi selesai → Alhamdulillah; point/Dinar →
+    // pusingan Subhanallah/Alhamdulillah/Allahuakbar (v1.7.1).
+    if (missionDone) fireZikir("mission");
+    else if (coinsDelta > 0) fireZikir("point");
     const next: Progress = { ...p, ...extra, coins, dunia: d };
     progressRef.current = next;
     persist(next);
@@ -958,7 +973,8 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
     const gate = worldRef.current?.gateMeshes.get(checkpoint);
     if (gate) gate.visible = false;
     showToast(t.duniaGateOpen);
-    sfxComplete();
+    sfxGateOpen();
+    fireZikir("gate");
     haptic("win");
     setQuiz(null);
     setOverlay({ kind: "none" });
@@ -1011,6 +1027,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
     if (correct) {
       sfxCorrect();
       haptic("correct");
+      if (quiz.gateCheckpoint === undefined) fireZikir("point");
     } else {
       sfxWrongSoft();
       haptic("wrong");
@@ -1120,7 +1137,24 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
           }
         }
         const prevCheckpoint = pl.checkpoint;
+        const wasGrounded = pl.grounded;
         const next = stepPlayer(pl, { mx: wx, mz: wz, jump, run }, dt, elapsed, extra);
+        // Bunyi + zikir ikut gerakan: lompat → Allahuakbar, mendarat
+        // selamat (terapung ≥0.4s) → Alhamdulillah (v1.7.1).
+        if (wasGrounded && !next.grounded && next.vy > 0) {
+          sfxJump();
+          fireZikir("jump");
+          airTimeRef.current = 0;
+        }
+        if (!next.grounded) {
+          airTimeRef.current += dt;
+        } else {
+          if (!wasGrounded && airTimeRef.current >= 0.4) {
+            sfxLand();
+            fireZikir("land");
+          }
+          airTimeRef.current = 0;
+        }
         // Checkpoint hanya disimpan selepas gate soalannya dibuka.
         if (next.checkpoint > prevCheckpoint && !dNow.gates.includes(next.checkpoint)) {
           next.checkpoint = prevCheckpoint;
@@ -1154,6 +1188,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
               commitDunia((d) => ({ ...d, obbyDone: true }));
               showToast(t.duniaObbyDone);
               sfxComplete();
+              fireZikir("mission");
               haptic("win");
               emitMascot("celebrating");
               confettiBurst(containerRef.current);
@@ -1432,6 +1467,15 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
                 />
               </label>
               <label className="flex min-h-[44px] items-center justify-between gap-2 text-sm font-semibold">
+                <span>{t.zikirSettingLabel}</span>
+                <input
+                  type="checkbox"
+                  checked={zikirSettings.enabled}
+                  onChange={(e) => updateZikirSettings({ ...zikirSettings, enabled: e.target.checked })}
+                  className="h-6 w-6 accent-[var(--accent)]"
+                />
+              </label>
+              <label className="flex min-h-[44px] items-center justify-between gap-2 text-sm font-semibold">
                 <span>{t.solatReminderLabel}</span>
                 <input
                   type="checkbox"
@@ -1447,6 +1491,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
         </div>
         {renderOverlays()}
         <PrayerAskCard progress={progress} persist={persist} lang={lang} blocked={overlay.kind !== "none"} />
+        {showBismillah && <BismillahCard lang={lang} onDone={() => setShowBismillah(false)} />}
       </div>
     );
   }
@@ -1558,7 +1603,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => speakLetter(huruf.nama, example?.word ?? huruf.nama)}
+                onClick={() => playLetterClip(idx)}
                 className="font-display min-h-[52px] rounded-full bg-sky-500 px-3 py-2 font-bold text-white shadow"
               >
                 🔊 {t.duniaLetterListen}
@@ -1872,6 +1917,8 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
 
       {renderOverlays()}
       <PrayerAskCard progress={progress} persist={persist} lang={lang} blocked={overlay.kind !== "none"} />
+      <ZikirChip phrase={zikirChip} lang={lang} />
+      {showBismillah && <BismillahCard lang={lang} onDone={() => setShowBismillah(false)} />}
     </div>
   );
 }

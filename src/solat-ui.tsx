@@ -23,6 +23,7 @@ import {
   type SolatAnswer,
 } from "./solat-data";
 import { sfxComplete, sfxTap } from "./sound";
+import { fireZikir, readZikirSettings } from "./zikir";
 import { confettiBurst, haptic } from "./fx";
 import { emitMascot } from "./mascot";
 import avatarCelebrating from "./assets/upkk-ai-celebrating.webp";
@@ -74,6 +75,7 @@ export function PrayerAskCard({
     if (ans === "dah") {
       setPhase("praise");
       sfxComplete();
+      fireZikir("solat");
       haptic("win");
       confettiBurst(cardRef.current);
       emitMascot("celebrating", t.solatPraise(names[prayer]));
@@ -111,6 +113,11 @@ export function PrayerAskCard({
               <>
                 <p className="font-display text-lg font-bold">{t.solatPraise(names[prayer])}</p>
                 <p className="mt-1 text-sm font-semibold text-[var(--accent-dark)]">{t.solatStar(progress.solat.stars)}</p>
+                {readZikirSettings().enabled && (
+                  <p className="mt-1 text-sm font-bold text-[var(--accent-dark)]">
+                    <span dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ</span> · Alhamdulillah
+                  </p>
+                )}
               </>
             ) : phase === "encourage" ? (
               <>
