@@ -797,5 +797,19 @@ summary{min-height:44px;display:flex;align-items:center}
   if('requestIdleCallback' in window) requestIdleCallback(startFetch, {timeout: 3000}); else setTimeout(startFetch, 800);
 })();
 </script>
+<script>
+/* Affiliate ref capture: ?ref=CODE persists 30 days (last-touch) and rides
+   every my.upkk.cloud register/buy CTA. Click beacon -> /api/track. */
+(function(){try{
+  var KEY='upkk_ref',TTL=30*864e5,now=Date.now(),code='';
+  var q=new URLSearchParams(location.search).get('ref')||'';
+  q=q.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(/^[A-Z0-9]{4,16}$/.test(q)){code=q;localStorage.setItem(KEY,JSON.stringify({c:code,e:now+TTL}));
+    fetch('https://my.upkk.cloud/api/track?ref='+code+'&from='+encodeURIComponent(location.pathname),{mode:'no-cors',keepalive:true}).catch(function(){});}
+  if(!code){var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.e>now&&/^[A-Z0-9]{4,16}$/.test(s.c))code=s.c;else localStorage.removeItem(KEY);}
+  if(code){document.querySelectorAll('a[href*="my.upkk.cloud/?r=register"],a[href*="my.upkk.cloud/?r=buy"]').forEach(function(a){
+    if(a.href.indexOf('ref=')===-1)a.href+=(a.href.indexOf('?')>-1?'&':'?')+'ref='+code;});}
+}catch(e){}})();
+</script>
 </body>
 </html>
