@@ -1,0 +1,979 @@
+{
+ "quran": {
+  "code": "01",
+  "en": [
+   {
+    "h": "Memorisation facts",
+    "points": [
+     "Al-Fatihah is called Ummul Kitab and is read in every rak'ah.",
+     "Al-Ikhlas has 4 verses; Al-Kawthar has 3 and is the shortest surah.",
+     "Al-Fil tells of Abraha's elephant army; Al-Asr warns against loss except through faith, good deeds, truth and patience."
+    ]
+   },
+   {
+    "h": "Tajwid essentials",
+    "points": [
+     "Izhar: clear noon before ء ه ع ح غ خ. Idgham Bighunnah: with nasal sound before ي ن م و. Bilaghunnah: without, before ل ر. Iqlab: noon becomes a soft meem before ب. Ikhfa: hidden noon with nasal sound.",
+     "Mad Asli is 2 counts. Qalqalah letters are قطب جد."
+    ]
+   },
+   {
+    "h": "Etiquette",
+    "points": [
+     "Make wudhu, sit properly, begin with ta'awwudh and basmalah.",
+     "Hold and store the mushaf respectfully in a clean, high place.",
+     "Listen quietly when the Quran is recited (Surah Al-A'raf, verse 204)."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Al-Quran UPKK: hafazan surah lazim, tajwid asas dan adab membaca al-Quran. Ulang baca 5 minit sebelum latih tubi.",
+  "introEn": "Quick Quran revision notes for UPKK: memorisation surahs, basic tajwid and etiquette of reading the Quran.",
+  "label": "Al-Quran",
+  "labelEn": "Quran",
+  "sections": [
+   {
+    "h": "Hafazan surah lazim — fakta mesti ingat",
+    "points": [
+     "Surah Al-Fatihah digelar Ummul Kitab dan dibaca pada setiap rakaat solat.",
+     "Surah Al-Ikhlas: 4 ayat — menegaskan Allah Maha Esa.",
+     "Surah Al-Kawthar: 3 ayat — surah terpendek dalam al-Quran.",
+     "Surah Al-Fil menceritakan tentera bergajah Abrahah yang digagalkan Allah.",
+     "Surah An-Nasr bermula dengan ayat tentang pertolongan Allah dan kemenangan.",
+     "Surah Al-Asr: manusia dalam kerugian kecuali yang beriman, beramal soleh dan berpesan dengan kebenaran serta kesabaran.",
+     "Surah Al-Qadr: Lailatul Qadar lebih baik daripada seribu bulan (ayat 3).",
+     "Surah Al-Ma'un mengingatkan tentang orang yang lalai dalam solat dan enggan menolong orang miskin."
+    ]
+   },
+   {
+    "h": "Tajwid — hukum nun sakinah & tanwin",
+    "points": [
+     "Izhar Halqi: nun dibaca jelas apabila bertemu ء ه ع ح غ خ.",
+     "Idgham Bighunnah: nun dimasukkan dengan dengung apabila bertemu ي ن م و.",
+     "Idgham Bilaghunnah: nun dimasukkan tanpa dengung apabila bertemu ل dan ر.",
+     "Iqlab: bunyi nun ditukar menjadi mim samar apabila bertemu ب.",
+     "Ikhfa Hakiki: bunyi nun disamarkan dengan dengung apabila bertemu 15 huruf ikhfa."
+    ]
+   },
+   {
+    "h": "Tajwid — mad, qalqalah & mim sakinah",
+    "points": [
+     "Mad Asli (Tabii) dibaca 2 harakat.",
+     "Mad Wajib Muttasil: mad dan hamzah dalam satu perkataan — dibaca 4 atau 5 harakat.",
+     "Mad Jaiz Munfasil: mad dan hamzah dalam dua perkataan — dibaca 2, 4 atau 5 harakat.",
+     "Huruf Qalqalah ada lima: قطب جد — dibaca lantun apabila berbaris mati.",
+     "Mim sakinah bertemu ب: Ikhfa Syafawi. Bertemu م: Idgham Mimi. Selain itu: Izhar Syafawi."
+    ]
+   },
+   {
+    "h": "Adab membaca al-Quran",
+    "points": [
+     "Berwuduk, duduk tertib, baca taawuz dan basmalah sebelum membaca.",
+     "Pegang mushaf dengan tangan kanan dan hormat; simpan di tempat tinggi dan bersih.",
+     "Apabila ayat dibacakan, dengar dengan diam dan penuh perhatian (Surah Al-A'raf, ayat 204)."
+    ]
+   }
+  ],
+  "slug": "nota-al-quran",
+  "table": {
+   "head": [
+    "Hukum",
+    "Huruf",
+    "Cara baca"
+   ],
+   "rows": [
+    [
+     "Izhar Halqi",
+     "ء ه ع ح غ خ",
+     "Jelas tanpa dengung"
+    ],
+    [
+     "Idgham Bighunnah",
+     "ي ن م و",
+     "Masuk dengan dengung"
+    ],
+    [
+     "Idgham Bilaghunnah",
+     "ل ر",
+     "Masuk tanpa dengung"
+    ],
+    [
+     "Iqlab",
+     "ب",
+     "Tukar jadi mim samar"
+    ],
+    [
+     "Ikhfa Hakiki",
+     "15 huruf ikhfa",
+     "Samar dengan dengung"
+    ]
+   ]
+  }
+ },
+ "aqidah": {
+  "code": "02",
+  "en": [
+   {
+    "h": "Pillars",
+    "points": [
+     "Six pillars of Iman: Allah, angels, books, messengers, the Last Day, divine decree.",
+     "Five pillars of Islam: shahadah, prayer, zakat, Ramadan fasting, Hajj for those able."
+    ]
+   },
+   {
+    "h": "Allah's attributes",
+    "points": [
+     "Wujud (exists), Qidam (eternal without beginning), Baqa (everlasting), Wahdaniyah (One), Qudrat (Power), Iradat (Will), Ilmu (Knowledge), Hayat (Life), Sama' (Hearing), Basar (Sight), Kalam (Speech)."
+    ]
+   },
+   {
+    "h": "Angels & messengers",
+    "points": [
+     "Jibril: revelation. Mikail: provision. Israfil: the trumpet. Izrail: taking souls. Munkar & Nakir: questioning in the grave. Raqib & Atid: recording deeds.",
+     "Messengers are truthful, trustworthy, convey the message and are wise. The five Ulul Azmi: Nuh, Ibrahim, Musa, Isa and Muhammad (peace be upon them)."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Akidah UPKK: rukun iman, rukun Islam, sifat wajib Allah, malaikat dan rasul. Fakta padat untuk ulang kaji 5 minit.",
+  "introEn": "Quick Aqidah revision notes: the pillars of faith and Islam, Allah's obligatory attributes, angels and messengers.",
+  "label": "Akidah",
+  "labelEn": "Creed (Aqidah)",
+  "sections": [
+   {
+    "h": "Rukun Iman (6) & Rukun Islam (5)",
+    "points": [
+     "Rukun Iman: beriman kepada Allah, malaikat, kitab, rasul, hari kiamat, qada dan qadar.",
+     "Rukun Islam: syahadah, solat, zakat, puasa Ramadan, haji bagi yang mampu.",
+     "Syahadah: menyaksikan tiada Tuhan melainkan Allah dan Nabi Muhammad SAW pesuruh Allah.",
+     "Qada dan qadar: yakin ketentuan Allah, sambil terus berusaha dan berdoa."
+    ]
+   },
+   {
+    "h": "Sifat wajib Allah (Sifat 20)",
+    "points": [
+     "Wujud: Allah ada. Qidam: sedia ada, tiada permulaan. Baqa: kekal selama-lamanya.",
+     "Mukhalafatuhu lil Hawadith: Allah berbeza daripada makhluk.",
+     "Qiyamuhu Binafsihi: Allah berdiri dengan sendiri, tidak memerlukan sesiapa.",
+     "Wahdaniyah: Allah Maha Esa. Qudrat: Maha Berkuasa. Iradat: Maha Berkehendak.",
+     "Ilmu: Maha Mengetahui. Hayat: Maha Hidup. Sama': Maha Mendengar. Basar: Maha Melihat. Kalam: Maha Berfirman.",
+     "Sifat maknawiyah (7): Qadirun, Muridun, Alimun, Hayyun, Sami'un, Basirun, Mutakallimun."
+    ]
+   },
+   {
+    "h": "Malaikat & tugasnya",
+    "points": [
+     "Jibril: menyampaikan wahyu. Mikail: mengurus rezeki dan hujan.",
+     "Israfil: meniup sangkakala. Izrail: mencabut nyawa.",
+     "Munkar & Nakir: menyoal di alam kubur. Raqib & Atid: mencatat amalan.",
+     "Ridwan: penjaga syurga. Malik: penjaga neraka.",
+     "Malaikat diciptakan daripada cahaya (Riwayat Muslim)."
+    ]
+   },
+   {
+    "h": "Rasul & kitab",
+    "points": [
+     "Sifat wajib rasul: Siddiq (benar), Amanah (jujur), Tabligh (menyampaikan), Fatanah (bijaksana).",
+     "Rasul Ulul Azmi (5): Nuh, Ibrahim, Musa, Isa dan Muhammad SAW.",
+     "Nabi pertama: Adam AS. Rasul pertama: Nuh AS.",
+     "Kitab: Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Quran (Muhammad SAW) — kitab terakhir."
+    ]
+   }
+  ],
+  "slug": "nota-aqidah",
+  "table": {
+   "head": [
+    "Malaikat",
+    "Tugas"
+   ],
+   "rows": [
+    [
+     "Jibril",
+     "Menyampaikan wahyu"
+    ],
+    [
+     "Mikail",
+     "Rezeki & hujan"
+    ],
+    [
+     "Israfil",
+     "Meniup sangkakala"
+    ],
+    [
+     "Izrail",
+     "Mencabut nyawa"
+    ],
+    [
+     "Munkar & Nakir",
+     "Menyoal di alam kubur"
+    ],
+    [
+     "Raqib & Atid",
+     "Mencatat amalan"
+    ],
+    [
+     "Ridwan / Malik",
+     "Penjaga syurga / neraka"
+    ]
+   ]
+  }
+ },
+ "sirah": {
+  "code": "03",
+  "en": [
+   {
+    "h": "Birth & childhood",
+    "points": [
+     "Born 12 Rabi' al-Awwal in the Year of the Elephant, in Makkah.",
+     "Father Abdullah died before his birth; mother Aminah; wet-nurse Halimah as-Sa'diyah.",
+     "Cared for by his grandfather Abdul Muttalib, then his uncle Abu Talib. Known as Al-Amin, the trustworthy."
+    ]
+   },
+   {
+    "h": "Prophethood",
+    "points": [
+     "Married Khadijah at 25. First revelation at Cave Hira at 40: Surah Al-Alaq verses 1–5.",
+     "Khadijah was the first believer. The Year of Sorrow: Khadijah and Abu Talib passed away. Isra and Mi'raj: five daily prayers prescribed."
+    ]
+   },
+   {
+    "h": "Hijrah & Madinah",
+    "points": [
+     "Hijrah in 1H (622 CE) with Abu Bakar; three nights in Cave Thawr; Masjid Quba founded.",
+     "In Madinah: Masjid Nabawi built, Muhajirun and Ansar made brothers, Charter of Madinah."
+    ]
+   },
+   {
+    "h": "Battles & final years",
+    "points": [
+     "Badr 2H (313 Muslims victorious), Uhud 3H, Khandaq 5H (Salman's trench), Hudaybiyah 6H, Conquest of Makkah 8H.",
+     "Farewell Hajj 10H; the Prophet passed away in Madinah in 11H aged 63."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Sirah UPKK: garis masa hidup Nabi Muhammad SAW dari kelahiran hingga kewafatan, dengan tarikh dan peristiwa penting.",
+  "introEn": "Quick Sirah revision notes: the life of Prophet Muhammad (peace be upon him) from birth to his passing, with key dates and events.",
+  "label": "Sirah",
+  "labelEn": "Prophetic Biography (Sirah)",
+  "sections": [
+   {
+    "h": "Kelahiran & zaman kanak-kanak",
+    "points": [
+     "Dilahirkan 12 Rabiulawal Tahun Gajah di Makkah.",
+     "Bapa: Abdullah bin Abdul Muttalib (wafat sebelum kelahiran). Ibu: Aminah binti Wahab.",
+     "Ibu susuan: Halimah as-Sa'diyah di Bani Saad.",
+     "Datuk Abdul Muttalib wafat ketika Nabi SAW berumur 8 tahun; kemudian dijaga Abu Talib.",
+     "Remaja: mengembara ke Syam berniaga bersama Abu Talib; digelar Al-Amin (yang amanah)."
+    ]
+   },
+   {
+    "h": "Kenabian & dakwah di Makkah",
+    "points": [
+     "Berkahwin dengan Khadijah binti Khuwailid pada umur 25 tahun.",
+     "Wahyu pertama di Gua Hira pada umur 40 tahun: Surah Al-Alaq ayat 1–5.",
+     "Orang pertama beriman: Khadijah. Dakwah bermula secara sembunyi-sembunyi.",
+     "Tahun Dukacita: wafat Khadijah dan Abu Talib. Kemudian peristiwa Taif dan Israk Mikraj (solat lima waktu difardukan)."
+    ]
+   },
+   {
+    "h": "Hijrah ke Madinah",
+    "points": [
+     "Hijrah pada 1 Hijrah (622 Masihi) bersama Abu Bakar as-Siddiq.",
+     "Ali bin Abi Talib tidur di tempat Nabi SAW pada malam hijrah dan memulangkan amanah.",
+     "Bersembunyi di Gua Thur tiga malam, kemudian tiba di Quba — Masjid Quba, masjid pertama dalam Islam.",
+     "Di Madinah: membina Masjid Nabawi, mempersaudarakan Muhajirin dan Ansar, Piagam Madinah."
+    ]
+   },
+   {
+    "h": "Peperangan & Fathu Makkah",
+    "points": [
+     "Perang Badar: 2 Hijrah, 313 tentera Islam menang.",
+     "Perang Uhud: 3 Hijrah — pasukan pemanah turun sebelum arahan; Hamzah syahid.",
+     "Perang Khandak: 5 Hijrah — strategi parit cadangan Salman al-Farisi.",
+     "Perjanjian Hudaibiyah: 6 Hijrah. Fathu Makkah: 8 Hijrah, kemaafan umum."
+    ]
+   },
+   {
+    "h": "Kewafatan",
+    "points": [
+     "Haji Wada pada 10 Hijrah — khutbah terakhir di Arafah.",
+     "Nabi SAW wafat di Madinah pada 11 Hijrah, umur 63 tahun.",
+     "Baginda dimakamkan di rumah Saidatina Aisyah RA, Madinah."
+    ]
+   }
+  ],
+  "slug": "nota-sirah",
+  "table": {
+   "head": [
+    "Tahun Hijrah",
+    "Peristiwa"
+   ],
+   "rows": [
+    [
+     "1H",
+     "Hijrah ke Madinah"
+    ],
+    [
+     "2H",
+     "Perang Badar"
+    ],
+    [
+     "3H",
+     "Perang Uhud"
+    ],
+    [
+     "5H",
+     "Perang Khandak"
+    ],
+    [
+     "6H",
+     "Perjanjian Hudaibiyah"
+    ],
+    [
+     "8H",
+     "Fathu Makkah"
+    ],
+    [
+     "10H",
+     "Haji Wada"
+    ],
+    [
+     "11H",
+     "Kewafatan Nabi SAW"
+    ]
+   ]
+  }
+ },
+ "adab": {
+  "code": "04",
+  "en": [
+   {
+    "h": "Toward Allah",
+    "points": [
+     "Gratitude (Surah Ibrahim, verse 7), patience, sincerity, repentance and trust in Allah after effort."
+    ]
+   },
+   {
+    "h": "Toward parents & teachers",
+    "points": [
+     "Speak noble words to parents; never harshly (Surah Al-Isra, verse 23). Help at home and pray for them.",
+     "Greet teachers, listen attentively, raise your hand to ask, and pray for them."
+    ]
+   },
+   {
+    "h": "Toward friends & nature",
+    "points": [
+     "Smile — it is charity. Speak good or remain silent. Never mock others (Surah Al-Hujurat, verse 11).",
+     "Help one another in goodness (Surah Al-Ma'idah, verse 2). Keep rivers clean, plant trees, be kind to animals."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Adab UPKK: adab terhadap Allah, ibu bapa, guru, kawan dan alam — dengan dalil ringkas bersumber.",
+  "introEn": "Quick Adab revision notes: manners toward Allah, parents, teachers, friends and nature, with short sourced evidences.",
+  "label": "Adab & Akhlak",
+  "labelEn": "Manners & Character (Adab)",
+  "sections": [
+   {
+    "h": "Adab terhadap Allah",
+    "points": [
+     "Syukur: ucap alhamdulillah dan gunakan nikmat pada jalan kebaikan (Surah Ibrahim, ayat 7).",
+     "Sabar: tenang menghadapi ujian dan tidak putus asa.",
+     "Ikhlas: beramal kerana Allah semata-mata, bukan kerana pujian.",
+     "Taubat: menyesali kesalahan, berhenti, berazam tidak mengulanginya, mohon ampun.",
+     "Tawakal: berusaha bersungguh-sungguh kemudian berserah kepada Allah."
+    ]
+   },
+   {
+    "h": "Adab terhadap ibu bapa",
+    "points": [
+     "Berkata dengan perkataan yang mulia; jangan berkata kasar (Surah Al-Isra, ayat 23).",
+     "Sahut panggilan dengan sopan dan segera; dengar nasihat mereka.",
+     "Bantu kerja rumah, jaga mereka ketika sakit, doakan kesejahteraan mereka.",
+     "Redha Allah terletak pada redha ibu bapa (Riwayat Tirmizi)."
+    ]
+   },
+   {
+    "h": "Adab terhadap guru",
+    "points": [
+     "Beri salam dan senyum; berdiri dan duduk tertib apabila guru masuk kelas.",
+     "Dengar dengan perhatian, catat isi penting, angkat tangan sebelum bertanya.",
+     "Jangan meninggikan suara atau melawan kata guru; doakan guru."
+    ]
+   },
+   {
+    "h": "Adab terhadap kawan & jiran",
+    "points": [
+     "Beri salam, senyum — senyuman itu sedekah (Riwayat Tirmizi).",
+     "Berkata yang baik atau diam (Riwayat Bukhari & Muslim).",
+     "Jangan mengejek atau memanggil gelaran buruk (Surah Al-Hujurat, ayat 11).",
+     "Tolong-menolong dalam kebaikan dan takwa (Surah Al-Ma'idah, ayat 2)."
+    ]
+   },
+   {
+    "h": "Adab terhadap alam",
+    "points": [
+     "Buang sampah ke dalam tong; jangan kotorkan sungai dan tempat awam.",
+     "Tanam dan jaga pokok; jimat air; jangan membazir (Surah Al-A'raf, ayat 31).",
+     "Sayangi haiwan: beri makan dan jangan menyakitinya (Riwayat Bukhari & Muslim)."
+    ]
+   }
+  ],
+  "slug": "nota-adab",
+  "table": {
+   "head": [
+    "Akhlak",
+    "Maksud"
+   ],
+   "rows": [
+    [
+     "Sabar",
+     "Tenang menghadapi ujian"
+    ],
+    [
+     "Syukur",
+     "Berterima kasih atas nikmat Allah"
+    ],
+    [
+     "Ikhlas",
+     "Beramal kerana Allah semata-mata"
+    ],
+    [
+     "Amanah",
+     "Menjaga kepercayaan & barang orang"
+    ],
+    [
+     "Pemaaf",
+     "Memaafkan kesalahan orang lain"
+    ],
+    [
+     "Tawakal",
+     "Berusaha kemudian berserah kepada Allah"
+    ]
+   ]
+  }
+ },
+ "jawi": {
+  "code": "05",
+  "en": [
+   {
+    "h": "Letters",
+    "points": [
+     "Jawi is read right to left. Extra Malay letters: چ Ca, ڠ Nga, ڤ Pa, ݢ Ga, ۏ Va, ڽ Nya.",
+     "Vowel letters: alif, waw, ya. Letters that do not join to the next letter: ا د ذ ر ز و ۏ."
+    ]
+   },
+   {
+    "h": "Common spellings",
+    "points": [
+     "سکوله sekolah, بوکو buku, رومه rumah, ڬورو guru, کاون kawan, ڤاسر pasar.",
+     "Final k sound is written with qaf: امق emak. Reduplication uses ٢: بودق٢ budak-budak."
+    ]
+   },
+   {
+    "h": "Khat styles",
+    "points": [
+     "Riq'ah: quick daily writing. Naskh: clear, used for mushafs. Thuluth: large and decorative for mosques. Diwani: curved Ottoman court script. Kufi: angular and geometric."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Jawi dan Khat UPKK: huruf, ejaan lazim, baca-tulis dan jenis khat. Ulang baca sebelum kertas 05.",
+  "introEn": "Quick Jawi & Khat revision notes: letters, common spellings, reading-writing and calligraphy styles.",
+  "label": "Jawi dan Khat",
+  "labelEn": "Jawi & Calligraphy",
+  "sections": [
+   {
+    "h": "Huruf Jawi",
+    "points": [
+     "Tulisan Jawi dibaca dan ditulis dari kanan ke kiri.",
+     "Huruf tambahan Melayu (tiada dalam abjad Arab): چ Ca, ڠ Nga, ڤ Pa, ݢ Ga, ۏ Va, ڽ Nya.",
+     "Huruf saksi: alif (ا), wau (و), ya (ي).",
+     "Huruf yang tidak bersambung dengan huruf selepasnya: ا د ذ ر ز و ۏ."
+    ]
+   },
+   {
+    "h": "Ejaan lazim mesti ingat",
+    "points": [
+     "سکوله sekolah · بوکو buku · رومه rumah · مسجد masjid.",
+     "ايبو ibu · ايه ayah · ڬورو guru · کاون kawan · ڤاسر pasar.",
+     "ماکن makan · بودق budak · ايکن ikan · جالن jalan · ناسي nasi.",
+     "Bunyi k di akhir perkataan ditulis qaf: امق (emak), بودق (budak).",
+     "Kata ganda penuh ditulis dengan angka ٢: بودق٢ (budak-budak)."
+    ]
+   },
+   {
+    "h": "Baca & tulis Jawi",
+    "points": [
+     "Baca perkataan dengan bunyi huruf saksi: سوک suka, مات mata.",
+     "Ayat contoh: علي ممباچ بوکو — Ali membaca buku.",
+     "Latih menulis jawapan pendek dalam Jawi seperti kertas sebenar (Bahagian D)."
+    ]
+   },
+   {
+    "h": "Khat",
+    "points": [
+     "Riq'ah: ringkas dan pantas — tulisan harian dan catatan.",
+     "Naskh: jelas dan mudah dibaca — penyalinan mushaf al-Quran.",
+     "Thuluth: huruf besar berhias — kubah dan dinding masjid.",
+     "Diwani: melengkung dan bertindih — dokumen istana Uthmaniyah.",
+     "Kufi: bersegi dan geometri — antara khat tertua. Alat khat: qalam dan dakwat."
+    ]
+   }
+  ],
+  "slug": "nota-jawi-khat",
+  "table": {
+   "head": [
+    "Jawi",
+    "Rumi"
+   ],
+   "rows": [
+    [
+     "سکوله",
+     "sekolah"
+    ],
+    [
+     "بوکو",
+     "buku"
+    ],
+    [
+     "رومه",
+     "rumah"
+    ],
+    [
+     "ڬورو",
+     "guru"
+    ],
+    [
+     "کاون",
+     "kawan"
+    ],
+    [
+     "ڤاسر",
+     "pasar"
+    ],
+    [
+     "ماکن",
+     "makan"
+    ],
+    [
+     "بودق٢",
+     "budak-budak"
+    ]
+   ]
+  }
+ },
+ "arab": {
+  "code": "06",
+  "en": [
+   {
+    "h": "Body",
+    "points": [
+     "رأس head, عين eye, أنف nose, فم mouth, أذن ear, شعر hair, وجه face, قلب heart, يد hand, رجل foot."
+    ]
+   },
+   {
+    "h": "School & family",
+    "points": [
+     "مدرسة school, فصل class, معلم teacher, طالب student, كتاب book, قلم pen, حقيبة bag, مكتبة library.",
+     "أب father, أم mother, جد grandfather, جدة grandmother, أخ brother, أخت sister, ابن son, بنت daughter."
+    ]
+   },
+   {
+    "h": "Numbers & greetings",
+    "points": [
+     "1 واحد, 2 اثنان, 3 ثلاثة, 4 أربعة, 5 خمسة, 6 ستة, 7 سبعة, 8 ثمانية, 9 تسعة, 10 عشرة.",
+     "صباح الخير good morning, كيف حالك؟ how are you?, شكرا thank you."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Bahasa Arab UPKK: kosa kata anggota badan, sekolah, keluarga dan nombor — dengan sebutan Rumi.",
+  "introEn": "Quick Arabic revision notes: body, school and family vocabulary plus numbers, with transliteration.",
+  "label": "Bahasa Arab",
+  "labelEn": "Arabic",
+  "sections": [
+   {
+    "h": "Anggota badan",
+    "points": [
+     "رأس ra's kepala · عين 'ain mata · أنف anf hidung · فم fam mulut.",
+     "أذن udhun telinga · شعر sha'r rambut · وجه wajh muka · قلب qalb hati.",
+     "يد yad tangan · رجل rijl kaki · سن sinn gigi · لسان lisan lidah."
+    ]
+   },
+   {
+    "h": "Di sekolah",
+    "points": [
+     "مدرسة madrasah sekolah · فصل fasl kelas · معلم mu'allim guru · طالب talib murid.",
+     "كتاب kitab buku · قلم qalam pen · حقيبة haqibah beg · سبورة saburah papan hitam.",
+     "كرسي kursi kerusi · باب bab pintu · نافذة nafizah tingkap · مكتبة maktabah perpustakaan."
+    ]
+   },
+   {
+    "h": "Keluarga",
+    "points": [
+     "أب ab bapa · أم umm ibu · جد jadd datuk · جدة jaddah nenek.",
+     "أخ akh saudara lelaki · أخت ukht saudara perempuan.",
+     "ابن ibn anak lelaki · بنت bint anak perempuan.",
+     "عم 'amm bapa saudara (sebelah bapa) · خالة khalah emak saudara (sebelah ibu)."
+    ]
+   },
+   {
+    "h": "Nombor 1–20 & ucapan harian",
+    "points": [
+     "1 واحد · 2 اثنان · 3 ثلاثة · 4 أربعة · 5 خمسة.",
+     "6 ستة · 7 سبعة · 8 ثمانية · 9 تسعة · 10 عشرة · 20 عشرون.",
+     "صباح الخير selamat pagi · مساء الخير selamat petang.",
+     "كيف حالك؟ apa khabar? · أنا بخير saya sihat · شكرا terima kasih."
+    ]
+   }
+  ],
+  "slug": "nota-bahasa-arab",
+  "table": {
+   "head": [
+    "Arab",
+    "Sebutan",
+    "Maksud"
+   ],
+   "rows": [
+    [
+     "رأس",
+     "ra's",
+     "kepala"
+    ],
+    [
+     "عين",
+     "'ain",
+     "mata"
+    ],
+    [
+     "كتاب",
+     "kitab",
+     "buku"
+    ],
+    [
+     "مدرسة",
+     "madrasah",
+     "sekolah"
+    ],
+    [
+     "أم",
+     "umm",
+     "ibu"
+    ],
+    [
+     "خمسة",
+     "khamsah",
+     "lima"
+    ],
+    [
+     "عشرة",
+     "'asharah",
+     "sepuluh"
+    ]
+   ]
+  }
+ },
+ "ibadah": {
+  "code": "07",
+  "en": [
+   {
+    "h": "Wudhu & prayer",
+    "points": [
+     "Wudhu pillars: intention, face, arms to elbows, wipe part of head, feet to ankles, in order.",
+     "Five daily prayers: Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4 rak'ahs. Congregational prayer is 27 degrees better (Bukhari & Muslim)."
+    ]
+   },
+   {
+    "h": "Fasting",
+    "points": [
+     "Ramadan fast from dawn to sunset. Suhoor is recommended; break fast promptly. The ill may break and make up days (Surah Al-Baqarah, verse 184)."
+    ]
+   },
+   {
+    "h": "Zakat & Hajj",
+    "points": [
+     "Zakat on wealth: 2.5% at nisab after one year. Gold nisab: 85g. Eight categories of recipients. Zakat al-fitr before Eid prayer.",
+     "Hajj in Dhul-Hijjah; wuquf at Arafah on 9 Dhul-Hijjah; tawaf 7 rounds; sa'i between Safa and Marwah 7 times; stoning at Mina."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Ibadah UPKK: wudhu, solat, puasa, zakat dan haji — fakta dan nombor penting untuk peperiksaan.",
+  "introEn": "Quick Ibadah revision notes: wudhu, prayer, fasting, zakat and Hajj — key facts and numbers.",
+  "label": "Ibadah",
+  "labelEn": "Worship (Ibadah)",
+  "sections": [
+   {
+    "h": "Wudhu",
+    "points": [
+     "Rukun wudhu (6): niat, basuh muka, basuh tangan hingga siku, sapu sebahagian kepala, basuh kaki hingga buku lali, tertib.",
+     "Sunat: membaca basmalah, membasuh tiga kali, doa selepas wudhu.",
+     "Batal wudhu: keluar sesuatu dari qubul/dubur, hilang akal, menyentuh kemaluan dengan tapak tangan.",
+     "Air untuk wudhu: air mutlak yang suci dan menyucikan."
+    ]
+   },
+   {
+    "h": "Solat",
+    "points": [
+     "Solat fardu 5 waktu: Subuh 2, Zuhur 4, Asar 4, Maghrib 3, Isyak 4 rakaat.",
+     "Syarat wajib solat: Islam, baligh, berakal.",
+     "Syarat sah solat: suci daripada hadas, masuk waktu, menghadap kiblat, menutup aurat.",
+     "Solat berjemaah lebih utama 27 darjat daripada solat bersendirian (Riwayat Bukhari & Muslim)."
+    ]
+   },
+   {
+    "h": "Puasa",
+    "points": [
+     "Puasa wajib: bulan Ramadan, dari terbit fajar hingga terbenam matahari.",
+     "Batal puasa: makan/minum dengan sengaja, muntah dengan sengaja, haid/nifas.",
+     "Sunat: sahur, menyegerakan berbuka dengan kurma atau air, berdoa ketika berbuka.",
+     "Orang sakit yang tidak mampu: berbuka dan qada pada hari lain (Surah Al-Baqarah, ayat 184).",
+     "Lailatul Qadar: sepuluh malam terakhir Ramadan, lebih baik daripada seribu bulan (Surah Al-Qadr, ayat 3)."
+    ]
+   },
+   {
+    "h": "Zakat",
+    "points": [
+     "Kadar zakat harta: 2.5% apabila cukup nisab dan haul (setahun).",
+     "Nisab emas: 85 gram. Asnaf penerima zakat: 8 golongan.",
+     "Zakat fitrah: dikeluarkan pada Ramadan sebelum solat Aidilfitri."
+    ]
+   },
+   {
+    "h": "Haji",
+    "points": [
+     "Haji pada bulan Zulhijjah. Wukuf di Arafah: 9 Zulhijjah — rukun paling utama.",
+     "Rukun haji: niat ihram, wukuf, tawaf, saie, bercukur/bergunting, tertib.",
+     "Tawaf: mengelilingi Kaabah 7 kali. Saie: antara Safa dan Marwah 7 kali.",
+     "Melontar jamrah di Mina. Ihram lelaki: dua helai kain putih tidak berjahit."
+    ]
+   }
+  ],
+  "slug": "nota-ibadah",
+  "table": {
+   "head": [
+    "Solat",
+    "Rakaat"
+   ],
+   "rows": [
+    [
+     "Subuh",
+     "2"
+    ],
+    [
+     "Zuhur",
+     "4"
+    ],
+    [
+     "Asar",
+     "4"
+    ],
+    [
+     "Maghrib",
+     "3"
+    ],
+    [
+     "Isyak",
+     "4"
+    ]
+   ]
+  }
+ },
+ "pchi": {
+  "code": "08",
+  "en": [
+   {
+    "h": "Daily manners",
+    "points": [
+     "Wake with the waking dua; read Ayat al-Kursi before sleep.",
+     "Eat: wash hands, say Bismillah, eat with the right hand. Toilet: enter left foot with dua, exit right foot."
+    ]
+   },
+   {
+    "h": "Congregation, fasting, mosque",
+    "points": [
+     "Congregational prayer: 27 degrees (Bukhari & Muslim). Follow the imam; keep rows straight.",
+     "Zakat al-fitr before Eid prayer. Enter the mosque with the right foot and pray two rak'ahs of tahiyyat al-masjid.",
+     "Cleanliness is part of faith (Muslim). Help one another in goodness (Surah Al-Ma'idah, verse 2)."
+    ]
+   }
+  ],
+  "intro": "Nota pantas PCHI UPKK: adab harian, solat berjemaah, puasa dan zakat fitrah, adab masjid, kebersihan dan tolong-menolong.",
+  "introEn": "Quick PCHI revision notes: daily manners, congregational prayer, fasting and zakat fitrah, mosque etiquette, cleanliness and helping others.",
+  "label": "Penghayatan Cara Hidup Islam (PCHI)",
+  "labelEn": "Islamic Way of Life (PCHI)",
+  "sections": [
+   {
+    "h": "Adab harian",
+    "points": [
+     "Bangun tidur: baca doa bangun tidur. Sebelum tidur: baca Ayat Kursi.",
+     "Makan: cuci tangan, baca Bismillah dan doa makan, makan dengan tangan kanan, doa selepas makan.",
+     "Masuk tandas: kaki kiri dan doa. Keluar tandas: kaki kanan.",
+     "Bertemu orang: beri salam dan senyum."
+    ]
+   },
+   {
+    "h": "Solat berjemaah",
+    "points": [
+     "Pahala 27 darjat berbanding solat bersendirian (Riwayat Bukhari & Muslim).",
+     "Makmum mengikut imam, tidak mendahului pergerakan imam.",
+     "Saf lurus dan rapat. Azan oleh bilal; iqamat tanda solat akan bermula.",
+     "Jawab azan dengan mengikut lafaz bilal."
+    ]
+   },
+   {
+    "h": "Puasa & zakat fitrah",
+    "points": [
+     "Puasa Ramadan wajib bagi yang baligh, berakal dan mampu.",
+     "Sahur sunat dan ada keberkatan; berbuka disegerakan apabila Maghrib.",
+     "Zakat fitrah: segantang makanan asasi (atau nilai wang), sebelum solat Aidilfitri.",
+     "Sedekah: memberi dengan ikhlas; memberi makan orang berbuka berpahala besar."
+    ]
+   },
+   {
+    "h": "Adab masjid & kebersihan",
+    "points": [
+     "Masuk masjid kaki kanan + doa; solat tahiyatul masjid dua rakaat; keluar kaki kiri.",
+     "Jaga kebersihan dan ketenangan; jangan ganggu orang solat; matikan telefon.",
+     "Kebersihan sebahagian daripada iman (Riwayat Muslim).",
+     "Istinjak dan cuci tangan selepas tandas; gosok gigi; pakaian bersih."
+    ]
+   },
+   {
+    "h": "Tolong-menolong",
+    "points": [
+     "Tolong-menolong dalam kebaikan dan takwa (Surah Al-Ma'idah, ayat 2).",
+     "Bantu kawan yang jatuh, orang tua membawa barang, ibu bapa di rumah.",
+     "Gotong-royong membersihkan kawasan sekolah dan surau."
+    ]
+   }
+  ],
+  "slug": "nota-pchi",
+  "table": {
+   "head": [
+    "Perbuatan",
+    "Adab"
+   ],
+   "rows": [
+    [
+     "Masuk tandas",
+     "Kaki kiri + doa"
+    ],
+    [
+     "Keluar tandas",
+     "Kaki kanan"
+    ],
+    [
+     "Masuk masjid",
+     "Kaki kanan + doa + tahiyatul masjid"
+    ],
+    [
+     "Keluar masjid",
+     "Kaki kiri + doa"
+    ],
+    [
+     "Sebelum makan",
+     "Cuci tangan + Bismillah"
+    ],
+    [
+     "Bangun tidur",
+     "Doa bangun tidur"
+    ]
+   ]
+  }
+ },
+ "amali": {
+  "code": "09",
+  "en": [
+   {
+    "h": "Wudhu order",
+    "points": [
+     "Intention and basmalah, hands, rinse mouth and nose, wash face, arms to elbows, wipe head and ears, feet to ankles."
+    ]
+   },
+   {
+    "h": "13 pillars of prayer",
+    "points": [
+     "Intention, opening takbir, standing, Al-Fatihah, ruku', i'tidal, sujud, sitting between sujuds, final tashahhud sitting and recitation, salawat, salam, and order — each with calmness (tuma'ninah)."
+    ]
+   },
+   {
+    "h": "Recitations & invalidators",
+    "points": [
+     "Ruku': Subhana rabbiyal 'azim. Sujud: Subhana rabbiyal a'la. I'tidal: Sami'allahu liman hamidah.",
+     "Invalidators: deliberate speech, laughing aloud, losing wudhu, eating/drinking, turning the chest from qiblah, omitting a pillar."
+    ]
+   }
+  ],
+  "intro": "Nota pantas Amali Solat UPKK: tertib wudhu, rukun solat 13, bacaan setiap rukun dan perkara membatalkan solat — untuk komponen amali.",
+  "introEn": "Quick Practical Prayer revision notes: wudhu order, the 13 pillars of prayer, recitations and invalidators.",
+  "label": "Amali Solat & Wudhu",
+  "labelEn": "Practical Prayer & Ablution",
+  "sections": [
+   {
+    "h": "Tertib wudhu",
+    "points": [
+     "Niat dan basmalah → basuh tangan, berkumur, basuh hidung.",
+     "Basuh muka (rata seluruh muka) → basuh tangan hingga siku.",
+     "Sapu sebahagian kepala dan basuh telinga → basuh kaki hingga buku lali.",
+     "Sunat membasuh tiga kali; sekali yang rata sudah memenuhi rukun.",
+     "Selepas wudhu: baca doa yang mengandungi kalimah syahadah (Riwayat Muslim)."
+    ]
+   },
+   {
+    "h": "Rukun solat 13",
+    "points": [
+     "1 Niat · 2 Takbiratulihram · 3 Berdiri bagi yang mampu · 4 Baca Al-Fatihah.",
+     "5 Rukuk · 6 Iktidal · 7 Sujud · 8 Duduk antara dua sujud.",
+     "9 Duduk tahiyat akhir · 10 Baca tahiyat akhir · 11 Selawat ke atas Nabi SAW.",
+     "12 Salam · 13 Tertib. Tuma'ninah (tenang seketika) wajib pada setiap rukun."
+    ]
+   },
+   {
+    "h": "Bacaan dalam solat",
+    "points": [
+     "Rukuk: Subhana rabbiyal 'azim. Iktidal: Sami'allahu liman hamidah, Rabbana lakal hamd.",
+     "Sujud: Subhana rabbiyal a'la. Duduk antara dua sujud: Rabbighfirli warhamni.",
+     "Al-Fatihah wajib pada setiap rakaat. Salam: Assalamualaikum warahmatullah."
+    ]
+   },
+   {
+    "h": "Perkara membatalkan solat",
+    "points": [
+     "Bercakap dengan sengaja selain bacaan solat; ketawa terbahak-bahak.",
+     "Wudhu terbatal (cth. keluar angin); makan atau minum.",
+     "Memusingkan dada dari kiblat; terbuka aurat; meninggalkan rukun dengan sengaja.",
+     "Bergerak tiga kali berturut-turut dengan gerakan besar."
+    ]
+   }
+  ],
+  "slug": "nota-amali-solat",
+  "table": {
+   "head": [
+    "Rukun",
+    "Bacaan"
+   ],
+   "rows": [
+    [
+     "Takbiratulihram",
+     "Allahu Akbar"
+    ],
+    [
+     "Rukuk",
+     "Subhana rabbiyal 'azim"
+    ],
+    [
+     "Iktidal",
+     "Sami'allahu liman hamidah"
+    ],
+    [
+     "Sujud",
+     "Subhana rabbiyal a'la"
+    ],
+    [
+     "Duduk antara dua sujud",
+     "Rabbighfirli warhamni"
+    ],
+    [
+     "Salam",
+     "Assalamualaikum warahmatullah"
+    ]
+   ]
+  }
+ }
+}

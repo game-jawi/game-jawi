@@ -1,6 +1,6 @@
 // Program Cuti Sekolah UPKK (Game Jawi v1.3.0) — laluan berpandu
 // 4 minggu, 5 misi sehari (~15 minit), disusun daripada bank sedia ada:
-// Latih Tubi UPKK (324 soalan), Hafazan, Amali Solat, Tajwid, Akhlak
+// Latih Tubi UPKK (684 soalan), Hafazan, Amali Solat, Tajwid, Akhlak
 // Terpuji dan Tiru Tulisan Jawi. Tiada kandungan baharu direka di sini;
 // misi hanya menyusun semula bank mengikut topik.
 //

@@ -1,0 +1,1117 @@
+# Senarai Semakan Penasihat — Bank Soalan 2 (v1.5.0)
+
+Dijana 2026-12-21. 360 soalan baharu (40 setiap subjek × 9 subjek).
+Status semua soalan di bawah: **belum disemak penasihat** sehingga ditanda [x]
+oleh ustaz/ustazah penasihat. Soalan yang ditanda perlu dibetulkan mesti
+dibawa keluar atau dibetulkan sebelum musim peperiksaan.
+
+Cara semak: baca soalan + jawapan + penerangan. Tandakan [x] jika tepat.
+Jika ada kesilapan fakta/ejaan Jawi/dalil, tulis nota pada baris soalan itu.
+
+## Al-Quran (40 soalan)
+
+- [ ] **quran-x1** [hafazan/mcq] Berapakah bilangan ayat Surah Al-Qadr?
+  - Jawapan: 5 ayat
+  - Penerangan: Surah Al-Qadr mempunyai 5 ayat dan menceritakan tentang malam Lailatul Qadar.
+- [ ] **quran-x2** [hafazan/mcq] Malam Lailatul Qadar yang diceritakan dalam Surah Al-Qadr adalah lebih baik daripada…
+  - Jawapan: seribu bulan
+  - Penerangan: Allah menyatakan Lailatul Qadar itu lebih baik daripada seribu bulan. (Surah Al-Qadr, ayat 3)
+- [ ] **quran-x3** [hafazan/mcq] Surah Al-Humazah memberi amaran kepada orang yang suka…
+  - Jawapan: mengumpat dan mencela orang lain
+  - Penerangan: Al-Humazah bermaksud pengumpat; surah ini memberi amaran kepada orang yang mengumpat, mencela dan mengumpul harta tanpa beramal.
+- [ ] **quran-x4** [hafazan/fill] Surah Al-Ma'un mempunyai ____ ayat.
+  - Jawapan: 7
+  - Penerangan: Surah Al-Ma'un mempunyai 7 ayat dan mengajar kita supaya tidak mengherdik anak yatim serta suka menolong orang miskin.
+- [ ] **quran-x5** [hafazan/mcq] Surah Quraysh menceritakan nikmat Allah kepada kaum Quraisy yang dapat berniaga dengan selamat pada musim…
+  - Jawapan: sejuk dan panas
+  - Penerangan: Kaum Quraisy diberi nikmat perjalanan perniagaan pada musim sejuk dan musim panas dengan aman.
+- [ ] **quran-x6** [hafazan/mcq] Berapakah bilangan ayat Surah Al-Kafirun?
+  - Jawapan: 6 ayat
+  - Penerangan: Surah Al-Kafirun mempunyai 6 ayat dan menegaskan kita tidak menyembah apa yang disembah oleh orang kafir.
+- [ ] **quran-x7** [hafazan/mcq] Surah Al-Masad menceritakan tentang seorang lelaki yang menentang Nabi Muhammad SAW, iaitu…
+  - Jawapan: Abu Lahab
+  - Penerangan: Surah Al-Masad menceritakan Abu Lahab dan isterinya yang menentang Nabi SAW; harta dan usaha mereka tidak dapat menyelamatkan mereka.
+- [ ] **quran-x8** [hafazan/mcq] Perkataan Al-Falaq dalam Surah Al-Falaq bermaksud…
+  - Jawapan: waktu subuh
+  - Penerangan: Al-Falaq bermaksud waktu subuh; kita memohon perlindungan Allah, Tuhan yang menguasai waktu subuh.
+- [ ] **quran-x9** [hafazan/fill] Surah Al-Fatihah mempunyai ____ ayat.
+  - Jawapan: 7
+  - Penerangan: Surah Al-Fatihah mempunyai 7 ayat dan dibaca pada setiap rakaat solat.
+- [ ] **quran-x10** [hafazan/mcq] Berapakah bilangan ayat Surah An-Nas?
+  - Jawapan: 6 ayat
+  - Penerangan: Surah An-Nas mempunyai 6 ayat; kita memohon perlindungan Allah daripada bisikan syaitan.
+- [ ] **quran-x11** [hafazan/mcq] Surah Al-Kawthar menceritakan nikmat yang banyak yang Allah kurniakan kepada Nabi Muhammad SAW, termasuk…
+  - Jawapan: sebatang sungai di syurga
+  - Penerangan: Al-Kawthar ialah nikmat yang banyak, termasuk sebatang sungai di syurga yang dikurniakan Allah kepada Nabi SAW.
+- [ ] **quran-x12** [hafazan/order] Susun ayat-ayat Surah Al-Asr mengikut urutan yang betul:
+  - Jawapan: وَالْعَصْرِ → إِنَّ الْإِنسَانَ لَفِي خُسْرٍ → إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ
+  - Penerangan: Surah Al-Asr bermula dengan sumpah demi masa, kemudian menyatakan manusia dalam kerugian kecuali yang beriman, beramal soleh dan berpesan dengan kebenaran serta kesabaran.
+- [ ] **quran-x13** [hafazan/order] Susun ayat-ayat Surah Al-Kawthar mengikut urutan yang betul:
+  - Jawapan: إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ → فَصَلِّ لِرَبِّكَ وَانْحَرْ → إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ
+  - Penerangan: Surah Al-Kawthar: Allah memberi nikmat yang banyak, maka dirikanlah solat dan berkorbanlah kerana Allah, dan orang yang membenci Nabi SAW itulah yang terputus daripada kebaikan.
+- [ ] **quran-x14** [hafazan/match] Padankan nama surah berikut dengan maksudnya yang betul:
+  - Jawapan: Al-Qadr — malam kemuliaan
+  - Penerangan: Al-Qadr bermaksud malam kemuliaan, iaitu malam Lailatul Qadar yang penuh keberkatan.
+- [ ] **quran-x15** [tajwid/mcq] Nun sakinah atau tanwin bertemu huruf Lam (ل) atau Ra (ر) hukumnya…
+  - Jawapan: Idgham Bilaghunnah
+  - Penerangan: Idgham Bilaghunnah berlaku apabila nun sakinah atau tanwin bertemu Lam atau Ra; bunyi nun dimasukkan ke dalam huruf berikutnya.
+- [ ] **quran-x16** [tajwid/mcq] Hukum Idgham Bilaghunnah dibaca dengan cara…
+  - Jawapan: bunyi nun dimasukkan ke dalam huruf berikutnya tanpa dengung
+  - Penerangan: Bilaghunnah bermaksud tanpa dengung; bunyi nun terus dimasukkan ke dalam Lam atau Ra tanpa dengungan.
+- [ ] **quran-x17** [tajwid/fill] Nun sakinah bertemu huruf hamzah (ء) dibaca dengan ____, iaitu jelas tanpa dengung.
+  - Jawapan: jelas
+  - Penerangan: Nun sakinah bertemu hamzah ialah Izhar; bunyi nun dibaca jelas dari kerongkong tanpa dengung.
+- [ ] **quran-x18** [tajwid/mcq] Mad Jaiz Munfasil berlaku apabila mad bertemu hamzah…
+  - Jawapan: dalam dua perkataan yang berlainan
+  - Penerangan: Mad Jaiz Munfasil ialah mad berada di akhir perkataan dan hamzah di awal perkataan berikutnya.
+- [ ] **quran-x19** [tajwid/mcq] Mad Jaiz Munfasil boleh dibaca sepanjang…
+  - Jawapan: dua, empat atau lima harakat
+  - Penerangan: Mad Jaiz Munfasil dibaca dua, empat atau lima harakat; kita hendaklah konsisten dengan satu kadar dalam bacaan.
+- [ ] **quran-x20** [tajwid/mcq] Mad Arid Lissukun berlaku apabila kita berhenti (waqaf) pada…
+  - Jawapan: huruf terakhir perkataan selepas huruf mad
+  - Penerangan: Mad Arid Lissukun ialah huruf mad sebelum huruf terakhir yang disukunkan kerana berhenti; dibaca dua, empat atau enam harakat.
+- [ ] **quran-x21** [tajwid/mcq] Mim sakinah bertemu huruf selain Ba (ب) dan Mim (م) hukumnya…
+  - Jawapan: Izhar Syafawi
+  - Penerangan: Izhar Syafawi ialah mim sakinah dibaca jelas apabila bertemu huruf selain Ba dan Mim.
+- [ ] **quran-x22** [tajwid/fill] Mim sakinah bertemu huruf ____ hukumnya Idgham Mimi, dibaca dengan dengung.
+  - Jawapan: Mim
+  - Penerangan: Idgham Mimi berlaku apabila mim sakinah bertemu Mim; kedua-duanya dimasukkan dan dibaca dengan dengung.
+- [ ] **quran-x23** [tajwid/mcq] Qalqalah Sughra berlaku apabila huruf qalqalah berada…
+  - Jawapan: di tengah perkataan dan lantunannya ringan
+  - Penerangan: Qalqalah Sughra ialah lantunan ringan apabila huruf qalqalah berada di tengah perkataan atau di akhir perkataan tanpa berhenti.
+- [ ] **quran-x24** [tajwid/mcq] Qalqalah Kubra berlaku apabila huruf qalqalah berada…
+  - Jawapan: di akhir perkataan dan kita berhenti padanya, lantunannya kuat
+  - Penerangan: Qalqalah Kubra ialah lantunan yang kuat apabila huruf qalqalah di akhir perkataan dan kita berhenti padanya.
+- [ ] **quran-x25** [tajwid/mcq] Huruf Ra (ر) yang berbaris atas atau berbaris depan dibaca secara…
+  - Jawapan: tebal (tafkhim)
+  - Penerangan: Ra berbaris atas atau depan dibaca tebal (tafkhim), manakala Ra berbaris bawah dibaca nipis (tarqiq).
+- [ ] **quran-x26** [tajwid/mcq] Lam pada lafaz Allah dibaca tebal (tafkhim) apabila huruf sebelum Lam Jalalah berbaris…
+  - Jawapan: atas (fathah) atau depan (dammah)
+  - Penerangan: Lam Jalalah dibaca tebal selepas fathah atau dammah, dan dibaca nipis selepas kasrah.
+- [ ] **quran-x27** [tajwid/match] Padankan hukum tajwid dengan contoh keadaannya yang betul:
+  - Jawapan: Idgham Bilaghunnah — nun sakinah bertemu Lam
+  - Penerangan: Nun sakinah bertemu Lam ialah Idgham Bilaghunnah, dibaca tanpa dengung.
+- [ ] **quran-x28** [tajwid/match] Padankan hukum mad dengan kadar bacaannya yang betul:
+  - Jawapan: Mad Arid Lissukun — dua, empat atau enam harakat
+  - Penerangan: Mad Arid Lissukun boleh dibaca dua, empat atau enam harakat ketika berhenti.
+- [ ] **quran-x29** [adab-quran/mcq] Membaca al-Quran secara tartil bermaksud membaca dengan…
+  - Jawapan: perlahan-lahan, jelas dan mengikut hukum tajwid
+  - Penerangan: Allah menyuruh kita membaca al-Quran dengan tartil, iaitu perlahan, jelas dan bertajwid. (Surah Al-Muzzammil, ayat 4)
+- [ ] **quran-x30** [adab-quran/mcq] Tempat yang tidak sesuai untuk membaca al-Quran ialah…
+  - Jawapan: di dalam tandas
+  - Penerangan: Al-Quran ialah kalam Allah yang mulia, maka ia tidak dibaca di tempat kotor seperti tandas.
+- [ ] **quran-x31** [adab-quran/fill] Semasa membaca al-Quran, mushaf diletakkan di atas ____ supaya kedudukannya terjaga dan mudah dibaca.
+  - Jawapan: rehal
+  - Penerangan: Rehal ialah tempat meletakkan mushaf semasa membaca supaya mushaf terpelihara dan mudah dibaca.
+- [ ] **quran-x32** [adab-quran/mcq] Apabila menyusun buku, kita tidak sepatutnya…
+  - Jawapan: meletakkan buku lain di atas mushaf al-Quran
+  - Penerangan: Mushaf dimuliakan dengan meletakkannya paling atas dan tidak ditindih buku lain.
+- [ ] **quran-x33** [adab-quran/mcq] Amalan membaca al-Quran yang digalakkan ialah membaca…
+  - Jawapan: setiap hari walaupun sedikit
+  - Penerangan: Membaca al-Quran setiap hari walaupun sedikit ialah amalan yang berterusan dan disukai Allah.
+- [ ] **quran-x34** [adab-quran/mcq] Selain membaca, kita juga digalakkan untuk…
+  - Jawapan: memahami makna ayat dan mengamalkan ajarannya
+  - Penerangan: Al-Quran ialah panduan hidup; kita membaca, memahami maknanya dan mengamalkan ajarannya.
+- [ ] **quran-x35** [adab-quran/order] Susun adab selepas selesai membaca al-Quran mengikut tertib:
+  - Jawapan: Selesai membaca ayat terakhir → Tutup mushaf dengan hormat → Baca doa selepas membaca al-Quran → Letakkan mushaf di tempat yang tinggi dan bersih
+  - Penerangan: Selepas membaca, mushaf ditutup dengan hormat, dibaca doa, kemudian disimpan di tempat yang tinggi dan bersih.
+- [ ] **quran-x36** [adab-quran/order] Susun surah berikut daripada bilangan ayat yang paling sedikit kepada yang paling banyak:
+  - Jawapan: Surah Al-Kawthar (3 ayat) → Surah Quraysh (4 ayat) → Surah Al-Falaq (5 ayat) → Surah Al-Kafirun (6 ayat)
+  - Penerangan: Al-Kawthar 3 ayat, Quraysh 4 ayat, Al-Falaq 5 ayat dan Al-Kafirun 6 ayat.
+- [ ] **quran-x37** [adab-quran/match] Padankan keadaan berikut dengan adab yang betul semasa membaca al-Quran:
+  - Jawapan: Selesai membaca — tutup mushaf dan simpan di tempat tinggi
+  - Penerangan: Selepas membaca, mushaf ditutup dan disimpan di tempat yang tinggi sebagai tanda hormat.
+- [ ] **quran-x38** [adab-quran/mcq] Suara semasa membaca al-Quran hendaklah…
+  - Jawapan: sederhana dan tidak mengganggu orang yang sedang solat atau tidur
+  - Penerangan: Kita membaca dengan suara yang sederhana supaya tidak mengganggu orang lain yang beribadah atau berehat.
+- [ ] **quran-x39** [adab-quran/mcq] Apabila azan berkumandang semasa kita membaca al-Quran, adab yang baik ialah…
+  - Jawapan: berhenti seketika dan menjawab azan
+  - Penerangan: Apabila azan berkumandang, kita berhenti seketika dan menjawab azan sebagai tanda menghormati panggilan solat.
+- [ ] **quran-x40** [adab-quran/fill] Hafazan surah hendaklah disemak oleh guru supaya bacaan kita ____ dan betul tajwidnya.
+  - Jawapan: betul
+  - Penerangan: Guru menyemak hafazan supaya sebutan dan tajwid kita betul sebelum menghafaz ayat seterusnya.
+
+## Aqidah (40 soalan)
+
+- [ ] **aqidah-x1** [rukun-iman/mcq] Beriman kepada malaikat bermaksud kita yakin bahawa malaikat…
+  - Jawapan: sentiasa taat dan tidak pernah derhaka kepada Allah
+  - Penerangan: Malaikat sentiasa taat melaksanakan perintah Allah dan tidak pernah derhaka.
+- [ ] **aqidah-x2** [rukun-iman/mcq] Beriman kepada rasul bermaksud kita…
+  - Jawapan: mengikut dan mengamalkan ajaran yang dibawa oleh rasul
+  - Penerangan: Beriman kepada rasul bermaksud yakin dan mengikut ajaran yang mereka sampaikan daripada Allah.
+- [ ] **aqidah-x3** [rukun-iman/mcq] Beriman kepada Allah merangkumi keyakinan bahawa…
+  - Jawapan: Allah ialah Pencipta segala-galanya dan hanya Dia yang berhak disembah
+  - Penerangan: Kita yakin Allah mencipta dan mentadbir alam, dan hanya Allah yang berhak disembah.
+- [ ] **aqidah-x4** [rukun-iman/fill] Bilangan rasul yang disebut nama mereka dalam al-Quran ialah ____ orang.
+  - Jawapan: 25
+  - Penerangan: Nama 25 orang rasul disebut dalam al-Quran, termasuk Nabi Adam, Nuh, Ibrahim, Musa, Isa dan Muhammad SAW.
+- [ ] **aqidah-x5** [rukun-iman/mcq] Iman seseorang boleh bertambah dan berkurang; iman bertambah dengan…
+  - Jawapan: ketaatan dan amal soleh
+  - Penerangan: Iman bertambah dengan ketaatan dan amal soleh, dan berkurang dengan maksiat.
+- [ ] **aqidah-x6** [rukun-iman/match] Padankan Rukun Iman dengan maksudnya yang betul:
+  - Jawapan: Beriman kepada kitab — yakin Allah menurunkan kitab sebagai panduan hidup
+  - Penerangan: Beriman kepada kitab bermaksud yakin Allah menurunkan kitab kepada para rasul sebagai panduan hidup manusia.
+- [ ] **aqidah-x7** [rukun-iman/mcq] Qada bermaksud…
+  - Jawapan: ketentuan Allah yang telah ditetapkan sejak azali
+  - Penerangan: Qada ialah ketetapan Allah sejak azali, manakala qadar ialah ketentuan Allah yang berlaku ke atas makhluk-Nya.
+- [ ] **aqidah-x8** [rukun-iman/order] Susun nabi-nabi berikut mengikut urutan zaman mereka diutus:
+  - Jawapan: Nabi Adam AS → Nabi Nuh AS → Nabi Ibrahim AS → Nabi Musa AS → Nabi Isa AS → Nabi Muhammad SAW
+  - Penerangan: Nabi Adam ialah manusia dan nabi pertama, diikuti Nuh, Ibrahim, Musa, Isa, dan Nabi Muhammad SAW ialah nabi dan rasul terakhir.
+- [ ] **aqidah-x9** [rukun-iman/mcq] Beriman kepada kitab al-Quran bermaksud kita yakin bahawa al-Quran ialah…
+  - Jawapan: kitab terakhir yang terpelihara dan menjadi panduan hidup
+  - Penerangan: Al-Quran ialah kitab terakhir yang dipelihara Allah dan menjadi panduan hidup umat Islam hingga hari kiamat.
+- [ ] **aqidah-x10** [rukun-iman/fill] Rukun Iman yang keempat ialah beriman kepada ____.
+  - Jawapan: rasul
+  - Penerangan: Rukun Iman keempat ialah beriman kepada rasul-rasul Allah.
+- [ ] **aqidah-x11** [rukun-islam/mcq] Mengeluarkan zakat ialah Rukun Islam yang ke…
+  - Jawapan: tiga
+  - Penerangan: Zakat ialah Rukun Islam ketiga selepas syahadah dan solat.
+- [ ] **aqidah-x12** [rukun-islam/mcq] Berpuasa di bulan Ramadan ialah Rukun Islam yang ke…
+  - Jawapan: empat
+  - Penerangan: Puasa Ramadan ialah Rukun Islam keempat.
+- [ ] **aqidah-x13** [rukun-islam/mcq] Menunaikan haji ialah Rukun Islam yang ke…
+  - Jawapan: lima, bagi orang yang berkemampuan
+  - Penerangan: Haji ialah Rukun Islam kelima dan wajib bagi orang yang berkemampuan.
+- [ ] **aqidah-x14** [rukun-islam/fill] Solat ialah tiang ____; sesiapa yang mendirikan solat, dia menegakkan agamanya.
+  - Jawapan: agama
+  - Penerangan: Solat digelar tiang agama kerana ia asas kekuatan agama seseorang Muslim.
+- [ ] **aqidah-x15** [rukun-islam/mcq] Seseorang yang memeluk Islam mengucap dua kalimah syahadah dengan…
+  - Jawapan: keyakinan dalam hati dan lafaz di lidah
+  - Penerangan: Syahadah hendaklah diyakini dalam hati dan dilafazkan dengan lidah.
+- [ ] **aqidah-x16** [rukun-islam/match] Padankan Rukun Islam dengan kedudukannya yang betul:
+  - Jawapan: Puasa Ramadan — rukun yang keempat
+  - Penerangan: Puasa Ramadan ialah Rukun Islam keempat selepas syahadah, solat dan zakat.
+- [ ] **aqidah-x17** [rukun-islam/mcq] Ibadah haji wajib ditunaikan…
+  - Jawapan: sekali seumur hidup bagi orang yang berkemampuan
+  - Penerangan: Haji wajib sekali seumur hidup bagi Muslim yang berkemampuan dari segi harta, kesihatan dan keselamatan perjalanan.
+- [ ] **aqidah-x18** [rukun-islam/mcq] Rukun Islam seperti solat, zakat dan puasa membuktikan syahadah kita melalui…
+  - Jawapan: amalan dan ketaatan kepada Allah
+  - Penerangan: Syahadah dibuktikan dengan amalan: kita solat, berpuasa dan berzakat kerana Allah.
+- [ ] **aqidah-x19** [sifat-allah/mcq] Allah bersifat Qiyamuhu Binafsihi bermaksud Allah…
+  - Jawapan: berdiri sendiri dan tidak berhajat kepada sesiapa pun
+  - Penerangan: Qiyamuhu Binafsihi bermaksud Allah berdiri dengan sendiri-Nya dan tidak berhajat kepada makhluk.
+- [ ] **aqidah-x20** [sifat-allah/mcq] Sifat Wahdaniyah bermaksud Allah Maha Esa pada…
+  - Jawapan: zat, sifat dan perbuatan-Nya
+  - Penerangan: Wahdaniyah bermaksud Allah Maha Esa pada zat, sifat dan perbuatan; tiada sekutu bagi-Nya.
+- [ ] **aqidah-x21** [sifat-allah/mcq] Sifat maknawiyah Qadirun bermaksud Allah itu…
+  - Jawapan: Maha Berkuasa
+  - Penerangan: Qadirun ialah sifat maknawiyah yang bermaksud Allah Maha Berkuasa atas segala sesuatu.
+- [ ] **aqidah-x22** [sifat-allah/fill] Sifat maknawiyah yang bermaksud Allah Maha Mengetahui ialah ____.
+  - Jawapan: Alimun
+  - Penerangan: Alimun bermaksud Allah Maha Mengetahui segala yang nyata dan tersembunyi.
+- [ ] **aqidah-x23** [sifat-allah/mcq] Sifat mustahil bagi Allah yang berlawanan dengan sifat Wujud ialah…
+  - Jawapan: Adam (tiada)
+  - Penerangan: Adam bermaksud tiada; mustahil Allah itu tiada kerana Allah bersifat Wujud (ada).
+- [ ] **aqidah-x24** [sifat-allah/mcq] Sifat mustahil Huduth bermaksud baru; ia berlawanan dengan sifat wajib…
+  - Jawapan: Qidam
+  - Penerangan: Qidam bermaksud Allah sedia ada tiada permulaan; mustahil Allah itu baru (huduth) seperti makhluk.
+- [ ] **aqidah-x25** [sifat-allah/mcq] Sifat mustahil Fana bermaksud binasa; ia berlawanan dengan sifat wajib…
+  - Jawapan: Baqa
+  - Penerangan: Baqa bermaksud Allah kekal selama-lamanya; mustahil Allah akan binasa.
+- [ ] **aqidah-x26** [sifat-allah/mcq] Sifat lemah (Ajzun) ialah sifat mustahil bagi Allah kerana Allah bersifat…
+  - Jawapan: Qudrat
+  - Penerangan: Allah bersifat Qudrat, iaitu Maha Berkuasa; mustahil Allah bersifat lemah.
+- [ ] **aqidah-x27** [sifat-allah/mcq] Sifat harus bagi Allah bermaksud Allah…
+  - Jawapan: boleh melakukan atau meninggalkan sesuatu perkara yang mungkin
+  - Penerangan: Sifat harus ialah Allah berkuasa melakukan atau meninggalkan perkara yang mungkin berlaku, mengikut kehendak-Nya.
+- [ ] **aqidah-x28** [sifat-allah/match] Padankan sifat maknawiyah dengan maksudnya yang betul:
+  - Jawapan: Hayyun — Allah Maha Hidup
+  - Penerangan: Hayyun bermaksud Allah Maha Hidup dan tidak akan mati selama-lamanya.
+- [ ] **aqidah-x29** [sifat-allah/order] Susun sifat wajib Allah berikut mengikut susunan yang dipelajari dalam Sifat 20:
+  - Jawapan: Wujud → Qidam → Baqa → Mukhalafatuhu lil Hawadith → Qiyamuhu Binafsihi → Wahdaniyah
+  - Penerangan: Susunan enam sifat pertama: Wujud, Qidam, Baqa, Mukhalafatuhu lil Hawadith, Qiyamuhu Binafsihi dan Wahdaniyah.
+- [ ] **aqidah-x30** [sifat-allah/order] Susun sifat ma'ani Allah mengikut susunan yang dipelajari:
+  - Jawapan: Qudrat → Iradat → Ilmu → Hayat → Sama' → Basar → Kalam
+  - Penerangan: Tujuh sifat ma'ani: Qudrat, Iradat, Ilmu, Hayat, Sama', Basar dan Kalam.
+- [ ] **aqidah-x31** [malaikat-rasul/mcq] Malaikat yang mencatat amalan baik manusia ialah Malaikat…
+  - Jawapan: Raqib
+  - Penerangan: Malaikat Raqib mencatat amalan baik manusia.
+- [ ] **aqidah-x32** [malaikat-rasul/mcq] Malaikat yang mencatat amalan buruk manusia ialah Malaikat…
+  - Jawapan: Atid
+  - Penerangan: Malaikat Atid mencatat amalan buruk manusia.
+- [ ] **aqidah-x33** [malaikat-rasul/mcq] Malaikat berbeza daripada manusia kerana malaikat…
+  - Jawapan: tidak makan, tidak minum dan sentiasa taat kepada Allah
+  - Penerangan: Malaikat tidak makan dan minum, tidak tidur, dan sentiasa taat melaksanakan perintah Allah.
+- [ ] **aqidah-x34** [malaikat-rasul/mcq] Perbezaan antara nabi dan rasul ialah rasul…
+  - Jawapan: diutus untuk menyampaikan wahyu kepada kaumnya yang ingkar
+  - Penerangan: Rasul diutus Allah untuk menyampaikan wahyu kepada kaumnya, manakala nabi menerima wahyu dan meneruskan syariat rasul sebelumnya.
+- [ ] **aqidah-x35** [malaikat-rasul/mcq] Kitab Suhuf diturunkan oleh Allah kepada Nabi…
+  - Jawapan: Ibrahim dan Musa
+  - Penerangan: Suhuf ialah lembaran-lembaran wahyu yang diturunkan kepada Nabi Ibrahim AS dan Nabi Musa AS.
+- [ ] **aqidah-x36** [malaikat-rasul/fill] Sifat wajib bagi rasul yang bermaksud jujur dan dipercayai ialah ____.
+  - Jawapan: Amanah
+  - Penerangan: Amanah bermaksud rasul itu jujur dan dipercayai dalam menyampaikan wahyu Allah.
+- [ ] **aqidah-x37** [malaikat-rasul/mcq] Sifat wajib bagi rasul yang bermaksud menyampaikan wahyu Allah kepada manusia ialah…
+  - Jawapan: Tabligh
+  - Penerangan: Tabligh bermaksud rasul menyampaikan segala wahyu Allah kepada umatnya tanpa menyembunyikan apa-apa.
+- [ ] **aqidah-x38** [malaikat-rasul/mcq] Sifat mustahil bagi rasul yang berlawanan dengan Siddiq (benar) ialah…
+  - Jawapan: Kizb (berdusta)
+  - Penerangan: Kizb bermaksud berdusta; mustahil rasul berdusta kerana rasul bersifat Siddiq (benar).
+- [ ] **aqidah-x39** [malaikat-rasul/match] Padankan malaikat pencatat amalan dengan tugasnya yang betul:
+  - Jawapan: Raqib — mencatat amalan baik manusia
+  - Penerangan: Malaikat Raqib mencatat amalan baik, manakala Malaikat Atid mencatat amalan buruk manusia.
+- [ ] **aqidah-x40** [malaikat-rasul/order] Susun rasul-rasul Ulul Azmi mengikut urutan zaman mereka diutus:
+  - Jawapan: Nabi Nuh AS → Nabi Ibrahim AS → Nabi Musa AS → Nabi Isa AS → Nabi Muhammad SAW
+  - Penerangan: Lima rasul Ulul Azmi mengikut zaman: Nuh, Ibrahim, Musa, Isa dan Muhammad SAW.
+
+## Ibadah (40 soalan)
+
+- [ ] **ibadah-x1** [wudhu/mcq] Yang manakah perkara sunat dalam wudhu?
+  - Jawapan: Membasuh kedua-dua tangan sebanyak tiga kali
+  - Penerangan: Membasuh anggota wudhu sebanyak tiga kali ialah sunat; membasuh sekali hingga sempurna ialah rukunnya.
+- [ ] **ibadah-x2** [wudhu/mcq] Doa selepas berwudhu memohon kepada Allah supaya kita menjadi orang yang…
+  - Jawapan: bertaubat dan menyucikan diri
+  - Penerangan: Doa selepas wudhu memohon supaya kita dijadikan orang yang bertaubat dan menyucikan diri.
+- [ ] **ibadah-x3** [wudhu/fill] Tayamum dilakukan menggunakan ____ yang bersih apabila tiada air.
+  - Jawapan: debu tanah
+  - Penerangan: Tayamum ialah menyapu muka dan tangan dengan debu tanah yang bersih sebagai ganti wudhu apabila tiada air.
+- [ ] **ibadah-x4** [wudhu/mcq] Tayamum dibenarkan apabila seseorang…
+  - Jawapan: tiada air atau sakit yang tidak boleh menggunakan air
+  - Penerangan: Tayamum dibenarkan apabila tiada air, atau sakit yang memudaratkan jika menggunakan air.
+- [ ] **ibadah-x5** [wudhu/order] Susun langkah tayamum mengikut tertib:
+  - Jawapan: Membaca basmalah → Berniat tayamum kerana Allah → Menyapu muka dengan debu tanah → Menyapu kedua-dua tangan hingga ke siku
+  - Penerangan: Tayamum dimulakan dengan basmalah dan niat, kemudian menyapu muka dan kedua-dua tangan hingga siku dengan tertib.
+- [ ] **ibadah-x6** [wudhu/mcq] Najis mughallazah ialah najis yang berat, iaitu najis daripada…
+  - Jawapan: anjing dan babi
+  - Penerangan: Najis mughallazah ialah najis anjing dan babi; ia disucikan dengan samak, iaitu tujuh basuhan dan salah satunya dengan air tanah.
+- [ ] **ibadah-x7** [wudhu/match] Padankan jenis najis dengan contohnya yang betul:
+  - Jawapan: Mukhaffafah — air kencing bayi lelaki yang belum makan makanan selain susu ibu
+  - Penerangan: Najis mukhaffafah ialah najis ringan seperti air kencing bayi lelaki yang belum makan selain susu ibu; cukup direnjis air.
+- [ ] **ibadah-x8** [solat/mcq] Syarat sah solat termasuklah suci daripada najis pada…
+  - Jawapan: badan, pakaian dan tempat solat
+  - Penerangan: Solat sah apabila badan, pakaian dan tempat solat suci daripada najis.
+- [ ] **ibadah-x9** [solat/mcq] Aurat lelaki yang wajib ditutup semasa solat ialah…
+  - Jawapan: dari pusat hingga ke lutut
+  - Penerangan: Aurat lelaki ialah antara pusat dan lutut; aurat perempuan ialah seluruh badan kecuali muka dan kedua-dua tangan.
+- [ ] **ibadah-x10** [solat/mcq] Syarat wajib solat selain Islam dan berakal ialah…
+  - Jawapan: baligh
+  - Penerangan: Solat wajib bagi Muslim yang baligh dan berakal.
+- [ ] **ibadah-x11** [solat/fill] Rukun solat yang wajib dibaca pada setiap rakaat ialah Surah ____.
+  - Jawapan: Al-Fatihah
+  - Penerangan: Membaca Surah Al-Fatihah ialah rukun solat pada setiap rakaat.
+- [ ] **ibadah-x12** [solat/mcq] Solat menjadi batal apabila seseorang…
+  - Jawapan: bercakap dengan sengaja semasa solat
+  - Penerangan: Bercakap dengan sengaja, makan, minum atau bergerak banyak berturut-turut membatalkan solat.
+- [ ] **ibadah-x13** [solat/mcq] Hukum melaungkan azan dan iqamat sebelum solat fardu ialah…
+  - Jawapan: sunat
+  - Penerangan: Azan dan iqamat ialah sunat yang sangat digalakkan sebelum solat fardu berjemaah.
+- [ ] **ibadah-x14** [solat/mcq] Solat sunat Dhuha dilakukan pada waktu…
+  - Jawapan: pagi selepas matahari naik
+  - Penerangan: Solat Dhuha dilakukan pada waktu pagi selepas matahari naik sehingga sebelum waktu Zuhur.
+- [ ] **ibadah-x15** [solat/mcq] Solat sunat Witir dilakukan dengan bilangan rakaat yang…
+  - Jawapan: ganjil sebagai penutup solat malam
+  - Penerangan: Witir bermaksud ganjil; solat Witir dilakukan dengan rakaat ganjil sebagai penutup solat malam.
+- [ ] **ibadah-x16** [solat/mcq] Solat Jumaat dilakukan sebanyak…
+  - Jawapan: dua rakaat selepas dua khutbah
+  - Penerangan: Solat Jumaat ialah dua rakaat dan didahului dua khutbah; ia wajib bagi lelaki Muslim yang baligh dan bermukim.
+- [ ] **ibadah-x17** [solat/mcq] Solat qasar ialah memendekkan solat empat rakaat menjadi dua rakaat apabila seseorang…
+  - Jawapan: sedang bermusafir
+  - Penerangan: Qasar ialah keringanan memendekkan solat empat rakaat menjadi dua rakaat bagi orang yang bermusafir.
+- [ ] **ibadah-x18** [solat/order] Susun rukun solat berikut mengikut tertib:
+  - Jawapan: Niat → Takbiratulihram → Membaca Surah Al-Fatihah → Rukuk → Iktidal → Sujud
+  - Penerangan: Solat bermula dengan niat dan takbiratulihram, membaca Al-Fatihah, kemudian rukuk, iktidal dan sujud dengan tuma'ninah.
+- [ ] **ibadah-x19** [solat/order] Susun tatacara solat jenazah mengikut tertib:
+  - Jawapan: Berniat solat jenazah → Takbir pertama dan membaca Al-Fatihah → Takbir kedua dan membaca selawat → Takbir ketiga dan berdoa untuk jenazah → Takbir keempat dan memberi salam
+  - Penerangan: Solat jenazah dilakukan dengan empat takbir tanpa rukuk dan sujud; hukumnya fardu kifayah.
+- [ ] **ibadah-x20** [solat/match] Padankan solat sunat dengan waktunya yang betul:
+  - Jawapan: Tarawih — malam bulan Ramadan
+  - Penerangan: Solat Tarawih ialah solat sunat yang dilakukan pada malam bulan Ramadan.
+- [ ] **ibadah-x21** [puasa/mcq] Puasa sunat yang digalakkan pada setiap minggu ialah puasa pada hari…
+  - Jawapan: Isnin dan Khamis
+  - Penerangan: Nabi SAW berpuasa sunat pada hari Isnin dan Khamis. (Riwayat Tirmizi)
+- [ ] **ibadah-x22** [puasa/mcq] Puasa sunat pada hari Arafah dilakukan pada…
+  - Jawapan: 9 Zulhijjah bagi orang yang tidak menunaikan haji
+  - Penerangan: Puasa Arafah pada 9 Zulhijjah disunatkan bagi orang yang tidak berada di Arafah menunaikan haji.
+- [ ] **ibadah-x23** [puasa/mcq] Puasa sunat Asyura dilakukan pada…
+  - Jawapan: 10 Muharam
+  - Penerangan: Puasa Asyura dilakukan pada 10 Muharam.
+- [ ] **ibadah-x24** [puasa/mcq] Puasa sunat enam hari pada bulan Syawal dilakukan…
+  - Jawapan: selepas bulan Ramadan, dalam bulan Syawal
+  - Penerangan: Puasa enam hari Syawal dilakukan selepas Ramadan; pahalanya seperti berpuasa sepanjang tahun. (Riwayat Muslim)
+- [ ] **ibadah-x25** [puasa/fill] Berpuasa pada hari raya ____ adalah haram.
+  - Jawapan: Aidilfitri
+  - Penerangan: Berpuasa pada hari raya Aidilfitri dan Aidiladha serta hari-hari Tasyrik adalah haram.
+- [ ] **ibadah-x26** [puasa/mcq] Niat puasa Ramadan hendaklah dibuat…
+  - Jawapan: pada waktu malam sebelum terbit fajar
+  - Penerangan: Niat puasa wajib dibuat pada waktu malam sebelum terbit fajar setiap hari Ramadan.
+- [ ] **ibadah-x27** [puasa/match] Padankan puasa sunat dengan tarikhnya yang betul:
+  - Jawapan: Asyura — 10 Muharam
+  - Penerangan: Puasa Asyura dilakukan pada 10 Muharam.
+- [ ] **ibadah-x28** [zakat/mcq] Asnaf fakir ialah orang yang…
+  - Jawapan: tidak mempunyai harta dan pendapatan yang mencukupi keperluan asas
+  - Penerangan: Fakir ialah orang yang tidak mempunyai harta atau pendapatan yang mencukupi keperluan asas dirinya dan tanggungannya.
+- [ ] **ibadah-x29** [zakat/mcq] Asnaf amil ialah orang yang…
+  - Jawapan: bertugas mengutip dan mengagihkan zakat
+  - Penerangan: Amil ialah petugas yang dilantik untuk mengutip dan mengagihkan zakat.
+- [ ] **ibadah-x30** [zakat/fill] Zakat fitrah dikeluarkan sebanyak ____ makanan asasi bagi setiap orang Islam.
+  - Jawapan: 2.7 kilogram
+  - Penerangan: Zakat fitrah dikeluarkan sebanyak 2.7 kilogram makanan asasi seperti beras bagi setiap orang Islam.
+- [ ] **ibadah-x31** [zakat/mcq] Antara syarat wajib zakat harta ialah harta itu…
+  - Jawapan: dimiliki dengan sempurna oleh pemiliknya
+  - Penerangan: Zakat wajib atas harta yang dimiliki dengan sempurna, cukup nisab dan cukup haul.
+- [ ] **ibadah-x32** [zakat/match] Padankan asnaf zakat dengan maksudnya yang betul:
+  - Jawapan: Ibnu sabil — musafir yang kehabisan bekalan dalam perjalanan
+  - Penerangan: Ibnu sabil ialah musafir yang kehabisan bekalan dalam perjalanan yang diharuskan.
+- [ ] **ibadah-x33** [zakat/mcq] Asnaf gharimin ialah orang yang…
+  - Jawapan: berhutang untuk keperluan hidup yang diharuskan
+  - Penerangan: Gharimin ialah orang yang berhutang untuk keperluan hidup yang diharuskan dan tidak mampu membayar hutangnya.
+- [ ] **ibadah-x34** [haji/mcq] Miqat ialah…
+  - Jawapan: sempadan tempat memulakan niat ihram haji atau umrah
+  - Penerangan: Miqat ialah sempadan yang ditetapkan untuk memulakan niat ihram haji atau umrah.
+- [ ] **ibadah-x35** [haji/mcq] Antara larangan semasa berihram ialah…
+  - Jawapan: memotong kuku dan memakai wangian
+  - Penerangan: Semasa berihram dilarang memotong kuku, memakai wangian, berburu dan bernikah.
+- [ ] **ibadah-x36** [haji/mcq] Tahallul bermaksud…
+  - Jawapan: bebas daripada larangan ihram selepas bercukur atau bergunting
+  - Penerangan: Tahallul ialah bebas daripada larangan ihram selepas melakukan amalan seperti bercukur atau bergunting.
+- [ ] **ibadah-x37** [haji/mcq] Dam dalam ibadah haji ialah…
+  - Jawapan: denda berbentuk sembelihan kerana meninggalkan wajib haji atau melanggar larangan ihram
+  - Penerangan: Dam ialah denda yang wajib dibayar, biasanya menyembelih seekor kambing, kerana meninggalkan wajib haji atau melanggar larangan ihram.
+- [ ] **ibadah-x38** [haji/mcq] Perbezaan antara umrah dan haji ialah umrah…
+  - Jawapan: tidak mempunyai wukuf di Arafah dan boleh dilakukan sepanjang tahun
+  - Penerangan: Umrah tidak mempunyai wukuf di Arafah dan boleh dilakukan pada bila-bila masa sepanjang tahun.
+- [ ] **ibadah-x39** [haji/order] Susun perjalanan ibadah haji mengikut urutan harinya:
+  - Jawapan: 8 Zulhijjah: jemaah bergerak ke Mina → 9 Zulhijjah: wukuf di Padang Arafah → Malam 10 Zulhijjah: bermalam di Muzdalifah → 10 Zulhijjah: melontar Jamrah Aqabah dan bercukur → 11 hingga 13 Zulhijjah: hari Tasyrik di Mina
+  - Penerangan: Haji bermula dengan bergerak ke Mina pada 8 Zulhijjah, wukuf pada 9 Zulhijjah, bermalam di Muzdalifah, melontar dan bercukur pada 10 Zulhijjah, dan hari Tasyrik di Mina.
+- [ ] **ibadah-x40** [haji/match] Padankan istilah haji berikut dengan maksudnya yang betul:
+  - Jawapan: Miqat — sempadan tempat memulakan niat ihram
+  - Penerangan: Miqat ialah sempadan tempat jemaah memulakan niat ihram haji atau umrah.
+
+## Sirah (40 soalan)
+
+- [ ] **sirah-x1** [kelahiran/mcq] Semasa kecil dan remaja, Nabi Muhammad SAW bekerja sebagai…
+  - Jawapan: pengembala kambing
+  - Penerangan: Nabi SAW mengembala kambing semasa muda; pekerjaan ini mengajar Baginda sifat sabar dan bertanggungjawab.
+- [ ] **sirah-x2** [kelahiran/mcq] Penduduk Makkah menggelar Nabi Muhammad SAW 'Al-Amin' kerana Baginda…
+  - Jawapan: sangat jujur dan amanah
+  - Penerangan: Al-Amin bermaksud yang dipercayai; Baginda digelar begitu kerana kejujuran dan amanahnya.
+- [ ] **sirah-x3** [kelahiran/mcq] Dalam peristiwa peletakan Hajar Aswad, Nabi Muhammad SAW menyelesaikan pertikaian kabilah Quraisy dengan cara…
+  - Jawapan: meletakkan Hajar Aswad di atas sehelai kain dan meminta ketua-ketua kabilah mengangkatnya bersama-sama
+  - Penerangan: Kebijaksanaan Baginda mengelakkan pergaduhan kerana semua kabilah berkongsi kehormatan mengangkat Hajar Aswad.
+- [ ] **sirah-x4** [kelahiran/mcq] Semasa muda, Nabi Muhammad SAW berniaga ke Syam dengan harta kepunyaan…
+  - Jawapan: Khadijah binti Khuwailid
+  - Penerangan: Baginda menjalankan perniagaan Khadijah ke Syam dengan jujur sehingga Khadijah kagum dengan akhlak Baginda.
+- [ ] **sirah-x5** [kelahiran/fill] Ibu Nabi Muhammad SAW, Aminah, wafat di tempat bernama ____ semasa pulang dari Madinah.
+  - Jawapan: Abwa
+  - Penerangan: Aminah wafat di Abwa semasa perjalanan pulang selepas menziarahi makam suaminya di Madinah.
+- [ ] **sirah-x6** [kelahiran/order] Susun penjagaan Nabi Muhammad SAW semasa kanak-kanak mengikut urutan:
+  - Jawapan: Dilahirkan di Makkah → Disusukan oleh Halimah di perkampungan Bani Saad → Ibu Aminah wafat → Datuk Abdul Muttalib wafat → Dijaga oleh bapa saudara Baginda, Abu Talib
+  - Penerangan: Selepas ibu dan datuk Baginda wafat, Abu Talib menjaga Nabi SAW dengan penuh kasih sayang.
+- [ ] **sirah-x7** [kenabian/mcq] Dakwah secara terbuka dimulakan apabila Nabi Muhammad SAW menyeru penduduk Makkah di…
+  - Jawapan: Bukit Safa
+  - Penerangan: Di Bukit Safa, Baginda menyeru kaum Quraisy secara terbuka supaya menyembah Allah.
+- [ ] **sirah-x8** [kenabian/mcq] Antara ketua Quraisy yang paling kuat menentang dakwah Nabi Muhammad SAW ialah…
+  - Jawapan: Abu Jahal
+  - Penerangan: Abu Jahal menentang dakwah Baginda dan menyakiti orang Islam yang lemah.
+- [ ] **sirah-x9** [kenabian/mcq] Orang Islam yang berhijrah ke Habasyah mendapat perlindungan daripada raja yang adil bernama…
+  - Jawapan: Najasyi
+  - Penerangan: Raja Najasyi di Habasyah melindungi orang Islam dan enggan menyerahkan mereka kepada Quraisy.
+- [ ] **sirah-x10** [kenabian/mcq] Selepas Tahun Dukacita, Nabi Muhammad SAW pergi berdakwah ke kota…
+  - Jawapan: Taif
+  - Penerangan: Di Taif, Baginda ditolak dan disakiti, tetapi Baginda tetap sabar dan berdoa kepada Allah.
+- [ ] **sirah-x11** [kenabian/mcq] Bai'ah Aqabah ialah janji setia penduduk Yathrib untuk…
+  - Jawapan: beriman dan melindungi Nabi Muhammad SAW
+  - Penerangan: Dalam Bai'ah Aqabah, penduduk Yathrib (Madinah) berjanji beriman dan melindungi Baginda.
+- [ ] **sirah-x12** [kenabian/mcq] Sahabat yang dihantar oleh Nabi Muhammad SAW berdakwah ke Madinah sebelum hijrah ialah…
+  - Jawapan: Mus'ab bin Umair
+  - Penerangan: Mus'ab bin Umair berdakwah di Madinah sehingga ramai penduduknya memeluk Islam.
+- [ ] **sirah-x13** [kenabian/mcq] Bilal bin Rabah terkenal kerana…
+  - Jawapan: teguh beriman walaupun diseksa oleh majikannya
+  - Penerangan: Bilal tetap menyebut 'Ahad, Ahad' walaupun diseksa, kemudian dibebaskan oleh Abu Bakar.
+- [ ] **sirah-x14** [kenabian/fill] Perjalanan malam Nabi Muhammad SAW dari Masjidil Haram ke Masjid al-Aqsa dipanggil ____.
+  - Jawapan: Israk
+  - Penerangan: Israk ialah perjalanan dari Masjidil Haram ke Masjid al-Aqsa, manakala Mikraj ialah naik ke langit.
+- [ ] **sirah-x15** [kenabian/order] Susun peristiwa dakwah Nabi Muhammad SAW di Makkah mengikut urutan:
+  - Jawapan: Dakwah secara sembunyi-sembunyi → Dakwah secara terbuka → Hijrah ke Habasyah → Peristiwa Taif → Bai'ah Aqabah
+  - Penerangan: Dakwah bermula secara sembunyi, kemudian terbuka; orang Islam berhijrah ke Habasyah, Baginda ke Taif, lalu berlaku Bai'ah Aqabah.
+- [ ] **sirah-x16** [kenabian/match] Padankan sahabat dengan peranannya yang betul:
+  - Jawapan: Ja'far bin Abi Talib — ketua rombongan hijrah ke Habasyah
+  - Penerangan: Ja'far bin Abi Talib mengetuai orang Islam yang berhijrah ke Habasyah dan berhujah di hadapan Raja Najasyi.
+- [ ] **sirah-x17** [hijrah/mcq] Masjid Nabawi dibina di tempat…
+  - Jawapan: unta Nabi SAW berhenti dan duduk
+  - Penerangan: Baginda membina Masjid Nabawi di tempat unta Baginda, al-Qaswa, berhenti di Madinah.
+- [ ] **sirah-x18** [hijrah/mcq] Nabi Muhammad SAW mempersaudarakan Muhajirin dengan Ansar bertujuan…
+  - Jawapan: mengukuhkan perpaduan dan membantu Muhajirin yang meninggalkan harta mereka
+  - Penerangan: Persaudaraan ini membuatkan Muhajirin dibantu oleh Ansar dan umat Islam menjadi bersatu.
+- [ ] **sirah-x19** [hijrah/fill] Kota Madinah dahulunya dikenali sebagai ____.
+  - Jawapan: Yathrib
+  - Penerangan: Madinah asalnya bernama Yathrib; selepas hijrah ia dikenali sebagai Madinah an-Nabi.
+- [ ] **sirah-x20** [hijrah/mcq] Semasa mula tiba di Madinah, Nabi Muhammad SAW menetap di rumah…
+  - Jawapan: Abu Ayyub al-Ansari
+  - Penerangan: Baginda menetap di rumah Abu Ayyub al-Ansari sementara Masjid Nabawi dan rumah Baginda dibina.
+- [ ] **sirah-x21** [hijrah/mcq] Sahabat yang bermimpi tentang cara azan dan mengajarnya kepada Bilal ialah…
+  - Jawapan: Abdullah bin Zaid
+  - Penerangan: Abdullah bin Zaid bermimpi lafaz azan, lalu Nabi SAW menyuruh Bilal melaungkannya.
+- [ ] **sirah-x22** [hijrah/order] Susun pembinaan masyarakat Islam di Madinah mengikut urutan:
+  - Jawapan: Nabi SAW tiba di Madinah → Membina Masjid Nabawi → Mempersaudarakan Muhajirin dan Ansar → Mengadakan Piagam Madinah
+  - Penerangan: Baginda membina masjid sebagai pusat masyarakat, mempersaudarakan Muhajirin-Ansar, dan mengadakan Piagam Madinah.
+- [ ] **sirah-x23** [hijrah/match] Padankan pasangan persaudaraan Muhajirin-Ansar yang betul:
+  - Jawapan: Abdurrahman bin Auf — Saad bin Rabi'
+  - Penerangan: Abdurrahman bin Auf dipersaudarakan dengan Saad bin Rabi' yang menawarkan bantuan kepadanya.
+- [ ] **sirah-x24** [ghazwah/mcq] Perjanjian Hudaibiyah pada tahun 6 Hijrah ialah perjanjian…
+  - Jawapan: damai selama sepuluh tahun antara Nabi SAW dengan Quraisy
+  - Penerangan: Walaupun syaratnya kelihatan berat, perjanjian damai ini membuka peluang dakwah berkembang dengan aman.
+- [ ] **sirah-x25** [ghazwah/mcq] Dalam Perang Mu'tah, tentera Islam diselamatkan dan dibawa pulang dengan selamat oleh…
+  - Jawapan: Khalid al-Walid
+  - Penerangan: Selepas tiga panglima syahid berturut-turut, Khalid al-Walid memimpin tentera Islam berundur dengan selamat.
+- [ ] **sirah-x26** [ghazwah/mcq] Perang Hunayn berlaku…
+  - Jawapan: sejurus selepas Fathu Makkah, dan tentera Islam hampir kalah kerana bangga dengan bilangan yang ramai
+  - Penerangan: Di Hunayn, tentera Islam yang ramai hampir kalah kerana rasa bangga, kemudian Allah memberi kemenangan.
+- [ ] **sirah-x27** [ghazwah/mcq] Ekspedisi terakhir yang dipimpin oleh Nabi Muhammad SAW ialah Perang…
+  - Jawapan: Tabuk
+  - Penerangan: Perang Tabuk pada tahun 9 Hijrah ialah ekspedisi terakhir Baginda, dalam cuaca panas dan perjalanan yang jauh.
+- [ ] **sirah-x28** [ghazwah/mcq] Nabi Muhammad SAW menghantar surat dakwah kepada raja Rom yang bernama…
+  - Jawapan: Heraclius
+  - Penerangan: Baginda menghantar surat menyeru Heraclius, raja Rom, dan raja-raja lain supaya memeluk Islam.
+- [ ] **sirah-x29** [ghazwah/fill] Perjanjian ____ ialah perjanjian damai antara Nabi Muhammad SAW dengan Quraisy pada tahun 6 Hijrah.
+  - Jawapan: Hudaibiyah
+  - Penerangan: Perjanjian Hudaibiyah berlaku di Hudaibiyah berhampiran Makkah.
+- [ ] **sirah-x30** [ghazwah/match] Pilih padanan peperangan dengan peristiwanya yang BETUL:
+  - Jawapan: Perang Mu'tah — Zaid, Ja'far dan Abdullah bin Rawahah syahid berturut-turut
+  - Penerangan: Dalam Perang Mu'tah, tiga panglima Islam syahid seorang demi seorang sebelum Khalid al-Walid mengambil alih pimpinan.
+- [ ] **sirah-x31** [ghazwah/order] Susun peristiwa-peristiwa berikut daripada yang paling awal berlaku:
+  - Jawapan: Perjanjian Hudaibiyah → Perang Mu'tah → Fathu Makkah → Perang Hunayn → Perang Tabuk
+  - Penerangan: Hudaibiyah pada 6 Hijrah, Mu'tah dan Fathu Makkah serta Hunayn pada 8 Hijrah, dan Tabuk pada 9 Hijrah.
+- [ ] **sirah-x32** [wafat/mcq] Antara pesanan Nabi Muhammad SAW dalam khutbah terakhir Baginda ialah…
+  - Jawapan: berpegang teguh kepada al-Quran dan Sunnah
+  - Penerangan: Dalam khutbah terakhir, Baginda berpesan supaya umat Islam berpegang kepada al-Quran dan Sunnah.
+- [ ] **sirah-x33** [wafat/mcq] Nabi Muhammad SAW dimakamkan di…
+  - Jawapan: bilik Aisyah di Madinah, tempat Baginda wafat
+  - Penerangan: Baginda dimakamkan di bilik Aisyah di Madinah, yang kini berada dalam kawasan Masjid Nabawi.
+- [ ] **sirah-x34** [wafat/mcq] Selepas kewafatan Nabi Muhammad SAW, khalifah pertama umat Islam ialah…
+  - Jawapan: Umar bin al-Khattab
+  - Penerangan: Abu Bakar as-Siddiq dilantik sebagai khalifah pertama selepas kewafatan Baginda.
+- [ ] **sirah-x35** [wafat/mcq] Semasa Nabi Muhammad SAW sakit pada akhir hayat Baginda, Baginda menyuruh sahabat yang mengimamkan solat ialah…
+  - Jawapan: Abu Bakar as-Siddiq
+  - Penerangan: Baginda menyuruh Abu Bakar mengimamkan solat, menunjukkan kepercayaan Baginda kepadanya.
+- [ ] **sirah-x36** [wafat/mcq] Ayat yang menyatakan agama Islam telah disempurnakan diturunkan semasa…
+  - Jawapan: Haji Wada di Arafah
+  - Penerangan: Ayat kesempurnaan agama diturunkan pada Haji Wada di Arafah. (Surah Al-Ma'idah, ayat 3)
+- [ ] **sirah-x37** [wafat/fill] Nabi Muhammad SAW wafat pada tahun ____ Hijrah.
+  - Jawapan: 11
+  - Penerangan: Baginda wafat pada 12 Rabiulawal tahun 11 Hijrah di Madinah.
+- [ ] **sirah-x38** [wafat/fill] Antara pesanan terakhir Nabi Muhammad SAW ialah supaya umatnya menjaga ____.
+  - Jawapan: solat
+  - Penerangan: Baginda berpesan supaya menjaga solat kerana solat ialah tiang agama.
+- [ ] **sirah-x39** [wafat/order] Susun peristiwa semasa Nabi Muhammad SAW sakit hingga Baginda dimakamkan mengikut urutan:
+  - Jawapan: Nabi SAW jatuh sakit di Madinah → Nabi SAW menyuruh Abu Bakar mengimamkan solat → Nabi SAW wafat → Nabi SAW dimakamkan di bilik Aisyah
+  - Penerangan: Semasa sakit, Baginda menyuruh Abu Bakar mengimamkan solat; selepas wafat, Baginda dimakamkan di bilik Aisyah.
+- [ ] **sirah-x40** [wafat/match] Pilih padanan peristiwa dengan penerangannya yang BETUL:
+  - Jawapan: Haji Wada — tahun 10 Hijrah
+  - Penerangan: Haji Wada berlaku pada tahun 10 Hijrah, setahun sebelum Baginda wafat.
+
+## Adab & Akhlak (40 soalan)
+
+- [ ] **adab-x1** [adab-allah/mcq] Kawan mengajak kamu ponteng solat Zuhur untuk terus bermain. Apakah sikap yang terpuji?
+  - Jawapan: Tolak dengan baik dan pergi solat dahulu
+  - Penerangan: Solat ialah kewajipan kepada Allah dan mesti didahulukan daripada permainan.
+- [ ] **adab-x2** [adab-allah/mcq] Kamu mendapat markah tertinggi dalam kelas. Apakah sikap yang terpuji?
+  - Jawapan: Bersyukur kepada Allah dan tetap rendah hati
+  - Penerangan: Allah tidak menyukai orang yang sombong; kejayaan ialah nikmat yang patut disyukuri. (Surah Luqman, ayat 18)
+- [ ] **adab-x3** [adab-allah/fill] Allah Maha ____; Dia melihat perbuatan kita walaupun tiada orang nampak.
+  - Jawapan: Melihat
+  - Penerangan: Allah Maha Melihat (Al-Basir), jadi kita berbuat baik walaupun tiada orang melihat.
+- [ ] **adab-x4** [adab-allah/mcq] Kamu sudah berlatih bersungguh-sungguh dan berdoa untuk pertandingan hafazan. Apakah sikap yang terpuji?
+  - Jawapan: Tenang menyertai pertandingan dan bertawakal kepada Allah
+  - Penerangan: Tawakal ialah berusaha dan berdoa, kemudian menyerahkan hasilnya kepada Allah. (Surah At-Talaq, ayat 3)
+- [ ] **adab-x5** [adab-allah/match] Padankan nama Allah dengan maksudnya yang betul:
+  - Jawapan: Ar-Rahman — Allah Maha Pemurah
+  - Penerangan: Ar-Rahman bermaksud Allah Maha Pemurah yang memberi nikmat kepada semua makhluk-Nya.
+- [ ] **adab-x6** [adab-allah/order] Susun adab membaca al-Quran mengikut tertib:
+  - Jawapan: Berwudhu → Duduk dengan sopan → Membaca basmalah → Membaca dengan tartil → Menutup mushaf dengan hormat
+  - Penerangan: Kita berwudhu dan duduk sopan sebelum membaca al-Quran dengan tartil, kemudian menutup mushaf dengan hormat.
+- [ ] **adab-x7** [adab-allah/mcq] Kamu kalah dalam pertandingan mewarna walaupun sudah berusaha. Apakah sikap yang terpuji?
+  - Jawapan: Redha, ucap tahniah kepada pemenang dan terus berlatih
+  - Penerangan: Redha membuatkan hati tenang menerima ketentuan Allah selepas kita berusaha.
+- [ ] **adab-x8** [adab-ibubapa/mcq] Ibu kamu demam dan berehat di rumah. Apakah yang patut kamu buat?
+  - Jawapan: Ambilkan air, temankan ibu dan doakan ibu cepat sembuh
+  - Penerangan: Merawat dan mendoakan ibu bapa yang sakit ialah bakti anak yang soleh.
+- [ ] **adab-x9** [adab-ibubapa/mcq] Ibu bapa kamu tinggal di kampung manakala kamu belajar di asrama. Apakah sikap yang terpuji?
+  - Jawapan: Telefon bertanya khabar dan mendoakan mereka selalu
+  - Penerangan: Bertanya khabar dan mendoakan ibu bapa ialah tanda bakti walaupun berjauhan.
+- [ ] **adab-x10** [adab-ibubapa/mcq] Ayah meminta kamu mengambil pakej di hadapan pintu rumah. Kamu sedang menonton televisyen. Apakah yang patut kamu buat?
+  - Jawapan: Segera bangun dan ambilkan pakej itu untuk ayah
+  - Penerangan: Taat kepada ibu bapa bermaksud menyahut permintaan mereka dengan segera dan gembira.
+- [ ] **adab-x11** [adab-ibubapa/mcq] Selepas makan sekeluarga, meja makan bersepah. Apakah sikap yang terpuji?
+  - Jawapan: Tolong kemas meja dan basuh pinggan tanpa disuruh
+  - Penerangan: Anak yang baik meringankan kerja ibu bapa tanpa perlu disuruh.
+- [ ] **adab-x12** [adab-ibubapa/fill] Berbakti kepada ibu bapa termasuk ____ mereka ketika mereka sakit.
+  - Jawapan: merawat
+  - Penerangan: Merawat ibu bapa yang sakit ialah bakti yang besar pahalanya.
+- [ ] **adab-x13** [adab-ibubapa/match] Padankan situasi berikut dengan adab terhadap ibu bapa yang betul:
+  - Jawapan: Ibu sakit — ambilkan ubat dan temankan ibu
+  - Penerangan: Menemani dan merawat ibu yang sakit ialah adab anak terhadap ibu bapa.
+- [ ] **adab-x14** [adab-ibubapa/order] Susun adab apabila pulang ke rumah mengikut tertib:
+  - Jawapan: Beri salam ketika masuk rumah → Salam dan cium tangan ibu bapa → Bertanya khabar ibu bapa → Menolong kerja rumah yang ringan
+  - Penerangan: Pulang ke rumah dimulakan dengan salam, kemudian menyapa ibu bapa dan menolong kerja rumah.
+- [ ] **adab-x15** [adab-guru/mcq] Guru menegur kesalahan kamu di dalam kelas. Apakah sikap yang terpuji?
+  - Jawapan: Dengar teguran, minta maaf dan perbaiki kesalahan
+  - Penerangan: Menerima teguran guru dengan hati terbuka ialah adab murid yang baik.
+- [ ] **adab-x16** [adab-guru/mcq] Selepas solat, apakah amalan baik yang boleh kamu buat untuk guru kamu?
+  - Jawapan: Mendoakan kesejahteraan dan kesihatan guru
+  - Penerangan: Mendoakan guru ialah tanda terima kasih atas ilmu yang diajarnya.
+- [ ] **adab-x17** [adab-guru/mcq] Guru meminjamkan buku perpustakaan kepada kamu. Apakah sikap yang terpuji?
+  - Jawapan: Jaga buku elok-elok dan pulangkan tepat pada masa
+  - Penerangan: Menjaga amanah guru ialah akhlak murid yang dipercayai.
+- [ ] **adab-x18** [adab-guru/mcq] Guru sedang bercakap memberi penerangan. Apakah adab yang betul?
+  - Jawapan: Tunggu guru selesai bercakap sebelum bertanya
+  - Penerangan: Tidak memotong percakapan guru ialah tanda hormat kepada guru.
+- [ ] **adab-x19** [adab-guru/mcq] Guru kelas kamu tidak hadir kerana sakit. Apakah sikap yang terpuji?
+  - Jawapan: Doakan guru cepat sembuh dan berkelakuan baik dengan guru ganti
+  - Penerangan: Mendoakan guru yang sakit dan menjaga adab dengan guru ganti ialah akhlak terpuji.
+- [ ] **adab-x20** [adab-guru/mcq] Guru ganti masuk mengajar kelas kamu. Apakah sikap yang terpuji?
+  - Jawapan: Tetap hormat dan dengar pengajarannya seperti guru kelas
+  - Penerangan: Semua guru mesti dihormati kerana mereka menyampaikan ilmu.
+- [ ] **adab-x21** [adab-guru/mcq] Kamu berjumpa guru di pasar raya membawa beg barang yang berat. Apakah yang patut kamu buat?
+  - Jawapan: Beri salam dan tawarkan bantuan membawa beg
+  - Penerangan: Menghormati dan membantu guru di luar sekolah juga ialah adab murid yang baik.
+- [ ] **adab-x22** [adab-guru/fill] Apabila guru bertanya, kita menjawab dengan suara yang ____ dan jelas.
+  - Jawapan: lembut
+  - Penerangan: Bercakap dengan suara yang lembut dan jelas ialah adab bercakap dengan guru.
+- [ ] **adab-x23** [adab-guru/match] Pilih padanan adab terhadap guru yang BETUL:
+  - Jawapan: Guru menegur kesalahan — terima teguran dengan hati terbuka
+  - Penerangan: Menerima teguran guru dengan hati terbuka membantu kita memperbaiki diri.
+- [ ] **adab-x24** [adab-guru/order] Susun adab memulakan pembelajaran di kelas mengikut tertib:
+  - Jawapan: Duduk dengan tertib → Membaca doa belajar → Mendengar penerangan guru → Mencatat nota penting
+  - Penerangan: Pembelajaran dimulakan dengan duduk tertib dan berdoa, kemudian mendengar dan mencatat nota.
+- [ ] **adab-x25** [adab-kawan/mcq] Jiran baru berpindah ke sebelah rumah kamu. Apakah sikap yang terpuji?
+  - Jawapan: Beri salam, senyum dan tawarkan bantuan
+  - Penerangan: Berbuat baik kepada jiran ialah perintah Allah dan ajaran Nabi SAW.
+- [ ] **adab-x26** [adab-kawan/mcq] Kawan kamu sakit dan tidak hadir ke sekolah beberapa hari. Apakah yang patut kamu buat?
+  - Jawapan: Ziarah atau tanya khabarnya dan kongsi nota pelajaran
+  - Penerangan: Menziarahi dan membantu kawan yang sakit ialah akhlak terpuji.
+- [ ] **adab-x27** [adab-kawan/mcq] Kawan meminjamkan bukunya kepada kamu. Apakah sikap yang terpuji?
+  - Jawapan: Jaga buku itu dan pulangkan tepat pada masa yang dijanjikan
+  - Penerangan: Amanah bermaksud menjaga dan memulangkan barang orang lain seperti yang dijanjikan.
+- [ ] **adab-x28** [adab-kawan/mcq] Kamu terjumpa wang tercicir di kantin sekolah. Apakah yang patut kamu buat?
+  - Jawapan: Serahkan wang itu kepada guru untuk dicari pemiliknya
+  - Penerangan: Jujur dan amanah bermaksud memulangkan hak orang lain, bukan mengambilnya.
+- [ ] **adab-x29** [adab-kawan/mcq] Kamu berjanji berjumpa kawan di perpustakaan pada pukul 3 petang. Apakah sikap yang terpuji?
+  - Jawapan: Datang tepat pada masa yang dijanjikan
+  - Penerangan: Menepati masa dan janji ialah tanda orang yang amanah dan menghormati orang lain.
+- [ ] **adab-x30** [adab-kawan/fill] Kita hendaklah menjaga ____ kawan dan tidak menyebarkannya kepada orang lain.
+  - Jawapan: rahsia
+  - Penerangan: Menyimpan rahsia kawan ialah amanah yang mesti dijaga.
+- [ ] **adab-x31** [adab-kawan/match] Pilih padanan akhlak terhadap kawan yang BETUL:
+  - Jawapan: Kawan sakit — ziarah dan doakan kesembuhannya
+  - Penerangan: Menziarahi dan mendoakan kawan yang sakit ialah akhlak terpuji.
+- [ ] **adab-x32** [adab-kawan/order] Susun adab menyambut tetamu di rumah mengikut tertib:
+  - Jawapan: Beri salam dan senyum → Jemput tetamu duduk → Hidangkan minuman → Layan tetamu dengan mesra → Hantar tetamu pulang dengan salam
+  - Penerangan: Tetamu disambut dengan salam dan senyuman, dijemput duduk, dihidangkan minuman dan dilayan dengan mesra.
+- [ ] **adab-x33** [adab-alam/mcq] Semasa berwudhu di surau sekolah, apakah sikap yang terpuji?
+  - Jawapan: Gunakan air secukupnya dan tutup paip selepas berwudhu
+  - Penerangan: Nabi SAW berwudhu dengan air yang sedikit; membazir air dilarang walaupun semasa berwudhu.
+- [ ] **adab-x34** [adab-alam/mcq] Di kantin, kamu mengambil nasi lebih daripada yang kamu mampu makan. Apakah sikap yang terpuji?
+  - Jawapan: Ambil nasi secukupnya sahaja supaya tidak membazir
+  - Penerangan: Allah menyuruh kita makan dan minum tetapi melarang melampaui batas dan membazir. (Surah Al-A'raf, ayat 31)
+- [ ] **adab-x35** [adab-alam/mcq] Kamu terjumpa sarang burung dengan anak burung di atas pokok. Apakah yang patut kamu buat?
+  - Jawapan: Jangan usik sarang itu dan biarkan anak burung bersama ibunya
+  - Penerangan: Menyayangi haiwan bermaksud tidak memisahkan anak haiwan daripada ibunya.
+- [ ] **adab-x36** [adab-alam/mcq] Kamu keluar dari bilik dan tiada sesiapa di dalamnya. Apakah sikap yang terpuji?
+  - Jawapan: Tutup lampu dan kipas untuk menjimatkan elektrik
+  - Penerangan: Menjimatkan elektrik ialah tidak membazir dan menjaga nikmat Allah.
+- [ ] **adab-x37** [adab-alam/fill] Allah melarang kita ____ air, makanan dan harta.
+  - Jawapan: membazir
+  - Penerangan: Membazir ialah menggunakan nikmat Allah secara berlebihan dan sia-sia. (Surah Al-Isra, ayat 27)
+- [ ] **adab-x38** [adab-alam/fill] Kita hendaklah ____ paip air selepas menggunakannya.
+  - Jawapan: menutup
+  - Penerangan: Menutup paip air menjimatkan air dan mengelakkan pembaziran.
+- [ ] **adab-x39** [adab-alam/match] Padankan perbuatan berikut dengan adab terhadap alam yang betul:
+  - Jawapan: Pokok — siram dan baja supaya subur
+  - Penerangan: Menyiram dan membaja pokok ialah adab menjaga alam.
+- [ ] **adab-x40** [adab-alam/order] Susun langkah menjaga kebersihan taman secara kitar semula mengikut tertib:
+  - Jawapan: Kutip sampah di taman → Asingkan sampah plastik dan kertas → Masukkan sampah ke dalam tong kitar semula → Basuh tangan selepas selesai
+  - Penerangan: Sampah dikutip dan diasingkan sebelum dimasukkan ke tong kitar semula, kemudian tangan dibasuh.
+
+## Jawi dan Khat (40 soalan)
+
+- [ ] **jawi-x1** [huruf/mcq] Huruf ڽ namanya…
+  - Jawapan: Nya
+  - Penerangan: ڽ ialah huruf Nya, huruf tambahan Melayu untuk bunyi 'ny'.
+- [ ] **jawi-x2** [huruf/mcq] Huruf ݢ namanya…
+  - Jawapan: Ga
+  - Penerangan: ݢ ialah huruf Ga, huruf tambahan Melayu untuk bunyi 'g'.
+- [ ] **jawi-x3** [huruf/fill] Huruf ۏ namanya ____.
+  - Jawapan: Va
+  - Penerangan: ۏ ialah huruf Va, huruf tambahan Melayu untuk bunyi 'v'.
+- [ ] **jawi-x4** [huruf/mcq] Kumpulan huruf yang TIDAK bersambung dengan huruf selepasnya ialah…
+  - Jawapan: ا د ذ ر ز و ۏ
+  - Penerangan: Alif, dal, zal, ra, zai, wau dan va ialah huruf yang tidak bersambung dengan huruf selepasnya.
+- [ ] **jawi-x5** [huruf/mcq] Dalam perkataan رومه, huruf yang tidak bersambung dengan huruf selepasnya ialah…
+  - Jawapan: ر dan و
+  - Penerangan: Ra dan wau tidak bersambung dengan huruf selepasnya, sebab itu رومه kelihatan terputus.
+- [ ] **jawi-x6** [huruf/mcq] Huruf ب di tengah perkataan ditulis sebagai…
+  - Jawapan: ـبـ
+  - Penerangan: Huruf ba di tengah perkataan bersambung di kedua-dua belah: ـبـ.
+- [ ] **jawi-x7** [huruf/mcq] Bunyi 'i' dalam perkataan ايکن ditulis dengan huruf saksi…
+  - Jawapan: ya (ي)
+  - Penerangan: Bunyi 'i' ditulis dengan huruf saksi ya, seperti dalam ايکن (ikan).
+- [ ] **jawi-x8** [huruf/fill] Bunyi 'u' dalam perkataan بوکو ditulis dengan huruf saksi ____.
+  - Jawapan: wau
+  - Penerangan: Bunyi 'u' ditulis dengan huruf saksi wau, seperti dalam بوکو (buku).
+- [ ] **jawi-x9** [huruf/match] Pilih padanan huruf tambahan Melayu dengan namanya yang betul:
+  - Jawapan: ڽ — Nya
+  - Penerangan: ڽ ialah huruf Nya.
+- [ ] **jawi-x10** [huruf/order] Susun huruf-huruf berikut mengikut susunan abjad Jawi:
+  - Jawapan: س → ش → ص → ض → ط → ظ
+  - Penerangan: Susunan abjad: sin, syin, sod, dod, to, zo.
+- [ ] **jawi-x11** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'rumah'.
+  - Jawapan: رومه
+  - Penerangan: رومه dibaca 'rumah'.
+- [ ] **jawi-x12** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'buku'.
+  - Jawapan: بوکو
+  - Penerangan: بوکو dibaca 'buku'; bunyi 'u' ditulis dengan huruf saksi wau.
+- [ ] **jawi-x13** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'pasar'.
+  - Jawapan: ڤاسر
+  - Penerangan: ڤاسر dibaca 'pasar'; bunyi 'p' ditulis dengan huruf pa.
+- [ ] **jawi-x14** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'guru'.
+  - Jawapan: ڬورو
+  - Penerangan: ڬورو dibaca 'guru'; bunyi 'g' ditulis dengan huruf ga.
+- [ ] **jawi-x15** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'kucing'.
+  - Jawapan: کوچيڠ
+  - Penerangan: کوچيڠ dibaca 'kucing'; bunyi 'ng' di akhir ditulis dengan huruf nga.
+- [ ] **jawi-x16** [ejaan/mcq] Pilih ejaan Jawi yang BETUL bagi perkataan 'kampung'.
+  - Jawapan: کامڤوڠ
+  - Penerangan: کامڤوڠ dibaca 'kampung'.
+- [ ] **jawi-x17** [ejaan/fill] Ejaan Jawi bagi perkataan 'ayah' ialah ____.
+  - Jawapan: ايه
+  - Penerangan: ايه dibaca 'ayah'.
+- [ ] **jawi-x18** [ejaan/mcq] Kata ganda 'kawan-kawan' ditulis dalam Jawi sebagai…
+  - Jawapan: کاون٢
+  - Penerangan: Kata ganda penuh ditulis dengan angka ٢: کاون٢.
+- [ ] **jawi-x19** [ejaan/mcq] Perkataan 'dibaca' ditulis dalam Jawi sebagai…
+  - Jawapan: دباچ
+  - Penerangan: دباچ dibaca 'dibaca'; imbuhan di- ditulis د.
+- [ ] **jawi-x20** [ejaan/match] Pilih padanan ejaan Jawi dengan bacaan Ruminya yang betul:
+  - Jawapan: ڤوکوق — pokok
+  - Penerangan: ڤوکوق dibaca 'pokok'.
+- [ ] **jawi-x21** [ejaan/order] Susun huruf-huruf berikut mengikut urutan bacaan membentuk perkataan 'rumah':
+  - Jawapan: ر → و → م → ه
+  - Penerangan: Jawi dibaca dari kanan ke kiri: ر، و، م، ه membentuk رومه (rumah).
+- [ ] **jawi-x22** [baca-tulis/mcq] Ayat ايبو مماسق ناسي bermaksud…
+  - Jawapan: Ibu memasak nasi
+  - Penerangan: مماسق bermaksud memasak, jadi ayat itu bermaksud Ibu memasak nasi.
+- [ ] **jawi-x23** [baca-tulis/mcq] Ayat ساي ڤرݢي سکوله bermaksud…
+  - Jawapan: Saya pergi sekolah
+  - Penerangan: ڤرݢي bermaksud pergi dan سکوله bermaksud sekolah.
+- [ ] **jawi-x24** [baca-tulis/fill] Ayat اديق برماءين ____ bermaksud: Adik bermain bola.
+  - Jawapan: بولا
+  - Penerangan: بولا dibaca 'bola'.
+- [ ] **jawi-x25** [baca-tulis/mcq] Ayat 'Kami membaca buku' ditulis dalam Jawi sebagai…
+  - Jawapan: کامي ممباچ بوکو
+  - Penerangan: Kami membaca buku ditulis کامي ممباچ بوکو.
+- [ ] **jawi-x26** [baca-tulis/mcq] Ayat ڬورو مڠاجر کلس bermaksud…
+  - Jawapan: Guru mengajar kelas
+  - Penerangan: مڠاجر bermaksud mengajar.
+- [ ] **jawi-x27** [baca-tulis/mcq] Perkataan ڤينسيل dibaca…
+  - Jawapan: pensel
+  - Penerangan: ڤينسيل dibaca 'pensel'.
+- [ ] **jawi-x28** [baca-tulis/fill] Ayat ايه ڤرݢي ____ bermaksud: Ayah pergi pasar.
+  - Jawapan: ڤاسر
+  - Penerangan: ڤاسر dibaca 'pasar'.
+- [ ] **jawi-x29** [baca-tulis/match] Padankan ayat Jawi dengan maksudnya yang betul:
+  - Jawapan: اديق تيدور — Adik tidur
+  - Penerangan: اديق تيدور bermaksud Adik tidur.
+- [ ] **jawi-x30** [baca-tulis/order] Susun perkataan menjadi ayat 'Ibu membeli ikan di pasar':
+  - Jawapan: ايبو → ممبلي → ايکن → دي → ڤاسر
+  - Penerangan: Ayat Jawi dibaca dari kanan ke kiri: ايبو ممبلي ايکن دي ڤاسر.
+- [ ] **jawi-x31** [baca-tulis/order] Susun perkataan menjadi ayat 'Ayah membaca surat khabar':
+  - Jawapan: ايه → ممباچ → سورت → خبر
+  - Penerangan: Ayat Jawi dibaca dari kanan ke kiri: ايه ممباچ سورت خبر.
+- [ ] **jawi-x32** [baca-tulis/mcq] Perkataan ماتهاري bermaksud…
+  - Jawapan: matahari
+  - Penerangan: ماتهاري dibaca 'matahari'.
+- [ ] **jawi-x33** [khat/mcq] Alat utama yang digunakan untuk menulis khat ialah…
+  - Jawapan: qalam (pen buluh)
+  - Penerangan: Khat ditulis dengan qalam, iaitu pen yang dibuat daripada buluh atau batang resam.
+- [ ] **jawi-x34** [khat/mcq] Tokoh yang menyusun kaedah nisbah huruf khat supaya tulisan menjadi seimbang ialah…
+  - Jawapan: Ibn Muqlah
+  - Penerangan: Ibn Muqlah menyusun kaedah nisbah huruf khat yang menjadi asas penulisan khat hingga kini.
+- [ ] **jawi-x35** [khat/mcq] Nama khat Kufi diambil daripada…
+  - Jawapan: kota Kufah di Iraq
+  - Penerangan: Khat Kufi dinamakan sempena kota Kufah, tempat khat ini berkembang.
+- [ ] **jawi-x36** [khat/mcq] Khat Diwani digunakan terutamanya untuk…
+  - Jawapan: surat dan dokumen rasmi istana
+  - Penerangan: Khat Diwani ialah tulisan rasmi istana untuk surat dan dokumen diraja.
+- [ ] **jawi-x37** [khat/mcq] Khat sering digunakan untuk menghiasi…
+  - Jawapan: dinding masjid dan sijil
+  - Penerangan: Khat menghiasi dinding dan kubah masjid serta sijil sebagai seni Islam yang indah.
+- [ ] **jawi-x38** [khat/fill] Khat Nasta'liq berasal dari negeri ____.
+  - Jawapan: Parsi
+  - Penerangan: Khat Nasta'liq berkembang di Parsi dan digunakan untuk tulisan bahasa Parsi dan Urdu.
+- [ ] **jawi-x39** [khat/match] Padankan istilah khat dengan penerangannya yang betul:
+  - Jawapan: Ibn Muqlah — menyusun kaedah nisbah huruf khat
+  - Penerangan: Ibn Muqlah ialah tokoh yang menyusun kaedah nisbah huruf khat.
+- [ ] **jawi-x40** [khat/order] Susun langkah menulis khat mengikut tertib:
+  - Jawapan: Sediakan qalam dan dakwat → Potong hujung qalam dengan kemas → Celup qalam ke dalam dakwat → Tulis huruf mengikut kaedah khat → Keringkan tulisan
+  - Penerangan: Menulis khat bermula dengan menyediakan dan memotong qalam, mencelup dakwat, menulis mengikut kaedah, kemudian mengeringkan tulisan.
+
+## Bahasa Arab (40 soalan)
+
+- [ ] **arab-x1** [vocab-badan/mcq] Perkataan بطن bermaksud…
+  - Jawapan: perut
+  - Penerangan: بطن (batn) bermaksud perut, iaitu bahagian badan di bawah dada.
+- [ ] **arab-x2** [vocab-badan/mcq] Perkataan ظهر bermaksud…
+  - Jawapan: belakang
+  - Penerangan: ظهر (zahr) bermaksud belakang badan kita.
+- [ ] **arab-x3** [vocab-badan/fill] Perkataan Arab bagi 'bahu' ialah ____.
+  - Jawapan: كتف
+  - Penerangan: كتف (katif) bermaksud bahu, tempat kita menyandang beg sekolah.
+- [ ] **arab-x4** [vocab-badan/mcq] Perkataan إصبع bermaksud…
+  - Jawapan: jari
+  - Penerangan: إصبع (isba') bermaksud jari, sama ada jari tangan atau jari kaki.
+- [ ] **arab-x5** [vocab-badan/mcq] Perkataan ساق bermaksud…
+  - Jawapan: betis
+  - Penerangan: ساق (saq) bermaksud betis, bahagian kaki di bawah lutut.
+- [ ] **arab-x6** [vocab-badan/fill] Perkataan Arab bagi 'leher' ialah ____.
+  - Jawapan: عنق
+  - Penerangan: عنق ('unuq) bermaksud leher yang menyambungkan kepala dengan badan.
+- [ ] **arab-x7** [vocab-badan/match] Padankan perkataan Arab anggota badan berikut dengan maksudnya yang betul:
+  - Jawapan: ذراع — lengan
+  - Penerangan: ذراع (dhira') bermaksud lengan; صدر ialah dada dan ركبة ialah lutut.
+- [ ] **arab-x8** [vocab-badan/match] Antara padanan anggota badan berikut, yang manakah BETUL?
+  - Jawapan: شفة — bibir
+  - Penerangan: شفة (syafah) bermaksud bibir yang kita gunakan untuk bercakap.
+- [ ] **arab-x9** [vocab-badan/order] Susun anggota badan ini bermula dari yang paling atas:
+  - Jawapan: عنق → كتف → صدر → بطن → ركبة → ساق
+  - Penerangan: Dari atas ke bawah: عنق (leher), كتف (bahu), صدر (dada), بطن (perut), ركبة (lutut), ساق (betis).
+- [ ] **arab-x10** [vocab-badan/mcq] Perkataan صدر bermaksud…
+  - Jawapan: dada
+  - Penerangan: صدر (sadr) bermaksud dada, tempat terletaknya hati.
+- [ ] **arab-x11** [vocab-sekolah/mcq] Perkataan مكتب bermaksud…
+  - Jawapan: meja tulis
+  - Penerangan: مكتب (maktab) bermaksud meja tulis tempat murid menulis di kelas.
+- [ ] **arab-x12** [vocab-sekolah/mcq] Perkataan مسطرة bermaksud…
+  - Jawapan: pembaris
+  - Penerangan: مسطرة (mistarah) bermaksud pembaris yang digunakan untuk menggaris lurus.
+- [ ] **arab-x13** [vocab-sekolah/fill] Perkataan Arab bagi 'pemadam' ialah ____.
+  - Jawapan: ممحاة
+  - Penerangan: ممحاة (mimhah) bermaksud pemadam untuk memadam tulisan pensel.
+- [ ] **arab-x14** [vocab-sekolah/mcq] Perkataan مبراة bermaksud…
+  - Jawapan: pengasah pensel
+  - Penerangan: مبراة (mibrah) bermaksud pengasah pensel supaya mata pensel tajam.
+- [ ] **arab-x15** [vocab-sekolah/mcq] Perkataan خريطة bermaksud…
+  - Jawapan: peta
+  - Penerangan: خريطة (kharitah) bermaksud peta yang menunjukkan tempat dan arah.
+- [ ] **arab-x16** [vocab-sekolah/fill] Perkataan Arab bagi 'bendera' ialah ____.
+  - Jawapan: علم
+  - Penerangan: علم ('alam) bermaksud bendera, seperti bendera yang dinaikkan di perhimpunan sekolah.
+- [ ] **arab-x17** [vocab-sekolah/match] Padankan perkataan Arab tempat di sekolah dengan maksudnya yang betul:
+  - Jawapan: ساحة — laman atau padang sekolah
+  - Penerangan: ساحة (sahah) bermaksud laman atau padang sekolah tempat murid berkumpul.
+- [ ] **arab-x18** [vocab-sekolah/match] Antara padanan perkataan Arab di sekolah berikut, yang manakah BETUL?
+  - Jawapan: مقصف — kantin
+  - Penerangan: مقصف (maqsaf) bermaksud kantin tempat murid membeli makanan.
+- [ ] **arab-x19** [vocab-sekolah/mcq] Ayat هذا كتاب bermaksud…
+  - Jawapan: Ini buku
+  - Penerangan: هذا (hadha) bermaksud 'ini' untuk perkataan lelaki seperti كتاب (buku), jadi هذا كتاب bermaksud ini buku.
+- [ ] **arab-x20** [vocab-sekolah/order] Susun perkataan berikut menjadi ayat 'Saya pergi ke sekolah':
+  - Jawapan: أنا → أذهب → إلى → المدرسة
+  - Penerangan: أنا (ana) = saya, أذهب (adhhab) = pergi, إلى (ila) = ke, المدرسة (al-madrasah) = sekolah.
+- [ ] **arab-x21** [vocab-keluarga/mcq] Perkataan زوج bermaksud…
+  - Jawapan: suami
+  - Penerangan: زوج (zawj) bermaksud suami.
+- [ ] **arab-x22** [vocab-keluarga/mcq] Perkataan زوجة bermaksud…
+  - Jawapan: isteri
+  - Penerangan: زوجة (zawjah) bermaksud isteri, pasangan kepada زوج (suami).
+- [ ] **arab-x23** [vocab-keluarga/fill] Perkataan Arab bagi 'kanak-kanak' ialah ____.
+  - Jawapan: طفل
+  - Penerangan: طفل (tifl) bermaksud kanak-kanak.
+- [ ] **arab-x24** [vocab-keluarga/mcq] Perkataan رضيع bermaksud…
+  - Jawapan: bayi
+  - Penerangan: رضيع (radi') bermaksud bayi yang masih menyusu.
+- [ ] **arab-x25** [vocab-keluarga/mcq] Perkataan عم bermaksud…
+  - Jawapan: bapa saudara sebelah bapa
+  - Penerangan: عم ('amm) bermaksud bapa saudara sebelah bapa, iaitu saudara lelaki bapa.
+- [ ] **arab-x26** [vocab-keluarga/fill] Perkataan Arab bagi 'bapa saudara sebelah ibu' ialah ____.
+  - Jawapan: خال
+  - Penerangan: خال (khal) bermaksud bapa saudara sebelah ibu, iaitu saudara lelaki ibu.
+- [ ] **arab-x27** [vocab-keluarga/mcq] Ucapan كيف حالك bermaksud…
+  - Jawapan: Apa khabar?
+  - Penerangan: كيف حالك (kayfa haluk) bermaksud apa khabar, digunakan untuk bertanya khabar seseorang.
+- [ ] **arab-x28** [vocab-keluarga/mcq] Jawapan أنا بخير bermaksud…
+  - Jawapan: Saya sihat dan baik-baik sahaja
+  - Penerangan: أنا بخير (ana bikhayr) bermaksud saya sihat dan baik-baik sahaja, jawapan kepada كيف حالك.
+- [ ] **arab-x29** [vocab-keluarga/match] Padankan ucapan Arab dengan maksudnya yang betul:
+  - Jawapan: صباح الخير — selamat pagi
+  - Penerangan: صباح الخير (sabah al-khayr) bermaksud selamat pagi; مساء الخير pula selamat petang.
+- [ ] **arab-x30** [vocab-keluarga/order] Susun perbualan berikut mengikut urutan yang betul:
+  - Jawapan: السلام عليكم → كيف حالك؟ → أنا بخير شكرا → إلى اللقاء
+  - Penerangan: Perbualan bermula dengan salam, bertanya khabar, menjawab dengan baik dan berterima kasih, kemudian mengucapkan selamat tinggal.
+- [ ] **arab-x31** [vocab-nombor/mcq] Perkataan ستة عشر bermaksud nombor…
+  - Jawapan: 16
+  - Penerangan: ستة عشر (sittata 'ashar) bermaksud enam belas (16).
+- [ ] **arab-x32** [vocab-nombor/mcq] Perkataan سبعة عشر bermaksud nombor…
+  - Jawapan: 17
+  - Penerangan: سبعة عشر (sab'ata 'ashar) bermaksud tujuh belas (17).
+- [ ] **arab-x33** [vocab-nombor/fill] Perkataan Arab bagi nombor 18 ialah ____.
+  - Jawapan: ثمانية عشر
+  - Penerangan: ثمانية عشر (thamaniyata 'ashar) bermaksud lapan belas (18).
+- [ ] **arab-x34** [vocab-nombor/mcq] Perkataan تسعة عشر bermaksud nombor…
+  - Jawapan: 19
+  - Penerangan: تسعة عشر (tis'ata 'ashar) bermaksud sembilan belas (19).
+- [ ] **arab-x35** [vocab-nombor/mcq] Perkataan عشرون bermaksud nombor…
+  - Jawapan: 20
+  - Penerangan: عشرون ('ishrun) bermaksud dua puluh (20).
+- [ ] **arab-x36** [vocab-nombor/order] Susun nombor Arab dari 16 hingga 20:
+  - Jawapan: ستة عشر → سبعة عشر → ثمانية عشر → تسعة عشر → عشرون
+  - Penerangan: Nombor 16 hingga 20: sittata 'ashar, sab'ata 'ashar, thamaniyata 'ashar, tis'ata 'ashar, 'ishrun.
+- [ ] **arab-x37** [vocab-nombor/mcq] Perkataan ثلاثون bermaksud nombor…
+  - Jawapan: 30
+  - Penerangan: ثلاثون (thalathun) bermaksud tiga puluh (30).
+- [ ] **arab-x38** [vocab-nombor/fill] Perkataan Arab bagi nombor 40 ialah ____.
+  - Jawapan: أربعون
+  - Penerangan: أربعون (arba'un) bermaksud empat puluh (40).
+- [ ] **arab-x39** [vocab-nombor/match] Padankan nombor Arab dengan angkanya yang betul:
+  - Jawapan: خمسون — 50
+  - Penerangan: خمسون (khamsun) bermaksud lima puluh (50); مائة pula bermaksud seratus (100).
+- [ ] **arab-x40** [vocab-nombor/order] Susun nombor Arab berikut dari yang paling kecil kepada yang paling besar:
+  - Jawapan: عشرون → ثلاثون → أربعون → خمسون → مائة
+  - Penerangan: Urutan menaik: عشرون (20), ثلاثون (30), أربعون (40), خمسون (50), مائة (100).
+
+## Amali Solat & Wudhu (40 soalan)
+
+- [ ] **amali-x1** [wudhu/mcq] Tayamum dilakukan apabila…
+  - Jawapan: tiada air atau tidak mampu menggunakan air kerana sakit
+  - Penerangan: Tayamum ialah ganti wudhu apabila tiada air atau air memudaratkan kerana sakit. (Surah Al-Ma'idah, ayat 6)
+- [ ] **amali-x2** [wudhu/mcq] Tayamum menggunakan…
+  - Jawapan: debu tanah yang suci
+  - Penerangan: Tayamum menggunakan debu tanah yang suci kerana ia menggantikan air apabila air tiada.
+- [ ] **amali-x3** [wudhu/order] Susun amalan tayamum berikut mengikut urutan yang betul:
+  - Jawapan: Niat tayamum → Tepuk kedua-dua tangan pada tanah atau debu yang suci → Sapu muka dengan kedua-dua tangan → Sapu kedua-dua tangan hingga ke siku
+  - Penerangan: Tayamum bermula dengan niat, kemudian menyapu muka dan kedua-dua tangan hingga ke siku dengan debu yang suci.
+- [ ] **amali-x4** [wudhu/fill] Anggota yang disapu dalam tayamum ialah muka dan ____.
+  - Jawapan: kedua-dua tangan
+  - Penerangan: Dalam tayamum, anggota yang disapu ialah muka dan kedua-dua tangan hingga ke siku.
+- [ ] **amali-x5** [wudhu/mcq] Amalan sunat sebelum berwudhu yang digalakkan oleh Nabi SAW ialah…
+  - Jawapan: bersiwak (menggosok gigi)
+  - Penerangan: Bersiwak membersihkan mulut sebelum berwudhu dan solat; Nabi SAW menggalakkannya tetapi tidak mewajibkannya kerana tidak mahu memberatkan umatnya. (Riwayat Bukhari & Muslim)
+- [ ] **amali-x6** [wudhu/mcq] Semasa berwudhu, disunatkan mendahulukan anggota sebelah…
+  - Jawapan: kanan
+  - Penerangan: Mendahulukan anggota kanan ialah sunat wudhu kerana Nabi SAW suka mendahulukan yang kanan dalam perkara yang baik.
+- [ ] **amali-x7** [wudhu/mcq] Ali berwudhu tetapi terlupa membasuh sikunya. Wudhunya…
+  - Jawapan: tidak sah kerana membasuh tangan hingga siku ialah rukun wudhu
+  - Penerangan: Membasuh tangan hingga ke siku ialah rukun wudhu, jadi tertinggalnya menjadikan wudhu tidak sah.
+- [ ] **amali-x8** [wudhu/mcq] Siti membasuh kaki sebelum membasuh muka semasa berwudhu. Wudhunya tidak sah kerana…
+  - Jawapan: dia tidak mengikut tertib rukun wudhu
+  - Penerangan: Tertib ialah rukun wudhu, jadi anggota mesti dibasuh mengikut susunan yang betul.
+- [ ] **amali-x9** [wudhu/match] Padankan perkara wudhu dengan penerangannya yang betul:
+  - Jawapan: Tayamum — ganti wudhu apabila tiada air
+  - Penerangan: Tayamum menggantikan wudhu apabila tiada air; siwak pula sunat, manakala menyapu kepala dan membasuh muka ialah rukun.
+- [ ] **amali-x10** [wudhu/mcq] Menyapu kepala dengan tangan yang kering tanpa air semasa berwudhu…
+  - Jawapan: tidak sah kerana rukun menyapu kepala mesti dengan air
+  - Penerangan: Rukun menyapu kepala mesti dilakukan dengan air, jadi tangan yang kering tidak menyempurnakan rukun itu.
+- [ ] **amali-x11** [rukun-solat/mcq] Bagi orang yang mampu, berdiri tegak semasa solat fardu hukumnya…
+  - Jawapan: rukun (wajib)
+  - Penerangan: Berdiri ialah rukun solat bagi yang mampu; orang yang tidak mampu boleh solat duduk atau berbaring mengikut kemampuan. (Riwayat Bukhari)
+- [ ] **amali-x12** [rukun-solat/mcq] Mengangkat kedua-dua tangan setentang bahu atau telinga semasa takbiratulihram hukumnya…
+  - Jawapan: sunat
+  - Penerangan: Mengangkat tangan semasa takbiratulihram ialah sunat hai'ah yang menyempurnakan solat, manakala lafaz takbir itu sendiri ialah rukun.
+- [ ] **amali-x13** [rukun-solat/fill] Selepas takbiratulihram, disunatkan meletakkan tangan kanan di atas tangan kiri di ____.
+  - Jawapan: dada
+  - Penerangan: Meletakkan tangan kanan di atas tangan kiri di dada ialah sunat semasa berdiri membaca Al-Fatihah.
+- [ ] **amali-x14** [rukun-solat/mcq] Membaca tahiyat akhir dalam solat hukumnya…
+  - Jawapan: rukun solat
+  - Penerangan: Membaca tahiyat akhir ialah rukun solat, jadi solat tidak sah jika ditinggalkan.
+- [ ] **amali-x15** [rukun-solat/mcq] Duduk tahiyat akhir dilakukan dengan cara duduk…
+  - Jawapan: tawarruk
+  - Penerangan: Duduk tawarruk ialah cara duduk pada tahiyat akhir, manakala duduk iftirasy digunakan pada tahiyat awal dan duduk antara dua sujud.
+- [ ] **amali-x16** [rukun-solat/match] Padankan perbuatan solat dengan penerangannya yang betul:
+  - Jawapan: Duduk iftirasy — duduk antara dua sujud dan tahiyat awal
+  - Penerangan: Duduk iftirasy digunakan antara dua sujud dan pada tahiyat awal; tawarruk pula untuk tahiyat akhir.
+- [ ] **amali-x17** [rukun-solat/mcq] Salam yang menjadi rukun solat ialah salam…
+  - Jawapan: pertama ke kanan
+  - Penerangan: Salam pertama ke kanan ialah rukun yang mengakhiri solat, manakala salam kedua ke kiri ialah sunat.
+- [ ] **amali-x18** [rukun-solat/mcq] Melakukan rukun solat mengikut susunan yang betul dipanggil…
+  - Jawapan: tertib
+  - Penerangan: Tertib bermaksud melakukan rukun solat mengikut susunan yang ditetapkan, dan ia sendiri ialah rukun solat.
+- [ ] **amali-x19** [rukun-solat/order] Susun perbuatan pada rakaat terakhir solat mengikut tertib:
+  - Jawapan: Sujud kedua → Duduk tahiyat akhir → Membaca tahiyat akhir dan selawat → Memberi salam
+  - Penerangan: Rakaat terakhir diakhiri dengan sujud kedua, duduk tahiyat akhir, membaca tahiyat dan selawat, kemudian salam.
+- [ ] **amali-x20** [rukun-solat/mcq] Makmum masbuk yang sempat rukuk bersama imam dikira…
+  - Jawapan: mendapat rakaat itu
+  - Penerangan: Makmum masbuk mendapat rakaat itu apabila sempat rukuk dan bertuma'ninah bersama imam sebelum imam bangun iktidal.
+- [ ] **amali-x21** [bacaan/mcq] Doa iftitah dibaca…
+  - Jawapan: selepas takbiratulihram sebelum Al-Fatihah
+  - Penerangan: Doa iftitah ialah bacaan pembuka solat yang dibaca selepas takbiratulihram dan sebelum Al-Fatihah.
+- [ ] **amali-x22** [bacaan/mcq] Hukum membaca doa iftitah ialah…
+  - Jawapan: sunat
+  - Penerangan: Doa iftitah ialah sunat hai'ah; solat tetap sah tanpanya tetapi membacanya menyempurnakan solat.
+- [ ] **amali-x23** [bacaan/fill] Doa iftitah bermula dengan lafaz 'Allahu akbar ____'.
+  - Jawapan: kabira
+  - Penerangan: Doa iftitah bermula 'Allahu akbar kabira, walhamdulillahi kathira' yang memuji kebesaran Allah.
+- [ ] **amali-x24** [bacaan/mcq] Sebelum membaca Al-Fatihah dalam solat, disunatkan membaca…
+  - Jawapan: taawuz (A'udhu billahi minasy syaitanir rajim)
+  - Penerangan: Taawuz dibaca untuk berlindung dengan Allah daripada syaitan sebelum membaca Al-Fatihah.
+- [ ] **amali-x25** [bacaan/mcq] Selepas imam selesai membaca Al-Fatihah, makmum disunatkan mengucapkan…
+  - Jawapan: Amin
+  - Penerangan: Mengucapkan amin selepas Al-Fatihah ialah sunat; amin bermaksud ya Allah, perkenankanlah doa kami.
+- [ ] **amali-x26** [bacaan/mcq] Bacaan tahiyat bermula dengan lafaz…
+  - Jawapan: Attahiyyatul mubarakatus salawatu tayyibatu lillah
+  - Penerangan: Bacaan tahiyat bermula dengan 'Attahiyyatul mubarakatus salawatu tayyibatu lillah' yang mengandungi pujian dan selawat.
+- [ ] **amali-x27** [bacaan/fill] Dalam tahiyat akhir, selepas bacaan tahiyat kita membaca ____ ke atas Nabi Muhammad SAW.
+  - Jawapan: selawat
+  - Penerangan: Membaca selawat ke atas Nabi SAW dalam tahiyat akhir ialah rukun solat.
+- [ ] **amali-x28** [bacaan/match] Padankan bacaan solat dengan tempatnya yang betul:
+  - Jawapan: Doa iftitah — dibaca selepas takbiratulihram
+  - Penerangan: Doa iftitah dibaca selepas takbiratulihram sebagai pembuka solat.
+- [ ] **amali-x29** [bacaan/mcq] Lafaz 'Rabbighfirli' dalam bacaan duduk antara dua sujud bermaksud…
+  - Jawapan: Ya Tuhanku, ampunilah aku
+  - Penerangan: 'Rabbighfirli' bermaksud ya Tuhanku, ampunilah aku; kita memohon keampunan Allah semasa duduk antara dua sujud.
+- [ ] **amali-x30** [bacaan/order] Susun bacaan dalam satu rakaat solat mengikut urutan:
+  - Jawapan: Takbiratulihram → Doa iftitah → Surah Al-Fatihah → Tasbih rukuk → Tasbih sujud
+  - Penerangan: Bacaan rakaat bermula dengan takbiratulihram, doa iftitah, Al-Fatihah, kemudian tasbih rukuk dan tasbih sujud.
+- [ ] **amali-x31** [batal-solat/mcq] Bergerak-gerak sebanyak tiga kali berturut-turut tanpa keperluan semasa solat…
+  - Jawapan: membatalkan solat
+  - Penerangan: Pergerakan yang banyak dan berturut-turut tanpa keperluan membatalkan solat kerana solat memerlukan kekhusyukan dan ketenangan.
+- [ ] **amali-x32** [batal-solat/mcq] Terbuka aurat dengan sengaja semasa solat menyebabkan solat…
+  - Jawapan: terbatal
+  - Penerangan: Menutup aurat ialah syarat sah solat, jadi membuka aurat dengan sengaja membatalkan solat.
+- [ ] **amali-x33** [batal-solat/fill] Berniat untuk ____ solat di tengah-tengah solat membatalkan solat tersebut.
+  - Jawapan: memutuskan (berhenti)
+  - Penerangan: Niat ialah rukun solat, jadi berniat memutuskan solat di pertengahannya membatalkan solat.
+- [ ] **amali-x34** [batal-solat/mcq] Pakaian terkena najis semasa solat dan tidak dibuang dengan segera. Solat itu…
+  - Jawapan: terbatal kerana tidak suci daripada najis
+  - Penerangan: Suci daripada najis ialah syarat sah solat, jadi najis yang tidak dibuang segera membatalkan solat.
+- [ ] **amali-x35** [batal-solat/mcq] Makmum yang mendahului imam dengan sengaja, contohnya rukuk sebelum imam, solatnya…
+  - Jawapan: tidak sah kerana makmum wajib mengikut imam
+  - Penerangan: Makmum wajib mengikut pergerakan imam dan dilarang mendahuluinya, jadi mendahului imam dengan sengaja membatalkan solat makmum.
+- [ ] **amali-x36** [batal-solat/mcq] Yang manakah TIDAK membatalkan solat?
+  - Jawapan: Menangis kerana takutkan Allah
+  - Penerangan: Menangis kerana takutkan Allah tidak membatalkan solat kerana ia tanda kekhusyukan, berbeza dengan makan, bercakap dan keluar angin.
+- [ ] **amali-x37** [batal-solat/match] Padankan perbuatan semasa solat dengan hukumnya yang betul:
+  - Jawapan: Pengsan semasa solat — membatalkan solat
+  - Penerangan: Pengsan membatalkan solat kerana hilang akal; batuk kecil, senyum dan bergerak sedikit untuk membetulkan saf tidak membatalkannya.
+- [ ] **amali-x38** [batal-solat/mcq] Tertidur nyenyak sehingga hilang kesedaran semasa solat…
+  - Jawapan: membatalkan solat kerana hilang akal dan wudhu terbatal
+  - Penerangan: Tidur nyenyak membatalkan wudhu dan menghilangkan kesedaran, jadi solat juga terbatal.
+- [ ] **amali-x39** [batal-solat/order] Susun tindakan apabila wudhu terbatal semasa solat berjemaah:
+  - Jawapan: Berhenti solat kerana solat telah terbatal → Keluar dari saf dengan sopan → Ambil wudhu semula → Solat semula dari awal
+  - Penerangan: Apabila wudhu terbatal, solat turut terbatal; kita keluar dengan sopan, mengambil wudhu dan solat semula.
+- [ ] **amali-x40** [batal-solat/mcq] Sujud sahwi dilakukan apabila kita…
+  - Jawapan: terlupa melakukan perkara sunat dalam solat seperti terlupa tahiyat awal
+  - Penerangan: Sujud sahwi menampung kekurangan kerana terlupa sunat ab'ad seperti tahiyat awal; rukun yang tertinggal pula mesti dilakukan dan tidak boleh diganti dengan sujud sahwi.
+
+## Penghayatan Cara Hidup Islam (40 soalan)
+
+- [ ] **pchi-x1** [adab-harian/mcq] Adab berpakaian yang baik ialah…
+  - Jawapan: memakai pakaian yang bersih, kemas dan menutup aurat
+  - Penerangan: Pakaian yang bersih, kemas dan menutup aurat menjaga maruah diri dan disukai Allah yang mencintai keindahan dan kebersihan.
+- [ ] **pchi-x2** [adab-harian/mcq] Apabila menaiki kenderaan, adab yang baik ialah…
+  - Jawapan: membaca doa naik kenderaan dan memberi tempat duduk kepada orang tua
+  - Penerangan: Membaca doa naik kenderaan mengingatkan kita bahawa kenderaan ialah nikmat Allah, dan memberi tempat duduk kepada orang tua ialah akhlak terpuji.
+- [ ] **pchi-x3** [adab-harian/mcq] Semasa melawat orang sakit, adab yang terpuji ialah…
+  - Jawapan: mendoakan kesembuhannya dan tidak berlama-lama mengganggu rehatnya
+  - Penerangan: Melawat orang sakit digalakkan dalam Islam; kita mendoakan kesembuhannya dan menjaga supaya tidak mengganggu rehatnya.
+- [ ] **pchi-x4** [adab-harian/fill] Apabila bertamu ke rumah orang, kita hendaklah memberi ____ dan menunggu izin sebelum masuk.
+  - Jawapan: salam
+  - Penerangan: Memberi salam dan meminta izin sebelum masuk rumah orang ialah adab bertamu yang diajar dalam al-Quran. (Surah An-Nur, ayat 27)
+- [ ] **pchi-x5** [adab-harian/mcq] Antara adab sebelum tidur ialah…
+  - Jawapan: berwudhu dan membaca doa tidur
+  - Penerangan: Berwudhu sebelum tidur ialah sunat yang menjadikan tidur kita dalam keadaan suci, diikuti doa tidur.
+- [ ] **pchi-x6** [adab-harian/match] Padankan adab harian dengan perbuatan yang betul:
+  - Jawapan: Adab berpakaian — pakai pakaian bersih dan menutup aurat
+  - Penerangan: Berpakaian bersih dan menutup aurat ialah adab berpakaian yang menjaga maruah dan kebersihan diri.
+- [ ] **pchi-x7** [adab-harian/order] Susun adab bertamu ke rumah orang mengikut urutan:
+  - Jawapan: Beri salam di pintu → Tunggu izin tuan rumah → Masuk dengan sopan → Duduk di tempat yang disediakan
+  - Penerangan: Adab bertamu bermula dengan salam dan izin tuan rumah, kemudian masuk dan duduk dengan sopan.
+- [ ] **pchi-x8** [solat-berjemaah/mcq] Kelebihan saf pertama dalam solat berjemaah ialah…
+  - Jawapan: pahalanya paling besar dan paling hampir dengan imam
+  - Penerangan: Nabi SAW menggalakkan umatnya bersegera ke saf pertama kerana besar kelebihannya. (Riwayat Bukhari & Muslim)
+- [ ] **pchi-x9** [solat-berjemaah/mcq] Apabila mendengar azan, kita disunatkan…
+  - Jawapan: menjawab azan mengikut lafaz muazin
+  - Penerangan: Menjawab azan ialah sunat; kita mengulang lafaz muazin sebagai tanda menyahut seruan solat.
+- [ ] **pchi-x10** [solat-berjemaah/fill] Apabila muazin melaungkan 'Hayya 'alal falah', kita menjawab 'La hawla wa la quwwata illa ____'.
+  - Jawapan: billah
+  - Penerangan: Jawapan bagi 'Hayya 'ala' ialah 'La hawla wa la quwwata illa billah' yang bermaksud tiada daya dan kekuatan melainkan dengan pertolongan Allah.
+- [ ] **pchi-x11** [solat-berjemaah/mcq] Tugas imam dalam solat berjemaah ialah…
+  - Jawapan: memimpin solat dan membaca bacaan dengan jelas
+  - Penerangan: Imam memimpin solat berjemaah dan makmum mengikut pergerakan serta bacaannya.
+- [ ] **pchi-x12** [solat-berjemaah/mcq] Adab pada hari Jumaat sebelum solat Jumaat ialah…
+  - Jawapan: mandi, memakai pakaian bersih dan datang awal ke masjid
+  - Penerangan: Mandi, berpakaian bersih dan datang awal ialah adab hari Jumaat supaya kita bersedia mendengar khutbah dan solat dengan tenang.
+- [ ] **pchi-x13** [solat-berjemaah/match] Padankan peranan dalam solat berjemaah dengan tugasnya yang betul:
+  - Jawapan: Imam — memimpin solat berjemaah
+  - Penerangan: Imam memimpin solat berjemaah; bilal melaungkan azan dan khatib membaca khutbah.
+- [ ] **pchi-x14** [solat-berjemaah/order] Susun adab dari mendengar azan hingga solat berjemaah:
+  - Jawapan: Dengar dan jawab azan → Ambil wudhu → Pergi ke masjid dengan tenang → Berdiri rapat dalam saf
+  - Penerangan: Apabila azan berkumandang, kita menjawabnya, berwudhu, pergi ke masjid dengan tenang dan berdiri rapat dalam saf.
+- [ ] **pchi-x15** [puasa-zakat/mcq] Antara adab berpuasa yang baik ialah…
+  - Jawapan: menjaga lidah daripada berkata kasar dan mengumpat
+  - Penerangan: Puasa bukan sahaja menahan lapar dan dahaga, malah menahan diri daripada perkataan dan perbuatan yang buruk. (Riwayat Bukhari)
+- [ ] **pchi-x16** [puasa-zakat/mcq] Perbezaan zakat dengan sedekah ialah…
+  - Jawapan: zakat wajib bagi yang cukup syarat, sedekah sunat dan boleh diberi bila-bila masa
+  - Penerangan: Zakat ialah kewajipan apabila cukup syarat seperti nisab dan haul, manakala sedekah ialah pemberian sunat pada bila-bila masa.
+- [ ] **pchi-x17** [puasa-zakat/mcq] Memberi makan kepada orang yang berbuka puasa…
+  - Jawapan: mendapat pahala seperti pahala orang yang berpuasa itu
+  - Penerangan: Nabi SAW menyatakan orang yang memberi makan kepada orang yang berbuka mendapat pahala seumpama pahala orang yang berpuasa itu. (Riwayat Tirmizi)
+- [ ] **pchi-x18** [puasa-zakat/fill] Doa berbuka 'Allahumma laka sumtu' bermaksud 'Ya Allah, untuk-Mu aku ____'.
+  - Jawapan: berpuasa
+  - Penerangan: 'Allahumma laka sumtu' bermaksud ya Allah, untuk-Mu aku berpuasa, sebagai tanda puasa dilakukan kerana Allah.
+- [ ] **pchi-x19** [puasa-zakat/mcq] Zakat fitrah wajib dikeluarkan oleh…
+  - Jawapan: setiap orang Islam yang mempunyai lebihan makanan pada malam raya
+  - Penerangan: Zakat fitrah wajib ke atas setiap orang Islam yang mempunyai lebihan makanan untuk dirinya dan tanggungannya pada malam raya.
+- [ ] **pchi-x20** [puasa-zakat/match] Padankan istilah Ramadan dengan maksudnya yang betul:
+  - Jawapan: Sedekah — pemberian sunat yang boleh diberi bila-bila masa
+  - Penerangan: Sedekah ialah pemberian sunat pada bila-bila masa; sahur pula makan sebelum fajar dan iftar ialah berbuka puasa.
+- [ ] **pchi-x21** [puasa-zakat/order] Susun adab berbuka puasa mengikut urutan:
+  - Jawapan: Baca doa berbuka → Berbuka dengan kurma atau air → Solat Maghrib → Makan dengan sederhana
+  - Penerangan: Berbuka dimulakan dengan doa dan kurma atau air, kemudian solat Maghrib dan makan dengan sederhana.
+- [ ] **pchi-x22** [adab-masjid/mcq] Melintas di hadapan orang yang sedang solat…
+  - Jawapan: dilarang kerana mengganggu orang yang solat
+  - Penerangan: Nabi SAW melarang melintas di hadapan orang yang solat kerana ia mengganggu kekhusyukannya. (Riwayat Bukhari & Muslim)
+- [ ] **pchi-x23** [adab-masjid/mcq] Sebelum solat berjemaah di masjid, telefon bimbit hendaklah…
+  - Jawapan: dimatikan atau diletakkan dalam mod senyap
+  - Penerangan: Mematikan atau menyenyapkan telefon menjaga ketenangan masjid dan tidak mengganggu jemaah yang sedang solat.
+- [ ] **pchi-x24** [adab-masjid/mcq] Pakaian yang sesuai untuk ke masjid ialah…
+  - Jawapan: pakaian bersih, kemas dan menutup aurat
+  - Penerangan: Memakai pakaian bersih dan kemas ke masjid ialah tanda menghormati rumah Allah dan menjaga kesucian solat.
+- [ ] **pchi-x25** [adab-masjid/fill] Doa masuk masjid 'Allahummaftah li abwaba rahmatik' bermaksud 'Ya Allah, bukakanlah untukku pintu-pintu ____-Mu'.
+  - Jawapan: rahmat
+  - Penerangan: Doa masuk masjid memohon Allah membuka pintu rahmat-Nya kepada kita yang datang untuk beribadat.
+- [ ] **pchi-x26** [adab-masjid/mcq] Kamu melihat sampah di tangga masjid. Tindakan yang terpuji ialah…
+  - Jawapan: kutip dan buang ke dalam tong sampah
+  - Penerangan: Menjaga kebersihan masjid ialah tanggungjawab bersama kerana masjid ialah rumah Allah.
+- [ ] **pchi-x27** [adab-masjid/match] Padankan adab di masjid dengan perbuatan yang betul:
+  - Jawapan: Telefon di masjid — letak dalam mod senyap sebelum solat
+  - Penerangan: Menyenyapkan telefon sebelum solat menjaga ketenangan masjid dan kekhusyukan jemaah.
+- [ ] **pchi-x28** [adab-masjid/order] Susun adab masuk masjid hingga duduk mengikut urutan:
+  - Jawapan: Langkah kaki kanan dan baca doa masuk masjid → Solat tahiyatul masjid dua rakaat → Duduk dengan tenang → Baca al-Quran atau berzikir sementara menunggu solat
+  - Penerangan: Kita masuk masjid dengan kaki kanan dan doa, solat tahiyatul masjid, kemudian duduk berzikir atau membaca al-Quran.
+- [ ] **pchi-x29** [kebersihan/mcq] Menjaga kebersihan pakaian penting kerana…
+  - Jawapan: pakaian bersih disukai Allah dan menjaga kesihatan
+  - Penerangan: Pakaian yang bersih menjaga kesihatan dan keselesaan, dan Allah menyukai orang yang menjaga kebersihan.
+- [ ] **pchi-x30** [kebersihan/mcq] Sebelum menyediakan makanan, kita hendaklah…
+  - Jawapan: membasuh tangan dan memastikan bahan makanan bersih
+  - Penerangan: Membasuh tangan dan memastikan bahan serta peralatan bersih mengelakkan kuman dan penyakit daripada makanan.
+- [ ] **pchi-x31** [kebersihan/mcq] Sampah hendaklah dibuang…
+  - Jawapan: ke dalam tong sampah
+  - Penerangan: Membuang sampah ke dalam tong sampah menjaga kebersihan persekitaran dan mengelakkan penyakit.
+- [ ] **pchi-x32** [kebersihan/fill] Semasa berwudhu, kita hendaklah menggunakan air dengan ____ dan tidak membazir.
+  - Jawapan: berhemat
+  - Penerangan: Nabi SAW berwudhu dengan air yang sedikit, jadi kita hendaklah berhemat dan tidak membazir air. (Riwayat Bukhari & Muslim)
+- [ ] **pchi-x33** [kebersihan/match] Padankan amalan kebersihan dengan perbuatan yang betul:
+  - Jawapan: Kebersihan pakaian — basuh dan keringkan pakaian yang kotor
+  - Penerangan: Membasuh dan mengeringkan pakaian yang kotor menjaga kebersihan pakaian dan kesihatan diri.
+- [ ] **pchi-x34** [kebersihan/order] Susun langkah menjaga kebersihan bilik mengikut urutan:
+  - Jawapan: Kemas tempat tidur → Susun buku dan pakaian → Sapu lantai bilik → Buang sampah ke dalam tong sampah
+  - Penerangan: Bilik yang bersih bermula dengan mengemas tempat tidur dan menyusun barang, kemudian menyapu lantai dan membuang sampah.
+- [ ] **pchi-x35** [tolong-menolong/mcq] Gotong-royong membersihkan kawasan sekolah ialah contoh…
+  - Jawapan: tolong-menolong dalam kebaikan
+  - Penerangan: Gotong-royong ialah tolong-menolong dalam kebaikan yang diperintah Allah. (Surah Al-Ma'idah, ayat 2)
+- [ ] **pchi-x36** [tolong-menolong/mcq] Rakan kamu lemah dalam pelajaran Matematik. Cara menolongnya yang baik ialah…
+  - Jawapan: mengajarnya dengan sabar selepas kelas
+  - Penerangan: Mengajar rakan dengan sabar membantunya memahami pelajaran, berbeza dengan membuatkan kerja rumahnya yang tidak membantunya belajar.
+- [ ] **pchi-x37** [tolong-menolong/mcq] Menghormati jiran termasuk…
+  - Jawapan: tidak mengganggu jiran dengan bunyi bising dan bertegur sapa dengan baik
+  - Penerangan: Nabi SAW berpesan supaya kita berbuat baik kepada jiran dan tidak menyakitinya. (Riwayat Bukhari & Muslim)
+- [ ] **pchi-x38** [tolong-menolong/fill] Membantu orang yang ditimpa kesusahan ialah perbuatan yang disukai ____.
+  - Jawapan: Allah
+  - Penerangan: Allah menyukai orang yang membantu saudaranya yang dalam kesusahan dan membalasnya dengan pertolongan-Nya.
+- [ ] **pchi-x39** [tolong-menolong/match] Padankan perbuatan tolong-menolong dengan maksudnya yang betul:
+  - Jawapan: Gotong-royong — bekerja bersama-sama membersihkan kawasan
+  - Penerangan: Gotong-royong bermaksud bekerja bersama-sama, contohnya membersihkan kawasan sekolah atau kampung.
+- [ ] **pchi-x40** [tolong-menolong/order] Susun cara menolong rakan yang kehilangan pensel mengikut urutan:
+  - Jawapan: Tanya khabar dan dengar masalah rakan → Pinjamkan pensel kepadanya → Ajak rakan mencari penselnya selepas kelas → Ucapkan kata-kata semangat kepadanya
+  - Penerangan: Kita mendengar masalah rakan, meminjamkan pensel, membantunya mencari pensel yang hilang dan memberi kata semangat.
+

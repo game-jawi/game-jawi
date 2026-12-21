@@ -40,6 +40,7 @@ import {
 } from "./cuti-data";
 import { belumSiapSummaryLine, buildBelumSiap, type BelumSiapItem } from "./belum-siap";
 import { loadMiniProgress, totalMiniCompletions, totalMiniPlays, type MiniGameId } from "./mini-data";
+import { notaFor } from "./nota-data";
 import { BACKEND_BASE } from "./chat-data";
 
 type Persist = (p: Progress) => void;
@@ -685,6 +686,61 @@ function ExamPlayer({
   );
 }
 
+// ── Nota Pantas ─────────────────────────────────────────────────────────────
+export function NotaView({ subject, lang, onClose }: { subject: UpkkSubjectId; lang: Lang; onClose: () => void }) {
+  const t = STR[lang];
+  const nota = notaFor(subject);
+  const subj = UPKK_SUBJECTS.find((s) => s.id === subject);
+  const sections = lang === "en" ? nota.en : nota.sections;
+  return (
+    <div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm" data-nota={subject}>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold tracking-wide text-[var(--dim)]">{t.notaTitle} · {nota.code}</p>
+          <h3 className="font-display text-xl font-bold" style={{ color: subj?.color }}>{subj ? subjLabel(subj, lang) : nota.label}</h3>
+        </div>
+        <button onClick={onClose} className="shrink-0 rounded-full bg-[var(--sand)] px-3 py-1.5 text-sm font-bold" aria-label={t.notaClose}>
+          {t.notaClose}
+        </button>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">{lang === "en" ? nota.introEn : nota.intro}</p>
+      {sections.map((sec) => (
+        <div key={sec.h} className="mt-4">
+          <h4 className="font-display text-base font-bold">{sec.h}</h4>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+            {sec.points.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {nota.table && lang !== "en" && (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr>
+                {nota.table.head.map((h) => (
+                  <th key={h} className="border border-[var(--border)] bg-[var(--accent)] px-2 py-1.5 text-left font-bold text-white">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {nota.table.rows.map((r, i) => (
+                <tr key={i}>
+                  {r.map((c, j) => (
+                    <td key={j} className="border border-[var(--border)] px-2 py-1.5">{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="mt-4 text-center text-sm font-bold text-[var(--accent)]">{t.notaThenLatih}</p>
+    </div>
+  );
+}
+
 // ── Latih Tubi ──────────────────────────────────────────────────────────────
 export function LatihView({
   progress,
@@ -709,6 +765,7 @@ export function LatihView({
   const [playing, setPlaying] = useState<{ mode: "latihan" | "simulasi"; questions: DrillQ[]; title: string } | null>(null);
   const [exam, setExam] = useState<{ subject: UpkkSubjectId; paper: PaperItem[]; seed: number; initial?: { answers: (number | string[] | null)[]; written: string[]; selfMarks: (number | null)[]; secondsLeft: number } } | null>(null);
   const [jawiMode, setJawiMode] = useState(false);
+  const [showNota, setShowNota] = useState(false);
   const [result, setResult] = useState<{ results: { subject: string; topic: string; correct: boolean }[]; sim: boolean; marks?: number } | null>(null);
 
   useEffect(() => {
@@ -870,6 +927,7 @@ export function LatihView({
               onClick={() => {
                 setSubject(s.id);
                 setTopic("all");
+                setShowNota(false);
                 sfxTap();
               }}
               aria-pressed={subject === s.id}
@@ -906,12 +964,25 @@ export function LatihView({
               </button>
             ))}
           </div>
-          <button onClick={startLatihan} className="font-display mt-4 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white">
+          <button
+            onClick={() => {
+              setShowNota(!showNota);
+              sfxTap();
+            }}
+            aria-expanded={showNota}
+            className="font-display mt-4 w-full rounded-2xl border-2 border-[var(--accent)] bg-white px-4 py-3 text-base font-bold text-[var(--accent)]"
+          >
+            {t.notaRead} — {subjLabel(subj, lang)}
+          </button>
+          <p className="mt-1 text-center text-xs text-[var(--dim)]">{t.notaIntro}</p>
+          <button onClick={startLatihan} className="font-display mt-3 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-lg font-bold text-white">
             {t.latihModeLatihan} — {t.latihStart}
           </button>
           <p className="mt-1 text-center text-xs text-[var(--dim)]">{t.latihModeLatihanDesc}</p>
         </div>
       )}
+
+      {subj && showNota && <NotaView subject={subj.id} lang={lang} onClose={() => setShowNota(false)} />}
 
       <div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
         <div className="flex items-center justify-between gap-3">

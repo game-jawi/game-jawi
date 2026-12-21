@@ -5,6 +5,15 @@
 // pendek (Juz Amma) dan disemak ejaannya.
 
 import { AKHLAK_SCENARIO_QUESTIONS, AKHLAK_TRAITS } from "./akhlak-data";
+import { QURAN_BANK2 } from "./bank2/quran";
+import { AQIDAH_BANK2 } from "./bank2/aqidah";
+import { IBADAH_BANK2 } from "./bank2/ibadah";
+import { SIRAH_BANK2 } from "./bank2/sirah";
+import { ADAB_BANK2 } from "./bank2/adab";
+import { JAWI_BANK2 } from "./bank2/jawi";
+import { ARAB_BANK2 } from "./bank2/arab";
+import { AMALI_BANK2 } from "./bank2/amali";
+import { PCHI_BANK2 } from "./bank2/pchi";
 
 export type UpkkSubjectId = "quran" | "aqidah" | "ibadah" | "sirah" | "adab" | "jawi" | "arab" | "amali" | "pchi";
 
@@ -503,6 +512,16 @@ const KHAT: Seed[] = [
   ["baca-tulis", "fill", "Perkataan \"مدرسة\" dalam tulisan Jawi bermaksud ______.", ["madrasah (sekolah agama)", "masjid", "pasar", "perpustakaan"], 0, "مدرسة dibaca \"madrasah\", iaitu sekolah agama."],
 ];
 
+// Bank 2 (v1.5.0): +40 soalan/subjek. ID guna awalan "-x" supaya tidak
+// bertindih dengan ID bank asal. Status semakan penasihat direkod dalam
+// docs/semakan-bank2.md (dalaman sahaja).
+function expandBank2(subject: UpkkSubjectId, seeds: readonly Seed[]): UpkkQuestion[] {
+  return seeds.map(([topic, kind, prompt, opts, answer, explain], i) => {
+    const base = { id: `${subject}-x${i + 1}`, subject, topic, kind, prompt, explain };
+    return kind === "order" ? { ...base, items: [...opts] } : { ...base, options: [...opts], answer };
+  });
+}
+
 export const UPKK_QUESTIONS: UpkkQuestion[] = [
   ...expand("quran", QURAN),
   ...expand("aqidah", AQIDAH),
@@ -519,6 +538,15 @@ export const UPKK_QUESTIONS: UpkkQuestion[] = [
   ...expand("arab", ARAB),
   ...expand("amali", AMALI),
   ...expand("pchi", PCHI),
+  ...expandBank2("quran", QURAN_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("aqidah", AQIDAH_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("ibadah", IBADAH_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("sirah", SIRAH_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("adab", ADAB_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("jawi", JAWI_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("arab", ARAB_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("amali", AMALI_BANK2 as unknown as readonly Seed[]),
+  ...expandBank2("pchi", PCHI_BANK2 as unknown as readonly Seed[]),
 ];
 
 export function upkkQuestionsFor(subject: UpkkSubjectId, topic?: string): UpkkQuestion[] {

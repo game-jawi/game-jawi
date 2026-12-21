@@ -47,7 +47,7 @@ function makeLanding(fetchImpl, seedSession = {}) {
   const liveVisible = [...grid.querySelectorAll(".stat.live")].filter((e) => !e.hidden);
   check("kiraaan langsung kekal tersembunyi bila backend gagal", liveVisible.length === 0);
   const staticVals = [...grid.querySelectorAll(".stat:not(.live) b")].map((b) => b.textContent.trim());
-  check("angka statik 324/9/14 dipapar", staticVals.join(",") === "324,9,14");
+  check("angka statik 684/9/14 dipapar", staticVals.join(",") === "684,9,14");
   check("nota langsung tersembunyi", document.getElementById("statsNote").hidden === true);
   check("label BM permainan disiapkan", document.body.textContent.includes("Permainan disiapkan"));
   dom.window.close();

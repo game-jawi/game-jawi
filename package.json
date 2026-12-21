@@ -5,7 +5,7 @@
     "react-dom": "^19.2.5",
     "three": "^0.187.0"
   },
-  "description": "Game Jawi \u2014 permainan belajar tulisan Jawi untuk murid sekolah rendah (sukatan KAFA Tahun 1\u20135).",
+  "description": "Game Jawi — permainan belajar tulisan Jawi untuk murid sekolah rendah (sukatan KAFA Tahun 1–5).",
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.13",
     "@types/react": "^19.2.14",
@@ -22,10 +22,10 @@
   "name": "game-jawi",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/jadual-upkk-2026.html landing/format-upkk.html landing/sekolah-agama-popular.html landing/sekolah-data.json dist/ && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png landing/icon-maskable-512.png landing/og-image.jpg landing/hero-kafa-exam.webp dist/ && printf 'upkk.cloud' > dist/CNAME",
+    "build": "tsc --noEmit && vite build && cp landing/index.html dist/index.html && cp landing/jadual-upkk-2026.html landing/format-upkk.html landing/sekolah-agama-popular.html landing/sekolah-data.json landing/nota-al-quran.html landing/nota-aqidah.html landing/nota-sirah.html landing/nota-adab.html landing/nota-jawi-khat.html landing/nota-bahasa-arab.html landing/nota-ibadah.html landing/nota-pchi.html landing/nota-amali-solat.html dist/ && cp landing/robots.txt landing/sitemap.xml landing/manifest.webmanifest landing/icon-192.png landing/icon-512.png landing/icon-maskable-512.png landing/og-image.jpg landing/hero-kafa-exam.webp dist/ && printf 'upkk.cloud' > dist/CNAME",
     "dev": "vite",
     "preview": "vite preview"
   },
   "type": "module",
-  "version": "1.4.1"
+  "version": "1.5.0"
 }

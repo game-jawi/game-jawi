@@ -250,6 +250,11 @@ export interface Dict {
   latihAllTopics: string;
   latihQuestions: (n: number) => string;
   latihStart: string;
+  notaTitle: string;
+  notaIntro: string;
+  notaRead: string;
+  notaClose: string;
+  notaThenLatih: string;
   latihDone: string;
   latihScore: (c: number, t: number, pct: number) => string;
   simPass: string;
@@ -826,6 +831,11 @@ const ms: Dict = {
   latihAllTopics: "Semua topik",
   latihQuestions: (n) => `${n} soalan`,
   latihStart: "Mula",
+  notaTitle: "Nota Pantas",
+  notaIntro: "Baca nota 5 minit subjek ini dahulu, kemudian jawab soalan latih tubi.",
+  notaRead: "Baca Nota Pantas",
+  notaClose: "Tutup nota",
+  notaThenLatih: "Sudah baca? Mula latihan di bawah.",
   latihDone: "Latihan siap!",
   latihScore: (c, t, pct) => `${c} daripada ${t} betul (${pct}%)`,
   simPass: "Tahniah — LULUS! Kamu bersedia untuk UPKK.",
@@ -1394,6 +1404,11 @@ const en: Dict = {
   latihAllTopics: "All topics",
   latihQuestions: (n) => `${n} questions`,
   latihStart: "Start",
+  notaTitle: "Quick Notes",
+  notaIntro: "Read this subject's 5-minute notes first, then answer practice questions.",
+  notaRead: "Read Quick Notes",
+  notaClose: "Close notes",
+  notaThenLatih: "Done reading? Start practice below.",
   latihDone: "Practice complete!",
   latihScore: (c, t, pct) => `${c} of ${t} correct (${pct}%)`,
   simPass: "Well done — PASS! You are ready for UPKK.",
@@ -1961,6 +1976,11 @@ const jw: Dict = {
   latihAllTopics: "سموا توڤيق",
   latihQuestions: (n) => `${n} سوءالن`,
   latihStart: "مولا",
+  notaTitle: "نوتا ڤنتس",
+  notaIntro: "باچ نوتا 5 مينيت سوبجيک اين دهولو، کمودين جواب سوءالن لاتيه توبي.",
+  notaRead: "باچ نوتا ڤنتس",
+  notaClose: "توتوڤ نوتا",
+  notaThenLatih: "سوده باچ؟ مولا لاتيهن دباوه.",
   latihDone: "لاتيهن سياڤ!",
   latihScore: (c, t, pct) => `${c} درڤد ${t} بتول (${pct}%)`,
   simPass: "تهنيه — لولوس! کامو برسديا اونتوق UPKK.",
