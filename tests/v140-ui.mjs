@@ -115,7 +115,7 @@ function permutations(arr) {
 
   // Navigasi: grid desktop + sheet Belajar
   const desktopNav = document.querySelector(".gj-desktop-nav nav");
-  check("nav: grid desktop 16 butang termasuk Permainan Mini", !!desktopNav && desktopNav.querySelectorAll("button").length === 16 && desktopNav.textContent.includes("Permainan Mini"));
+  check("nav: grid desktop 18 butang termasuk Permainan Mini", !!desktopNav && desktopNav.querySelectorAll("button").length === 18 && desktopNav.textContent.includes("Permainan Mini"));
   clickEl(tabs[5]);
   await sleep(300);
   const sheet = document.querySelector(".gj-sheet");

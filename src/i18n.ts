@@ -576,6 +576,10 @@ export interface Dict {
   belumSiapMini: (name: string) => string;
   // v1.6.0 — Dunia Jawi 3D (dunia.*)
   navDunia: string;
+  // v1.7.0 — Main Bersama multiplayer (mp.*)
+  navMp: string;
+  mpBannerTitle: string;
+  mpBannerDesc: string;
   duniaTitle: string;
   duniaIntro: string;
   duniaPlay: string;
@@ -1245,6 +1249,9 @@ const ms: Dict = {
   laporanMiniBest: (kiraBest, stars) => `Markah terbaik Kira Cepat: ${kiraBest} · Jumlah bintang permainan: ${stars}`,
   belumSiapMini: (name) => `Permainan Mini: ${name}`,
   navDunia: "Dunia Jawi 3D",
+  navMp: "Main Bersama",
+  mpBannerTitle: "Main Bersama — Baharu!",
+  mpBannerDesc: "Buat bilik kawan, berlumba jawab soalan UPKK dan huruf Jawi, dan lihat papan pendahulu mingguan.",
   duniaTitle: "Dunia Jawi",
   duniaIntro: "Teroka kampung plaza masjid, kumpul 37 huruf Jawi, jawab soalan di 9 stesen subjek dan panjat laluan Obby!",
   duniaPlay: "Masuk Dunia Jawi",
@@ -1911,6 +1918,9 @@ const en: Dict = {
   laporanMiniBest: (kiraBest, stars) => `Quick Count best score: ${kiraBest} · Total game stars: ${stars}`,
   belumSiapMini: (name) => `Mini Games: ${name}`,
   navDunia: "Dunia Jawi 3D",
+  navMp: "Play Together",
+  mpBannerTitle: "Play Together — New!",
+  mpBannerDesc: "Create a friend room, race through UPKK questions and Jawi letters, and see the weekly leaderboard.",
   duniaTitle: "Dunia Jawi",
   duniaIntro: "Explore the mosque plaza village, collect 37 Jawi letters, answer questions at 9 subject stations and climb the Obby course!",
   duniaPlay: "Enter Dunia Jawi",
@@ -2576,6 +2586,9 @@ const jw: Dict = {
   laporanMiniBest: (kiraBest, stars) => `مارکه ترباءيق کيرا چڤت: ${kiraBest} · جومله بينتڠ ڤرماءينن: ${stars}`,
   belumSiapMini: (name) => `ڤرماءينن ميني: ${name}`,
   navDunia: "دنيا جاوي 3D",
+  navMp: "ماءين برسام",
+  mpBannerTitle: "ماءين برسام — بهارو!",
+  mpBannerDesc: "بوات بيليق کاون، برلومبا جواب سوءالن UPKK دان حروف جاوي، دان ليهت ڤاڤن ڤندهولو ميڠݢوان.",
   duniaTitle: "دنيا جاوي",
   duniaIntro: "تروکا کمڤوڠ ڤلازا مسجد، کومڤول 37 حروف جاوي، جواب سوءالن د 9 ستيسين سوبجيک دان ڤنجت لالوان اوبي!",
   duniaPlay: "ماسوک دنيا جاوي",

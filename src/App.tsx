@@ -12,6 +12,9 @@ const SeniView = lazy(() => import("./mewarna-views").then((m) => ({ default: m.
 // Dunia Jawi 3D (three.js) dimuat hanya apabila mod dibuka — muatan pertama
 // kekal ringan; tidak dipanaskan semasa idle.
 const DuniaView = lazy(() => import("./dunia-views").then((m) => ({ default: m.DuniaView })));
+// Main Bersama (v1.7.0): bilik kawan + papan pendahulu — dimuat hanya
+// apabila dibuka; panggilan rangkaian hanya dalam mod ini.
+const MultiplayerHub = lazy(() => import("./multiplayer-views").then((m) => ({ default: m.MultiplayerHub })));
 
 // Warm the lazy chunks during idle time so opening those views feels
 // instant, without paying their parse cost during first paint.
@@ -412,6 +415,15 @@ function NavIcon({ id }: { id: string }) {
         <svg {...common}>
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
           <path d="M12 12l8-4.5M12 12L4 7.5M12 12v9" />
+        </svg>
+      );
+    case "mp":
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19" />
+          <circle cx="17" cy="9" r="2.4" />
+          <path d="M16.2 14.7c2.2.2 3.8 1.6 4.3 4" />
         </svg>
       );
     default:
@@ -1348,7 +1360,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus" | "mini" | "dunia";
+type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus" | "mini" | "dunia" | "mp";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1405,7 +1417,7 @@ export function App() {
       const hash = window.location.hash.replace("#", "");
       if (hash === appliedHashRef.current) return;
       appliedHashRef.current = hash;
-      if (hash === "cuti" || hash === "seni" || hash === "ai" || hash === "dunia") setView(hash);
+      if (hash === "cuti" || hash === "seni" || hash === "ai" || hash === "dunia" || hash === "mp") setView(hash);
       else if (hash === "mini") {
         setMiniJump(null);
         setView("mini");
@@ -1753,6 +1765,7 @@ export function App() {
             ["silibus", t.navSilibus],
             ["mini", t.navMini],
             ["dunia", t.navDunia],
+            ["mp", t.navMp],
           ] as [View, string][]).map(([v, label]) => (
             <button
               key={v}
@@ -1792,6 +1805,13 @@ export function App() {
               <span className="block text-lg font-black">{t.duniaBannerTitle}</span>
               <span className="mt-1 block text-sm text-white/90">{t.duniaBannerDesc}</span>
               <span className="mt-1 block text-xs font-bold text-white/80">{t.duniaLettersHud(progress.dunia.letters.length, 37)} · 🪙 {progress.coins}</span>
+            </button>
+            <button
+              onClick={() => setView("mp")}
+              className="rounded-3xl bg-gradient-to-r from-violet-600 via-emerald-600 to-teal-500 p-4 text-left text-white shadow-sm"
+            >
+              <span className="block text-lg font-black">{t.mpBannerTitle}</span>
+              <span className="mt-1 block text-sm text-white/90">{t.mpBannerDesc}</span>
             </button>
             <WorldMap
               progress={progress}
@@ -1886,6 +1906,17 @@ export function App() {
             />
           </Suspense>
         )}
+        {view === "mp" && (
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center p-8" aria-busy="true">
+                <p className="font-display rounded-full border-4 border-emerald-100 bg-white px-5 py-3 text-lg font-black shadow">{t.mpBannerTitle}</p>
+              </div>
+            }
+          >
+            <MultiplayerHub lang={lang} />
+          </Suspense>
+        )}
       </main>
       {view !== "dunia" && <MascotOverlay lang={lang} />}
       {view !== "dunia" && (
@@ -1920,8 +1951,8 @@ export function App() {
           onClick={() => setMoreOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
-          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia"] as View[]).includes(view)}
-          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
+          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia", "mp"] as View[]).includes(view)}
+          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia", "mp"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
         >
           <span className="gj-tab-icon"><NavIcon id="more" /></span>
           <span className="gj-tab-label-full">{t.navMore}</span>
@@ -1960,6 +1991,7 @@ export function App() {
                 ["silibus", t.navSilibus],
                 ["mini", t.navMini],
                 ["dunia", t.navDunia],
+                ["mp", t.navMp],
               ] as [View, string][]).map(([v, label]) => (
                 <button
                   key={v}

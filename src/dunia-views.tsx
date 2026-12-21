@@ -11,6 +11,7 @@ import { STR, type Lang } from "./i18n";
 import type { Progress } from "./api";
 import { HURUF, SKIN_COLORS } from "./game-data";
 import { UPKK_SUBJECTS, type UpkkQuestion, type UpkkSubjectId } from "./upkk-data";
+import { loadGuest, loadPlayToken, mpApi } from "./multiplayer-data";
 import {
   DAILY_GOAL,
   DUNIA_SHOP,
@@ -816,6 +817,11 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
   const dragRef = useRef<{ id: number; x: number; y: number } | null>(null);
   const promptRef = useRef<string>("");
   const gateOpenedForRef = useRef<number>(-1);
+  // Main Bersama (v1.7.0): larian obby untuk papan pendahulu — masa mula
+  // di checkpoint 0, kira jawapan gate yang betul; hantar senyap ke
+  // backend bila sampai finish (hanya jika ada Kod Pemain/tamu).
+  const obbyRunStartRef = useRef<number | null>(null);
+  const gateCorrectRef = useRef(0);
   const musicRef = useRef<DuniaMusic | null>(null);
   const sessionStartRef = useRef<number>(0);
   const minutesAccRef = useRef(0);
@@ -1019,6 +1025,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
     };
     setQuiz(next);
     if (quiz.gateCheckpoint !== undefined && correct) {
+      gateCorrectRef.current += 1;
       window.setTimeout(() => unlockGate(quiz.gateCheckpoint as number), 800);
     }
   };
@@ -1123,17 +1130,34 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
         // Gate checkpoint: mendarat di platform checkpoint berkunci.
         if (next.grounded && next.groundPlat >= 0) {
           const plat = OBBY[next.groundPlat];
+          if (plat?.checkpoint === 0 && obbyRunStartRef.current === null) {
+            obbyRunStartRef.current = performance.now();
+            gateCorrectRef.current = 0;
+          }
           if (plat?.checkpoint !== undefined && plat.checkpoint > 0 && !dNow.gates.includes(plat.checkpoint) && gateOpenedForRef.current !== plat.checkpoint) {
             gateOpenedForRef.current = plat.checkpoint;
             startGateQuiz(plat.checkpoint);
           }
-          if (plat?.finish && !dNow.obbyDone) {
-            commitDunia((d) => ({ ...d, obbyDone: true }));
-            showToast(t.duniaObbyDone);
-            sfxComplete();
-            haptic("win");
-            emitMascot("celebrating");
-            confettiBurst(containerRef.current);
+          if (plat?.finish) {
+            // Hantar masa larian ke papan pendahulu Main Bersama (senyap;
+            // gagal rangkaian tidak mengganggu permainan).
+            if (obbyRunStartRef.current !== null) {
+              const timeMs = Math.round(performance.now() - obbyRunStartRef.current);
+              const correct = gateCorrectRef.current;
+              obbyRunStartRef.current = null;
+              if (timeMs >= 5000 && timeMs <= 3600000 && (loadPlayToken() || loadGuest().token)) {
+                const g = loadGuest();
+                void mpApi.obbyTime(timeMs, correct, loadPlayToken() ? "" : g.name, !!g.token).catch(() => {});
+              }
+            }
+            if (!dNow.obbyDone) {
+              commitDunia((d) => ({ ...d, obbyDone: true }));
+              showToast(t.duniaObbyDone);
+              sfxComplete();
+              haptic("win");
+              emitMascot("celebrating");
+              confettiBurst(containerRef.current);
+            }
           }
         }
 
