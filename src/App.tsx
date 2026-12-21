@@ -9,6 +9,9 @@ const Masjid3D = lazy(() => import("./Masjid3D").then((m) => ({ default: m.Masji
 // login/home first paint does not parse the mini-games or drawing studio.
 const MiniHubView = lazy(() => import("./mini-views").then((m) => ({ default: m.MiniHubView })));
 const SeniView = lazy(() => import("./mewarna-views").then((m) => ({ default: m.SeniView })));
+// Dunia Jawi 3D (three.js) dimuat hanya apabila mod dibuka — muatan pertama
+// kekal ringan; tidak dipanaskan semasa idle.
+const DuniaView = lazy(() => import("./dunia-views").then((m) => ({ default: m.DuniaView })));
 
 // Warm the lazy chunks during idle time so opening those views feels
 // instant, without paying their parse cost during first paint.
@@ -54,6 +57,7 @@ import { CutiView, DailyQuestCard } from "./cuti-views";
 import { ChatView } from "./chat-views";
 import type { MiniGameId } from "./mini-data";
 import { MascotOverlay } from "./mascot";
+import { PrayerAskCard } from "./solat-ui";
 import { checkText } from "./filter-data";
 
 // Atribut borang pendaftaran (nama medan untuk pengisian automatik pelayar).
@@ -401,6 +405,13 @@ function NavIcon({ id }: { id: string }) {
           <rect x="3" y="7" width="10" height="13" rx="2" />
           <rect x="11" y="3" width="10" height="13" rx="2" fill="#fff" />
           <path d="M16 6.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "dunia":
+      return (
+        <svg {...common}>
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+          <path d="M12 12l8-4.5M12 12L4 7.5M12 12v9" />
         </svg>
       );
     default:
@@ -1337,7 +1348,7 @@ function LockBadge({ lang = "ms" }: { lang?: Lang }) {
 }
 
 // ── Aplikasi utama ──────────────────────────────────────────────────────────
-type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus" | "mini";
+type View = "peta" | "cuti" | "masjid" | "akhlak" | "tiru" | "latih" | "hafazan" | "amali" | "tajwid" | "seni" | "ai" | "laporan" | "kedai" | "huruf" | "silibus" | "mini" | "dunia";
 type Playing = { type: "level"; locIdx: number } | { type: "exam" } | null;
 type ResultState =
   | { type: "level"; locIdx: number; result: QuizResult; starsEarned: number; coinsEarned: number }
@@ -1394,7 +1405,7 @@ export function App() {
       const hash = window.location.hash.replace("#", "");
       if (hash === appliedHashRef.current) return;
       appliedHashRef.current = hash;
-      if (hash === "cuti" || hash === "seni" || hash === "ai") setView(hash);
+      if (hash === "cuti" || hash === "seni" || hash === "ai" || hash === "dunia") setView(hash);
       else if (hash === "mini") {
         setMiniJump(null);
         setView("mini");
@@ -1741,6 +1752,7 @@ export function App() {
             ["huruf", t.navHuruf],
             ["silibus", t.navSilibus],
             ["mini", t.navMini],
+            ["dunia", t.navDunia],
           ] as [View, string][]).map(([v, label]) => (
             <button
               key={v}
@@ -1772,6 +1784,14 @@ export function App() {
             >
               <span className="block text-lg font-black">{t.cutiBannerTitle}</span>
               <span className="mt-1 block text-sm text-emerald-50/90">{t.cutiBannerDesc}</span>
+            </button>
+            <button
+              onClick={() => setView("dunia")}
+              className="rounded-3xl bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 p-4 text-left text-white shadow-sm"
+            >
+              <span className="block text-lg font-black">{t.duniaBannerTitle}</span>
+              <span className="mt-1 block text-sm text-white/90">{t.duniaBannerDesc}</span>
+              <span className="mt-1 block text-xs font-bold text-white/80">{t.duniaLettersHud(progress.dunia.letters.length, 37)} · 🪙 {progress.coins}</span>
             </button>
             <WorldMap
               progress={progress}
@@ -1811,6 +1831,7 @@ export function App() {
         {view === "laporan" && (
           <LaporanView
             progress={progress}
+            persist={persist}
             lang={lang}
             playerName={session.displayName}
             starsTotal={starsTotal}
@@ -1846,8 +1867,30 @@ export function App() {
             <MiniHubView progress={progress} persist={persist} lang={lang} initialGame={miniJump} />
           </Suspense>
         )}
+        {view === "dunia" && (
+          <Suspense
+            fallback={
+              <div className="fixed inset-0 z-40 flex items-center justify-center bg-gradient-to-b from-sky-300 to-emerald-100 p-4" aria-busy="true">
+                <p className="font-display rounded-full border-4 border-white bg-white/90 px-5 py-3 text-lg font-black shadow">{t.duniaLoading}</p>
+              </div>
+            }
+          >
+            <DuniaView
+              progress={progress}
+              persist={persist}
+              lang={lang}
+              playerName={session.displayName}
+              soundMuted={soundMuted}
+              onExit={() => setView("peta")}
+              onGoLatih={() => setView("latih")}
+            />
+          </Suspense>
+        )}
       </main>
-      <MascotOverlay lang={lang} />
+      {view !== "dunia" && <MascotOverlay lang={lang} />}
+      {view !== "dunia" && (
+        <PrayerAskCard progress={progress} persist={persist} lang={lang} blocked={simActive || playing !== null || result !== null} />
+      )}
 
       {/* ── Navigasi mobile (≤640px): tab bar bawah + sheet "Lagi" ──
           Disembunyikan sepenuhnya pada desktop/tablet oleh CSS. */}
@@ -1877,8 +1920,8 @@ export function App() {
           onClick={() => setMoreOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
-          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini"] as View[]).includes(view)}
-          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
+          aria-pressed={moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia"] as View[]).includes(view)}
+          className={`gj-tab ${moreOpen || (["masjid", "akhlak", "tiru", "hafazan", "amali", "tajwid", "huruf", "silibus", "seni", "kedai", "mini", "dunia"] as View[]).includes(view) ? "gj-tab-active" : ""}`}
         >
           <span className="gj-tab-icon"><NavIcon id="more" /></span>
           <span className="gj-tab-label-full">{t.navMore}</span>
@@ -1916,6 +1959,7 @@ export function App() {
                 ["huruf", t.navHuruf],
                 ["silibus", t.navSilibus],
                 ["mini", t.navMini],
+                ["dunia", t.navDunia],
               ] as [View, string][]).map(([v, label]) => (
                 <button
                   key={v}

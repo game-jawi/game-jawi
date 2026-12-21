@@ -18,6 +18,7 @@ import {
   type ChatPractice,
 } from "./chat-data";
 import { checkText } from "./filter-data";
+import { solatChatAnswer } from "./solat-data";
 import avatarImg from "./assets/upkk-ai-avatar.webp";
 import thinkingImg from "./assets/upkk-ai-thinking.webp";
 import celebratingImg from "./assets/upkk-ai-celebrating.webp";
@@ -122,6 +123,14 @@ export function ChatView({
     setMessages((m) => [...m, { id: idRef.current++, role: "user", text: displayText ?? text }]);
     setInput("");
     setTyping(true);
+    // Soalan status solat dijawab tempatan supaya konsisten dengan log solat.
+    const solatReply = solatChatAnswer(text, lang, progressRef.current.solat, new Date());
+    if (solatReply) {
+      await new Promise((r) => setTimeout(r, 400));
+      appendAi(solatReply, "Solat");
+      setTyping(false);
+      return;
+    }
     let answered = false;
     try {
       const controller = new AbortController();

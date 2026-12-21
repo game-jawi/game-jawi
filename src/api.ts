@@ -7,6 +7,10 @@
 // dikekalkan sama seperti versi pelayan supaya kod permainan tidak berubah.
 
 import { checkText } from "./filter-data";
+import { freshDunia, normalizeDunia, type DuniaProgress } from "./dunia-data";
+import { freshSolat, normalizeSolat, type SolatProgress } from "./solat-data";
+
+export type { DuniaProgress, SolatProgress };
 
 export interface AkhlakStat {
   correct: number;
@@ -150,6 +154,8 @@ export interface Progress {
   chatTopics: ChatTopicLog[];
   latihDraft: LatihDraft | null;
   simDraft: SimDraft | null;
+  dunia: DuniaProgress;
+  solat: SolatProgress;
 }
 
 export interface Session {
@@ -207,6 +213,8 @@ const freshProgress = (): Progress => ({
   chatTopics: [],
   latihDraft: null,
   simDraft: null,
+  dunia: freshDunia(),
+  solat: freshSolat(),
 });
 
 // Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
@@ -244,6 +252,8 @@ function normalizeProgress(p: Partial<Progress> | undefined): Progress {
     chatTopics: Array.isArray(p.chatTopics) ? p.chatTopics.slice(-30) : [],
     latihDraft: p.latihDraft && typeof p.latihDraft === "object" ? p.latihDraft : null,
     simDraft: p.simDraft && typeof p.simDraft === "object" ? p.simDraft : null,
+    dunia: normalizeDunia(p.dunia),
+    solat: normalizeSolat(p.solat),
   };
 }
 

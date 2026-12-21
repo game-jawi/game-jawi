@@ -37,7 +37,8 @@ export default defineConfig({
     modulePreload: {
       // Do not preload the 3D chunk during first paint. Vite's runtime
       // preload helper will still fetch it when Masjid3D is imported.
-      resolveDependencies: (_filename, deps) => deps.filter((dep) => !dep.includes("Masjid3D")),
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((dep) => !dep.includes("Masjid3D") && !/dunia/i.test(dep) && !/three/i.test(dep)),
     },
     chunkSizeWarningLimit: 4096,
     rollupOptions: {
@@ -63,7 +64,7 @@ export default defineConfig({
           // resolve to the inlined entry file (which is deleted after
           // inlining). Entry imports this chunk statically, so first paint
           // pays the same bytes as before — just as a cacheable file.
-          if (/\/src\/[^/]+\.(ts|tsx)$/.test(id) && !id.endsWith("-views.tsx") && !id.endsWith("/App.tsx") && !id.endsWith("/main.tsx") && !id.endsWith("/Masjid3D.tsx")) {
+          if (/\/src\/[^/]+\.(ts|tsx)$/.test(id) && !id.endsWith("-views.tsx") && !id.endsWith("/App.tsx") && !id.endsWith("/main.tsx") && !id.endsWith("/Masjid3D.tsx") && !id.endsWith("/dunia-data.ts")) {
             return "shared";
           }
           return undefined;

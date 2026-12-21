@@ -4,6 +4,7 @@ import type { Progress, SessionLog } from "./api";
 import { STR, type Lang } from "./i18n";
 import { sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
 import { mascotForAnswer } from "./mascot";
+import { SolatLogSection } from "./solat-ui";
 import { confettiBurst, flyReward, haptic } from "./fx";
 import {
   UPKK_SUBJECTS,
@@ -1757,6 +1758,7 @@ function RuleCard({ name, when, letters, how, example, from, lang }: { name: str
 // ── Laporan Ibu Bapa ────────────────────────────────────────────────────────
 export function LaporanView({
   progress,
+  persist,
   lang,
   playerName,
   starsTotal,
@@ -1768,6 +1770,7 @@ export function LaporanView({
   onJumpMini,
 }: {
   progress: Progress;
+  persist?: (p: Progress) => void;
   lang: Lang;
   playerName: string;
   starsTotal: number;
@@ -1922,6 +1925,8 @@ export function LaporanView({
       </div>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{t.laporanIntro}</p>
       <p className="mt-1 text-sm font-bold">{playerName}</p>
+
+      <SolatLogSection progress={progress} persist={persist} lang={lang} />
 
       <div className="mt-4 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-sm">
         <h3 className="font-display text-lg font-bold">{t.laporanCuti}</h3>

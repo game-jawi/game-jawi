@@ -574,6 +574,101 @@ export interface Dict {
   laporanMiniLine: (plays: number, done: number) => string;
   laporanMiniBest: (kiraBest: number, stars: number) => string;
   belumSiapMini: (name: string) => string;
+  // v1.6.0 — Dunia Jawi 3D (dunia.*)
+  navDunia: string;
+  duniaTitle: string;
+  duniaIntro: string;
+  duniaPlay: string;
+  duniaLoading: string;
+  duniaLoadError: string;
+  duniaFallbackNote: string;
+  duniaBannerTitle: string;
+  duniaBannerDesc: string;
+  duniaLettersHud: (n: number, total: number) => string;
+  duniaQuestHud: (a: number, b: number) => string;
+  duniaQuestDoneHud: string;
+  duniaQuestReward: (n: number) => string;
+  duniaQuestFrom: (name: string) => string;
+  duniaAllQuestsDone: string;
+  duniaInteractStation: (name: string) => string;
+  duniaInteractNpc: (name: string) => string;
+  duniaTalk: string;
+  duniaJump: string;
+  duniaMoveHint: string;
+  duniaCamHint: string;
+  duniaAlbum: string;
+  duniaAlbumTitle: string;
+  duniaAlbumTraced: string;
+  duniaAlbumLocked: string;
+  duniaShop: string;
+  duniaShopTitle: string;
+  duniaBuy: string;
+  duniaEquip: string;
+  duniaEquipped: string;
+  duniaNotEnough: string;
+  duniaPrice: (n: number) => string;
+  duniaFree: string;
+  duniaQuizQ: (a: number, b: number) => string;
+  duniaQuizCorrect: string;
+  duniaQuizWrong: string;
+  duniaQuizNext: string;
+  duniaQuizFinish: string;
+  duniaQuizResult: (correct: number, total: number, coins: number) => string;
+  duniaQuizClose: string;
+  duniaNpcClose: string;
+  duniaCheckpoint: string;
+  duniaObbyDone: string;
+  duniaLetterGot: (name: string, coins: number) => string;
+  duniaCoinGot: string;
+  duniaExit: string;
+  duniaStationRounds: (n: number) => string;
+  duniaStationBest: (n: number) => string;
+  duniaQuestComplete: (title: string, coins: number) => string;
+  duniaLetterCard: (name: string) => string;
+  duniaLetterExample: (word: string) => string;
+  duniaLetterListen: string;
+  duniaGateTitle: string;
+  duniaGateDesc: string;
+  duniaGateWrong: string;
+  duniaGateShow: string;
+  duniaGateOpen: string;
+  duniaGoalTitle: string;
+  duniaGoalDesc: (letters: number, questions: number) => string;
+  duniaGoalDone: string;
+  duniaBreakTitle: string;
+  duniaBreakDesc: string;
+  duniaBreakRest: string;
+  duniaBreakMore: string;
+  duniaParentSettings: string;
+  duniaLimitLabel: string;
+  duniaLimitNone: string;
+  duniaLimitMin: (n: number) => string;
+  duniaLimitReached: string;
+  duniaLimitGoLatih: string;
+  duniaMusicLabel: string;
+  duniaMusicOn: string;
+  duniaMusicOff: string;
+  duniaVerseTitle: string;
+  duniaVerseFrom: (surah: string) => string;
+  duniaSlotKepala: string;
+  duniaSlotBaju: string;
+  duniaSlotAksesori: string;
+  duniaBought: (name: string) => string;
+  // v1.6.0 — peringatan solat (solat.*)
+  solatAsk: (waktu: string) => string;
+  solatAskTime: (time: string) => string;
+  solatDah: string;
+  solatBelum: string;
+  solatNanti: string;
+  solatPraise: (waktu: string) => string;
+  solatStar: (n: number) => string;
+  solatNext: (waktu: string, time: string) => string;
+  solatTodayTitle: string;
+  solatWeekTitle: string;
+  solatReminderLabel: string;
+  solatCityLabel: string;
+  solatParentNote: string;
+  solatTimesTitle: string;
 }
 
 const ms: Dict = {
@@ -1149,6 +1244,99 @@ const ms: Dict = {
   laporanMiniLine: (plays, done) => `Dimain ${plays} kali · Siap ${done} kali`,
   laporanMiniBest: (kiraBest, stars) => `Markah terbaik Kira Cepat: ${kiraBest} · Jumlah bintang permainan: ${stars}`,
   belumSiapMini: (name) => `Permainan Mini: ${name}`,
+  navDunia: "Dunia Jawi 3D",
+  duniaTitle: "Dunia Jawi",
+  duniaIntro: "Teroka kampung plaza masjid, kumpul 37 huruf Jawi, jawab soalan di 9 stesen subjek dan panjat laluan Obby!",
+  duniaPlay: "Masuk Dunia Jawi",
+  duniaLoading: "Sedang membina Dunia Jawi…",
+  duniaLoadError: "Paparan 3D tidak dapat dimulakan pada peranti ini. Kamu masih boleh bermain melalui senarai stesen di bawah.",
+  duniaFallbackNote: "Pilih stesen untuk menjawab soalan dan mengumpul Dinar:",
+  duniaBannerTitle: "Dunia Jawi 3D — Baharu!",
+  duniaBannerDesc: "Berjalan dalam kampung 3D, kumpul 37 huruf Jawi, jawab soalan UPKK dan panjat Obby.",
+  duniaLettersHud: (n, total) => `Huruf ${n}/${total}`,
+  duniaQuestHud: (a, b) => `Misi: ${a}/${b}`,
+  duniaQuestDoneHud: "Semua misi selesai!",
+  duniaQuestReward: (n) => `Ganjaran: ${n} Dinar`,
+  duniaQuestFrom: (name) => `Misi daripada ${name}`,
+  duniaAllQuestsDone: "Tahniah! Semua misi Dunia Jawi selesai. Teruskan mengumpul huruf dan bermain Obby!",
+  duniaInteractStation: (name) => `Stesen ${name} — tekan untuk soalan`,
+  duniaInteractNpc: (name) => `Bercakap dengan ${name}`,
+  duniaTalk: "Bercakap",
+  duniaJump: "Lompat",
+  duniaMoveHint: "Gerak: joystick / WASD · Lompat: butang / Space · Lari: tolak joystick jauh / Shift",
+  duniaCamHint: "Seret skrin untuk pusing kamera",
+  duniaAlbum: "Album Huruf",
+  duniaAlbumTitle: "Album Huruf Jawi",
+  duniaAlbumTraced: "Sudah ditiru ✓",
+  duniaAlbumLocked: "Belum dikumpul",
+  duniaShop: "Kedai",
+  duniaShopTitle: "Kedai Dunia — Gaya Avatar",
+  duniaBuy: "Beli & Pakai",
+  duniaEquip: "Pakai",
+  duniaEquipped: "Sedang dipakai",
+  duniaNotEnough: "Dinar tidak cukup. Jawab soalan di stesen untuk dapat Dinar!",
+  duniaPrice: (n) => `${n} Dinar`,
+  duniaFree: "Percuma",
+  duniaQuizQ: (a, b) => `Soalan ${a}/${b}`,
+  duniaQuizCorrect: "Betul! Pandai!",
+  duniaQuizWrong: "Tidak mengapa, cuba ingat jawapan ini ya.",
+  duniaQuizNext: "Soalan Seterusnya",
+  duniaQuizFinish: "Siap!",
+  duniaQuizResult: (correct, total, coins) => `Kamu jawab ${correct}/${total} betul. Dapat ${coins} Dinar!`,
+  duniaQuizClose: "Tutup",
+  duniaNpcClose: "Tutup",
+  duniaCheckpoint: "Checkpoint! Kalau jatuh, kamu lahir semula di sini.",
+  duniaObbyDone: "Hebat! Kamu sampai ke puncak Obby!",
+  duniaLetterGot: (name, coins) => `Huruf ${name} dikumpul! +${coins} Dinar`,
+  duniaCoinGot: "+1 Dinar",
+  duniaExit: "Keluar",
+  duniaStationRounds: (n) => `${n} pusingan selesai`,
+  duniaStationBest: (n) => `Terbaik: ${n}/5`,
+  duniaQuestComplete: (title, coins) => `Misi selesai: ${title}! +${coins} Dinar`,
+  duniaLetterCard: (name) => `Huruf ${name}`,
+  duniaLetterExample: (word) => `Contoh: ${word}`,
+  duniaLetterListen: "Dengar Sebutan",
+  duniaGateTitle: "Pintu Checkpoint",
+  duniaGateDesc: "Jawab 1 soalan pantas untuk membuka laluan seterusnya!",
+  duniaGateWrong: "Hampir betul! Cuba sekali lagi ya.",
+  duniaGateShow: "Tunjuk Jawapan & Teruskan",
+  duniaGateOpen: "Pintu terbuka! Checkpoint disimpan.",
+  duniaGoalTitle: "Misi Hari Ini",
+  duniaGoalDesc: (letters, questions) => `Kumpul ${letters} huruf + jawab ${questions} soalan`,
+  duniaGoalDone: "Misi hari ini selesai! Hebat!",
+  duniaBreakTitle: "Rehat Dulu",
+  duniaBreakDesc: "Kamu sudah bermain 20 minit. Rehat dulu, minum air dan regangkan badan ya.",
+  duniaBreakRest: "Rehat Sekejap",
+  duniaBreakMore: "Sambung 5 Minit Lagi",
+  duniaParentSettings: "Tetapan Ibu Bapa",
+  duniaLimitLabel: "Had masa Dunia Jawi sehari",
+  duniaLimitNone: "Tiada had",
+  duniaLimitMin: (n) => `${n} minit`,
+  duniaLimitReached: "Masa Dunia Jawi hari ini sudah cukup. Jom buat Nota Pantas atau Latih Tubi pula!",
+  duniaLimitGoLatih: "Pergi Latih Tubi",
+  duniaMusicLabel: "Muzik latar lembut (instrumental)",
+  duniaMusicOn: "Hidup",
+  duniaMusicOff: "Mati",
+  duniaVerseTitle: "Ayat Hari Ini",
+  duniaVerseFrom: (surah) => `Surah ${surah}`,
+  duniaSlotKepala: "Kopiah & Tudung",
+  duniaSlotBaju: "Baju Melayu & Kurung",
+  duniaSlotAksesori: "Aksesori",
+  duniaBought: (name) => `${name} dibeli & dipakai!`,
+  solatAsk: (waktu) => `Dah solat ${waktu} ke belum?`,
+  solatAskTime: (time) => `Waktu ${time}`,
+  solatDah: "Dah ✓",
+  solatBelum: "Belum",
+  solatNanti: "Nanti",
+  solatPraise: (waktu) => `Alhamdulillah! Hebat, kamu sudah solat ${waktu}.`,
+  solatStar: (n) => `⭐ Bintang solat: ${n}`,
+  solatNext: (waktu, time) => `Solat seterusnya: ${waktu} · ${time}`,
+  solatTodayTitle: "Solat Hari Ini",
+  solatWeekTitle: "Rekod Solat 7 Hari",
+  solatReminderLabel: "Peringatan solat oleh AI",
+  solatCityLabel: "Bandar (waktu solat)",
+  solatParentNote: "Rekod ini untuk ibu bapa memantau amalan solat anak. Tiada hukuman — hanya galakan lembut.",
+  solatTimesTitle: "Waktu Solat Hari Ini",
 };
 
 const en: Dict = {
@@ -1722,6 +1910,99 @@ const en: Dict = {
   laporanMiniLine: (plays, done) => `Played ${plays} times · Finished ${done} times`,
   laporanMiniBest: (kiraBest, stars) => `Quick Count best score: ${kiraBest} · Total game stars: ${stars}`,
   belumSiapMini: (name) => `Mini Games: ${name}`,
+  navDunia: "Dunia Jawi 3D",
+  duniaTitle: "Dunia Jawi",
+  duniaIntro: "Explore the mosque plaza village, collect 37 Jawi letters, answer questions at 9 subject stations and climb the Obby course!",
+  duniaPlay: "Enter Dunia Jawi",
+  duniaLoading: "Building Dunia Jawi…",
+  duniaLoadError: "3D view could not start on this device. You can still play using the station list below.",
+  duniaFallbackNote: "Pick a station to answer questions and earn Dinar:",
+  duniaBannerTitle: "Dunia Jawi 3D — New!",
+  duniaBannerDesc: "Walk around a 3D village, collect 37 Jawi letters, answer UPKK questions and climb the Obby.",
+  duniaLettersHud: (n, total) => `Letters ${n}/${total}`,
+  duniaQuestHud: (a, b) => `Quest: ${a}/${b}`,
+  duniaQuestDoneHud: "All quests complete!",
+  duniaQuestReward: (n) => `Reward: ${n} Dinar`,
+  duniaQuestFrom: (name) => `Quest from ${name}`,
+  duniaAllQuestsDone: "Well done! All Dunia Jawi quests are complete. Keep collecting letters and playing the Obby!",
+  duniaInteractStation: (name) => `${name} Station — tap for questions`,
+  duniaInteractNpc: (name) => `Talk to ${name}`,
+  duniaTalk: "Talk",
+  duniaJump: "Jump",
+  duniaMoveHint: "Move: joystick / WASD · Jump: button / Space · Run: push joystick far / Shift",
+  duniaCamHint: "Drag the screen to turn the camera",
+  duniaAlbum: "Letter Album",
+  duniaAlbumTitle: "Jawi Letter Album",
+  duniaAlbumTraced: "Traced ✓",
+  duniaAlbumLocked: "Not collected yet",
+  duniaShop: "Shop",
+  duniaShopTitle: "Dunia Shop — Avatar Style",
+  duniaBuy: "Buy & Wear",
+  duniaEquip: "Wear",
+  duniaEquipped: "Wearing now",
+  duniaNotEnough: "Not enough Dinar. Answer station questions to earn Dinar!",
+  duniaPrice: (n) => `${n} Dinar`,
+  duniaFree: "Free",
+  duniaQuizQ: (a, b) => `Question ${a}/${b}`,
+  duniaQuizCorrect: "Correct! Well done!",
+  duniaQuizWrong: "Never mind, try to remember this answer.",
+  duniaQuizNext: "Next Question",
+  duniaQuizFinish: "Done!",
+  duniaQuizResult: (correct, total, coins) => `You got ${correct}/${total} correct. Earned ${coins} Dinar!`,
+  duniaQuizClose: "Close",
+  duniaNpcClose: "Close",
+  duniaCheckpoint: "Checkpoint! If you fall, you respawn here.",
+  duniaObbyDone: "Amazing! You reached the top of the Obby!",
+  duniaLetterGot: (name, coins) => `Letter ${name} collected! +${coins} Dinar`,
+  duniaCoinGot: "+1 Dinar",
+  duniaExit: "Exit",
+  duniaStationRounds: (n) => `${n} rounds finished`,
+  duniaStationBest: (n) => `Best: ${n}/5`,
+  duniaQuestComplete: (title, coins) => `Quest complete: ${title}! +${coins} Dinar`,
+  duniaLetterCard: (name) => `Letter ${name}`,
+  duniaLetterExample: (word) => `Example: ${word}`,
+  duniaLetterListen: "Hear It",
+  duniaGateTitle: "Checkpoint Gate",
+  duniaGateDesc: "Answer 1 quick question to open the next part of the course!",
+  duniaGateWrong: "Almost! Try once more.",
+  duniaGateShow: "Show Answer & Continue",
+  duniaGateOpen: "Gate open! Checkpoint saved.",
+  duniaGoalTitle: "Today's Mission",
+  duniaGoalDesc: (letters, questions) => `Collect ${letters} letters + answer ${questions} questions`,
+  duniaGoalDone: "Today's mission complete! Great job!",
+  duniaBreakTitle: "Take a Break",
+  duniaBreakDesc: "You have played for 20 minutes. Rest a little, drink some water and stretch.",
+  duniaBreakRest: "Rest Now",
+  duniaBreakMore: "5 More Minutes",
+  duniaParentSettings: "Parent Settings",
+  duniaLimitLabel: "Daily Dunia Jawi time limit",
+  duniaLimitNone: "No limit",
+  duniaLimitMin: (n) => `${n} minutes`,
+  duniaLimitReached: "That is enough Dunia Jawi for today. Let us do Quick Notes or Latih Tubi instead!",
+  duniaLimitGoLatih: "Go to Latih Tubi",
+  duniaMusicLabel: "Soft background music (instrumental)",
+  duniaMusicOn: "On",
+  duniaMusicOff: "Off",
+  duniaVerseTitle: "Verse of the Day",
+  duniaVerseFrom: (surah) => `Surah ${surah}`,
+  duniaSlotKepala: "Kopiah & Tudung",
+  duniaSlotBaju: "Baju Melayu & Kurung",
+  duniaSlotAksesori: "Accessories",
+  duniaBought: (name) => `${name} bought & worn!`,
+  solatAsk: (waktu) => `Have you prayed ${waktu} yet?`,
+  solatAskTime: (time) => `Time ${time}`,
+  solatDah: "Done ✓",
+  solatBelum: "Not yet",
+  solatNanti: "Later",
+  solatPraise: (waktu) => `Alhamdulillah! Well done, you have prayed ${waktu}.`,
+  solatStar: (n) => `⭐ Prayer stars: ${n}`,
+  solatNext: (waktu, time) => `Next prayer: ${waktu} · ${time}`,
+  solatTodayTitle: "Today's Prayers",
+  solatWeekTitle: "7-Day Prayer Record",
+  solatReminderLabel: "AI prayer reminders",
+  solatCityLabel: "City (prayer times)",
+  solatParentNote: "This record helps parents follow their child's prayer practice. No punishment — only gentle encouragement.",
+  solatTimesTitle: "Today's Prayer Times",
 };
 
 const jw: Dict = {
@@ -2294,6 +2575,99 @@ const jw: Dict = {
   laporanMiniLine: (plays, done) => `دماءين ${plays} کالي · سياڤ ${done} کالي`,
   laporanMiniBest: (kiraBest, stars) => `مارکه ترباءيق کيرا چڤت: ${kiraBest} · جومله بينتڠ ڤرماءينن: ${stars}`,
   belumSiapMini: (name) => `ڤرماءينن ميني: ${name}`,
+  navDunia: "دنيا جاوي 3D",
+  duniaTitle: "دنيا جاوي",
+  duniaIntro: "تروکا کمڤوڠ ڤلازا مسجد، کومڤول 37 حروف جاوي، جواب سوءالن د 9 ستيسين سوبجيک دان ڤنجت لالوان اوبي!",
+  duniaPlay: "ماسوک دنيا جاوي",
+  duniaLoading: "سداڠ ممبينا دنيا جاوي…",
+  duniaLoadError: "ڤاڤرن 3D تيدق داڤت دمولاکن ڤد ڤرانتي اين. کامو ماسيه بوله برماءين ملالوءي سناراي ستيسين دباوه.",
+  duniaFallbackNote: "ڤيليه ستيسين اونتوق منجواب سوءالن دان مڠومڤول دينار:",
+  duniaBannerTitle: "دنيا جاوي 3D — بهارو!",
+  duniaBannerDesc: "برجالن دالم کمڤوڠ 3D، کومڤول 37 حروف جاوي، جواب سوءالن UPKK دان ڤنجت اوبي.",
+  duniaLettersHud: (n, total) => `حروف ${n}/${total}`,
+  duniaQuestHud: (a, b) => `ميسي: ${a}/${b}`,
+  duniaQuestDoneHud: "سموا ميسي سلساي!",
+  duniaQuestReward: (n) => `ݢنجرن: ${n} دينار`,
+  duniaQuestFrom: (name) => `ميسي درڤد ${name}`,
+  duniaAllQuestsDone: "تهنيه! سموا ميسي دنيا جاوي سلساي. تروسکن مڠومڤول حروف دان برماءين اوبي!",
+  duniaInteractStation: (name) => `ستيسين ${name} — تکن اونتوق سوءالن`,
+  duniaInteractNpc: (name) => `برچاکڤ دڠن ${name}`,
+  duniaTalk: "برچاکڤ",
+  duniaJump: "لومڤت",
+  duniaMoveHint: "ݢرق: جويستيک / WASD · لومڤت: بوتڠ / Space · لاري: تولق جويستيک جاوه / Shift",
+  duniaCamHint: "سيريت سکرين اونتوق ڤوسيڠ کاميرا",
+  duniaAlbum: "البوم حروف",
+  duniaAlbumTitle: "البوم حروف جاوي",
+  duniaAlbumTraced: "سوده دتيرو ✓",
+  duniaAlbumLocked: "بلوم دکومڤول",
+  duniaShop: "کداي",
+  duniaShopTitle: "کداي دنيا — ݢاي اۏاتار",
+  duniaBuy: "بلي دان ڤاکاي",
+  duniaEquip: "ڤاکاي",
+  duniaEquipped: "سداڠ دڤاکاي",
+  duniaNotEnough: "دينار تيدق چوکوڤ. جواب سوءالن دستيسين اونتوق داڤت دينار!",
+  duniaPrice: (n) => `${n} دينار`,
+  duniaFree: "ڤرچوما",
+  duniaQuizQ: (a, b) => `سوءالن ${a}/${b}`,
+  duniaQuizCorrect: "بتول! ڤنداي!",
+  duniaQuizWrong: "تيدق مڠاڤ، چوبا ايڠت جوابن اين يا.",
+  duniaQuizNext: "سوءالن سترسڽ",
+  duniaQuizFinish: "سياڤ!",
+  duniaQuizResult: (correct, total, coins) => `کامو جواب ${correct}/${total} بتول. داڤت ${coins} دينار!`,
+  duniaQuizClose: "توتوڤ",
+  duniaNpcClose: "توتوڤ",
+  duniaCheckpoint: "چيکڤوءينت! کالاو جاتوه، کامو لاهير سمولا دسيني.",
+  duniaObbyDone: "هيبت! کامو سمڤاي کڤونچق اوبي!",
+  duniaLetterGot: (name, coins) => `حروف ${name} دکومڤول! +${coins} دينار`,
+  duniaCoinGot: "+2 دينار",
+  duniaExit: "کلوار",
+  duniaStationRounds: (n) => `${n} ڤوسيڠن سلساي`,
+  duniaStationBest: (n) => `ترباءيق: ${n}/5`,
+  duniaQuestComplete: (title, coins) => `ميسي سلساي: ${title}! +${coins} دينار`,
+  duniaLetterCard: (name) => `حروف ${name}`,
+  duniaLetterExample: (word) => `چونتوه: ${word}`,
+  duniaLetterListen: "دڠر سبوتن",
+  duniaGateTitle: "ڤينتو چيکڤوءينت",
+  duniaGateDesc: "جواب 1 سوءالن ڤنتس اونتوق ممبوک لالوان سترسڽ!",
+  duniaGateWrong: "همڤير بتول! چوبا سکالي لاݢي يا.",
+  duniaGateShow: "تونجوق جوابن دان تروسکن",
+  duniaGateOpen: "ڤينتو تربوک! چيکڤوءينت دسيمڤن.",
+  duniaGoalTitle: "ميسي هاري اين",
+  duniaGoalDesc: (letters, questions) => `کومڤول ${letters} حروف + جواب ${questions} سوءالن`,
+  duniaGoalDone: "ميسي هاري اين سلساي! هيبت!",
+  duniaBreakTitle: "ريهت دولو",
+  duniaBreakDesc: "کامو سوده برماءين 20 مينيت. ريهت دولو، مينوم اءير دان رݢڠکن بادن يا.",
+  duniaBreakRest: "ريهت سکجڤ",
+  duniaBreakMore: "سمبوڠ 5 مينيت لاݢي",
+  duniaParentSettings: "تتاڤن ايبو باڤ",
+  duniaLimitLabel: "حد ماس دنيا جاوي سهاري",
+  duniaLimitNone: "تيادا حد",
+  duniaLimitMin: (n) => `${n} مينيت`,
+  duniaLimitReached: "ماس دنيا جاوي هاري اين سوده چوکوڤ. جوم بوات نوتا ڤنتس اتاو لاتيه توبي ڤولا!",
+  duniaLimitGoLatih: "ڤرݢي لاتيه توبي",
+  duniaMusicLabel: "موزيک لاتر لمبوت (اينسترومينتل)",
+  duniaMusicOn: "هيدوڤ",
+  duniaMusicOff: "ماتي",
+  duniaVerseTitle: "اية هاري اين",
+  duniaVerseFrom: (surah) => `سورة ${surah}`,
+  duniaSlotKepala: "کوڤيه دان تودوڠ",
+  duniaSlotBaju: "باجو ملايو دان کوروڠ",
+  duniaSlotAksesori: "اکسيسوري",
+  duniaBought: (name) => `${name} دبلي دان دڤاکاي!`,
+  solatAsk: (waktu) => `سوده صلاة ${waktu} ک بلوم؟`,
+  solatAskTime: (time) => `وقتو ${time}`,
+  solatDah: "سوده ✓",
+  solatBelum: "بلوم",
+  solatNanti: "ننتي",
+  solatPraise: (waktu) => `الحمد لله! هيبت، کامو سوده صلاة ${waktu}.`,
+  solatStar: (n) => `⭐ بينتڠ صلاة: ${n}`,
+  solatNext: (waktu, time) => `صلاة سترسڽ: ${waktu} · ${time}`,
+  solatTodayTitle: "صلاة هاري اين",
+  solatWeekTitle: "ريکود صلاة 7 هاري",
+  solatReminderLabel: "ڤريڠتن صلاة اوليه AI",
+  solatCityLabel: "بندر (وقتو صلاة)",
+  solatParentNote: "ريکود اين اونتوق ايبو باڤ ممنتاو عملن صلاة انق. تيادا هوکومن — هاڽ ݢلاقن لمبوت.",
+  solatTimesTitle: "وقتو صلاة هاري اين",
 };
 
 export const STR: Record<Lang, Dict> = { ms, en, jw };
