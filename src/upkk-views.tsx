@@ -5,6 +5,7 @@ import { STR, type Lang } from "./i18n";
 import { sfxComplete, sfxCorrect, sfxTap, sfxWrong } from "./sound";
 import { mascotForAnswer } from "./mascot";
 import { SolatLogSection } from "./solat-ui";
+import { RamadanLaporanSection } from "./ramadan-views";
 import { confettiBurst, flyReward, haptic } from "./fx";
 import {
   UPKK_SUBJECTS,
@@ -1927,6 +1928,8 @@ export function LaporanView({
       <p className="mt-1 text-sm font-bold">{playerName}</p>
 
       <SolatLogSection progress={progress} persist={persist} lang={lang} />
+
+      <RamadanLaporanSection progress={progress} persist={persist} lang={lang} />
 
       <div className="mt-4 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-sm">
         <h3 className="font-display text-lg font-bold">{t.laporanCuti}</h3>

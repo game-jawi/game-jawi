@@ -9,8 +9,9 @@
 import { checkText } from "./filter-data";
 import { freshDunia, normalizeDunia, type DuniaProgress } from "./dunia-data";
 import { freshSolat, normalizeSolat, type SolatProgress } from "./solat-data";
+import { freshRamadan, normalizeRamadan, type RamadanProgress } from "./ramadan-data";
 
-export type { DuniaProgress, SolatProgress };
+export type { DuniaProgress, RamadanProgress, SolatProgress };
 
 export interface AkhlakStat {
   correct: number;
@@ -156,6 +157,7 @@ export interface Progress {
   simDraft: SimDraft | null;
   dunia: DuniaProgress;
   solat: SolatProgress;
+  ramadan: RamadanProgress;
 }
 
 export interface Session {
@@ -215,6 +217,7 @@ const freshProgress = (): Progress => ({
   simDraft: null,
   dunia: freshDunia(),
   solat: freshSolat(),
+  ramadan: freshRamadan(),
 });
 
 // Akaun lama (sebelum v1.1.0) tiada medan akhlak/tiru — lengkapkan
@@ -254,6 +257,7 @@ function normalizeProgress(p: Partial<Progress> | undefined): Progress {
     simDraft: p.simDraft && typeof p.simDraft === "object" ? p.simDraft : null,
     dunia: normalizeDunia(p.dunia),
     solat: normalizeSolat(p.solat),
+    ramadan: normalizeRamadan(p.ramadan),
   };
 }
 

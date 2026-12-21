@@ -580,6 +580,73 @@ export interface Dict {
   navMp: string;
   mpBannerTitle: string;
   mpBannerDesc: string;
+  // v1.8.0 — Ramadan: Diari Puasa + Doa Harian (ramadan.*)
+  navRamadan: string;
+  ramadanBannerTitle: string;
+  ramadanBannerDesc: string;
+  ramadanTitle: string;
+  ramadanIntro: string;
+  ramadanDayLine: (day: number, total: number) => string;
+  ramadanHijriDate: (day: number, month: string, year: number) => string;
+  ramadanImsak: string;
+  ramadanSubuh: string;
+  ramadanBerbuka: string;
+  ramadanCountdown: (h: number, m: number) => string;
+  ramadanCountdownMin: (m: number) => string;
+  ramadanAfterIftar: string;
+  ramadanBeforeSahur: string;
+  ramadanTodayDoa: string;
+  ramadanHomeDoaLine: (title: string) => string;
+  ramadanDiaryTitle: string;
+  ramadanQuickTitle: string;
+  ramadanMarkPenuh: string;
+  ramadanMarkSeparuh: string;
+  ramadanMarkTidak: string;
+  ramadanMarkClear: string;
+  ramadanStars: (n: number) => string;
+  ramadanStreak: (n: number) => string;
+  ramadanCountsLine: (penuh: number, separuh: number) => string;
+  ramadanCalendarTitle: string;
+  ramadanDayLabel: (n: number) => string;
+  ramadanFutureDay: string;
+  ramadanEditDay: (n: number) => string;
+  ramadanDoaTitle: string;
+  ramadanDoaDay: (n: number) => string;
+  ramadanDoaTodayBadge: string;
+  ramadanDoaRead: string;
+  ramadanDoaDone: string;
+  ramadanDoaArchive: string;
+  ramadanDoaMeaning: string;
+  ramadanDoaSource: string;
+  ramadanDoaProgress: (n: number, total: number) => string;
+  ramadanCertTitle: string;
+  ramadanCertButton: string;
+  ramadanCertIntro: string;
+  ramadanCertLine: (penuh: number, separuh: number) => string;
+  ramadanCertDoa: (n: number) => string;
+  ramadanPrint: string;
+  ramadanClose: string;
+  ramadanPersediaanTitle: string;
+  ramadanPersediaanDesc: string;
+  ramadanDaysToGo: (n: number) => string;
+  ramadanSunatTitle: string;
+  ramadanSunatDesc: string;
+  ramadanSunatMark: string;
+  ramadanSunatDone: string;
+  ramadanOpenDiary: string;
+  ramadanDisabled: string;
+  ramadanParentTitle: string;
+  ramadanEnableLabel: string;
+  ramadanOffsetLabel: string;
+  ramadanOffsetHelp: string;
+  ramadanOffsetMinus: string;
+  ramadanOffsetZero: string;
+  ramadanOffsetPlus: string;
+  ramadanFirstDay: (dateStr: string) => string;
+  ramadanCertNameLabel: string;
+  ramadanWeekTitle: string;
+  ramadanWeekLine: (penuh: number, separuh: number, tidak: number) => string;
+  ramadanParentNote: string;
   duniaTitle: string;
   duniaIntro: string;
   duniaPlay: string;
@@ -1258,6 +1325,72 @@ const ms: Dict = {
   belumSiapMini: (name) => `Permainan Mini: ${name}`,
   navDunia: "Dunia Jawi 3D",
   navMp: "Main Bersama",
+  navRamadan: "Ramadan",
+  ramadanBannerTitle: "Ramadan — Diari Puasa & Doa Harian",
+  ramadanBannerDesc: "Tanda puasa setiap hari, kumpul bintang, dan baca doa harian Ramadan bersama maskot.",
+  ramadanTitle: "Ramadan — Diari Puasa & Doa Harian",
+  ramadanIntro: "Tanda puasa kamu setiap hari dengan lembut, kumpul bintang galakan, dan baca satu doa Ramadan setiap hari.",
+  ramadanDayLine: (day, total) => `Ramadan hari ke-${day} daripada ${total}`,
+  ramadanHijriDate: (day, month, year) => `${day} ${month} ${year}H`,
+  ramadanImsak: "Imsak",
+  ramadanSubuh: "Subuh",
+  ramadanBerbuka: "Berbuka (Maghrib)",
+  ramadanCountdown: (h, m) => `Berbuka dalam ${h} jam ${m} minit lagi`,
+  ramadanCountdownMin: (m) => `Berbuka dalam ${m} minit lagi`,
+  ramadanAfterIftar: "Sudah waktu berbuka. Selamat berbuka puasa!",
+  ramadanBeforeSahur: "Masih sempat bersahur — jangan lupa niat puasa.",
+  ramadanTodayDoa: "Doa Hari Ini",
+  ramadanHomeDoaLine: (title) => `Doa hari ini: ${title}. Jom baca sama-sama!`,
+  ramadanDiaryTitle: "Diari Puasa Saya",
+  ramadanQuickTitle: "Puasa hari ini macam mana?",
+  ramadanMarkPenuh: "Puasa penuh",
+  ramadanMarkSeparuh: "Separuh hari",
+  ramadanMarkTidak: "Tidak puasa",
+  ramadanMarkClear: "Buang tanda",
+  ramadanStars: (n) => `⭐ ${n} bintang puasa`,
+  ramadanStreak: (n) => `Rentetan ${n} hari berpuasa`,
+  ramadanCountsLine: (penuh, separuh) => `Puasa penuh ${penuh} hari · Separuh hari ${separuh} hari`,
+  ramadanCalendarTitle: "Kalendar 30 Hari Ramadan",
+  ramadanDayLabel: (n) => `Hari ${n}`,
+  ramadanFutureDay: "Hari ini belum tiba — kita tanda apabila harinya sampai.",
+  ramadanEditDay: (n) => `Tanda puasa hari ke-${n}`,
+  ramadanDoaTitle: "Doa Harian Ramadan",
+  ramadanDoaDay: (n) => `Hari ke-${n}`,
+  ramadanDoaTodayBadge: "Hari ini",
+  ramadanDoaRead: "Saya sudah baca doa ini",
+  ramadanDoaDone: "Sudah dibaca ✓",
+  ramadanDoaArchive: "Semua 30 Doa Ramadan",
+  ramadanDoaMeaning: "Maksudnya",
+  ramadanDoaSource: "Sumber",
+  ramadanDoaProgress: (n, total) => `Doa dibaca: ${n} daripada ${total}`,
+  ramadanCertTitle: "Sijil Ramadan",
+  ramadanCertButton: "Lihat Sijil Ramadan",
+  ramadanCertIntro: "Sijil ini dianugerahkan kepada",
+  ramadanCertLine: (penuh, separuh) => `kerana berjaya berpuasa penuh ${penuh} hari dan separuh hari ${separuh} hari sepanjang Ramadan.`,
+  ramadanCertDoa: (n) => `Doa Ramadan dibaca: ${n} daripada 30`,
+  ramadanPrint: "Cetak / Simpan Sijil",
+  ramadanClose: "Tutup",
+  ramadanPersediaanTitle: "Persediaan Ramadan",
+  ramadanPersediaanDesc: "Ramadan belum tiba. Jom berlatih puasa sunat Isnin dan Khamis, dan baca doa harian sebagai persediaan.",
+  ramadanDaysToGo: (n) => `Ramadan bermula dalam ${n} hari lagi (anggaran — ikut pengumuman JAKIM)`,
+  ramadanSunatTitle: "Latihan Puasa Sunat Isnin & Khamis",
+  ramadanSunatDesc: "Tanda hari Isnin atau Khamis yang kamu berpuasa sunat sebagai latihan sebelum Ramadan.",
+  ramadanSunatMark: "Saya puasa sunat hari ini",
+  ramadanSunatDone: "Puasa sunat ditanda ✓",
+  ramadanOpenDiary: "Buka Diari Ramadan",
+  ramadanDisabled: "Modul Ramadan dimatikan oleh ibu bapa. Ibu bapa boleh hidupkannya semula dalam Laporan Ibu Bapa.",
+  ramadanParentTitle: "Ramadan — Diari Puasa Anak",
+  ramadanEnableLabel: "Hidupkan modul Ramadan",
+  ramadanOffsetLabel: "Larasan 1 Ramadan (pengumuman JAKIM)",
+  ramadanOffsetHelp: "Kalendar dalam permainan menggunakan kiraan Hijri tabular. Apabila JAKIM mengumumkan tarikh rasmi 1 Ramadan, laraskan di sini jika berbeza satu hari.",
+  ramadanOffsetMinus: "Sehari awal (−1)",
+  ramadanOffsetZero: "Ikut kiraan (0)",
+  ramadanOffsetPlus: "Sehari lewat (+1)",
+  ramadanFirstDay: (dateStr) => `1 Ramadan: ${dateStr}`,
+  ramadanCertNameLabel: "Nama pada sijil Ramadan",
+  ramadanWeekTitle: "Ringkasan Puasa 7 Hari Terakhir",
+  ramadanWeekLine: (penuh, separuh, tidak) => `Penuh ${penuh} · Separuh ${separuh} · Tidak puasa ${tidak}`,
+  ramadanParentNote: "Diari puasa bersifat galakan lembut — tiada hukuman atau rasa bersalah. Waktu imsak (Subuh − 10 minit) dan berbuka (Maghrib) dikira daripada enjin waktu solat yang sama, mengikut bandar yang dipilih di atas.",
   mpBannerTitle: "Main Bersama — Baharu!",
   mpBannerDesc: "Buat bilik kawan, berlumba jawab soalan UPKK dan huruf Jawi, dan lihat papan pendahulu mingguan.",
   duniaTitle: "Dunia Jawi",
@@ -1935,6 +2068,72 @@ const en: Dict = {
   belumSiapMini: (name) => `Mini Games: ${name}`,
   navDunia: "Dunia Jawi 3D",
   navMp: "Play Together",
+  navRamadan: "Ramadan",
+  ramadanBannerTitle: "Ramadan — Fasting Diary & Daily Duas",
+  ramadanBannerDesc: "Mark your fast every day, collect stars, and read a daily Ramadan dua with the mascot.",
+  ramadanTitle: "Ramadan — Fasting Diary & Daily Duas",
+  ramadanIntro: "Gently mark your fast each day, collect encouragement stars, and read one Ramadan dua every day.",
+  ramadanDayLine: (day, total) => `Ramadan day ${day} of ${total}`,
+  ramadanHijriDate: (day, month, year) => `${day} ${month} ${year} AH`,
+  ramadanImsak: "Imsak",
+  ramadanSubuh: "Fajr",
+  ramadanBerbuka: "Iftar (Maghrib)",
+  ramadanCountdown: (h, m) => `Iftar in ${h} hours ${m} minutes`,
+  ramadanCountdownMin: (m) => `Iftar in ${m} minutes`,
+  ramadanAfterIftar: "It is iftar time. Happy breaking of the fast!",
+  ramadanBeforeSahur: "There is still time for sahur — remember your fasting intention.",
+  ramadanTodayDoa: "Today's Dua",
+  ramadanHomeDoaLine: (title) => `Today's dua: ${title}. Let us read it together!`,
+  ramadanDiaryTitle: "My Fasting Diary",
+  ramadanQuickTitle: "How is your fast today?",
+  ramadanMarkPenuh: "Full fast",
+  ramadanMarkSeparuh: "Half day",
+  ramadanMarkTidak: "Not fasting",
+  ramadanMarkClear: "Clear mark",
+  ramadanStars: (n) => `⭐ ${n} fasting stars`,
+  ramadanStreak: (n) => `${n}-day fasting streak`,
+  ramadanCountsLine: (penuh, separuh) => `Full fast ${penuh} days · Half day ${separuh} days`,
+  ramadanCalendarTitle: "30-Day Ramadan Calendar",
+  ramadanDayLabel: (n) => `Day ${n}`,
+  ramadanFutureDay: "This day has not arrived yet — we will mark it when the day comes.",
+  ramadanEditDay: (n) => `Mark fasting for day ${n}`,
+  ramadanDoaTitle: "Daily Ramadan Duas",
+  ramadanDoaDay: (n) => `Day ${n}`,
+  ramadanDoaTodayBadge: "Today",
+  ramadanDoaRead: "I have read this dua",
+  ramadanDoaDone: "Read ✓",
+  ramadanDoaArchive: "All 30 Ramadan Duas",
+  ramadanDoaMeaning: "Meaning",
+  ramadanDoaSource: "Source",
+  ramadanDoaProgress: (n, total) => `Duas read: ${n} of ${total}`,
+  ramadanCertTitle: "Ramadan Certificate",
+  ramadanCertButton: "View Ramadan Certificate",
+  ramadanCertIntro: "This certificate is awarded to",
+  ramadanCertLine: (penuh, separuh) => `for fasting ${penuh} full days and ${separuh} half days throughout Ramadan.`,
+  ramadanCertDoa: (n) => `Ramadan duas read: ${n} of 30`,
+  ramadanPrint: "Print / Save Certificate",
+  ramadanClose: "Close",
+  ramadanPersediaanTitle: "Preparing for Ramadan",
+  ramadanPersediaanDesc: "Ramadan has not arrived yet. Practise voluntary fasting on Mondays and Thursdays, and read the daily duas to prepare.",
+  ramadanDaysToGo: (n) => `Ramadan begins in ${n} days (estimate — follow the JAKIM announcement)`,
+  ramadanSunatTitle: "Monday & Thursday Voluntary Fast Practice",
+  ramadanSunatDesc: "Mark the Mondays or Thursdays you fast voluntarily as practice before Ramadan.",
+  ramadanSunatMark: "I fasted voluntarily today",
+  ramadanSunatDone: "Voluntary fast marked ✓",
+  ramadanOpenDiary: "Open Ramadan Diary",
+  ramadanDisabled: "The Ramadan module is turned off by parents. Parents can turn it back on in the Parent Report.",
+  ramadanParentTitle: "Ramadan — Child's Fasting Diary",
+  ramadanEnableLabel: "Enable the Ramadan module",
+  ramadanOffsetLabel: "1 Ramadan adjustment (JAKIM announcement)",
+  ramadanOffsetHelp: "The in-game calendar uses tabular Hijri calculation. When JAKIM announces the official 1 Ramadan date, adjust here if it differs by one day.",
+  ramadanOffsetMinus: "One day earlier (−1)",
+  ramadanOffsetZero: "As calculated (0)",
+  ramadanOffsetPlus: "One day later (+1)",
+  ramadanFirstDay: (dateStr) => `1 Ramadan: ${dateStr}`,
+  ramadanCertNameLabel: "Name on the Ramadan certificate",
+  ramadanWeekTitle: "Last 7 Days Fasting Summary",
+  ramadanWeekLine: (penuh, separuh, tidak) => `Full ${penuh} · Half ${separuh} · Not fasting ${tidak}`,
+  ramadanParentNote: "The fasting diary is gentle encouragement — no punishment or guilt. Imsak (Fajr − 10 minutes) and iftar (Maghrib) times come from the same prayer-time engine, using the city selected above.",
   mpBannerTitle: "Play Together — New!",
   mpBannerDesc: "Create a friend room, race through UPKK questions and Jawi letters, and see the weekly leaderboard.",
   duniaTitle: "Dunia Jawi",
@@ -2611,6 +2810,72 @@ const jw: Dict = {
   belumSiapMini: (name) => `ڤرماءينن ميني: ${name}`,
   navDunia: "دنيا جاوي 3D",
   navMp: "ماءين برسام",
+  navRamadan: "رمضان",
+  ramadanBannerTitle: "رمضان — دياري ڤواس & دعاء هارين",
+  ramadanBannerDesc: "تندا ڤواس ستيڤ هاري، کومڤول بينتڠ، دان باچ دعاء هارين رمضان برسام مسکوت.",
+  ramadanTitle: "رمضان — دياري ڤواس & دعاء هارين",
+  ramadanIntro: "تندا ڤواس کامو ستيڤ هاري دڠن لمبوت، کومڤول بينتڠ ݢلاکن، دان باچ ساتو دعاء رمضان ستيڤ هاري.",
+  ramadanDayLine: (day, total) => `رمضان هاري ک-${day} درڤد ${total}`,
+  ramadanHijriDate: (day, month, year) => `${day} ${month} ${year}هـ`,
+  ramadanImsak: "إمساك",
+  ramadanSubuh: "صبح",
+  ramadanBerbuka: "بربوک (مغرب)",
+  ramadanCountdown: (h, m) => `بربوک دالم ${h} جم ${m} مينيت لاݢي`,
+  ramadanCountdownMin: (m) => `بربوک دالم ${m} مينيت لاݢي`,
+  ramadanAfterIftar: "سوده وقتو بربوک. سلامت بربوک ڤواس!",
+  ramadanBeforeSahur: "ماسيه سمڤت برسحور — جاڠن لوڤا نية ڤواس.",
+  ramadanTodayDoa: "دعاء هاري اين",
+  ramadanHomeDoaLine: (title) => `دعاء هاري اين: ${title}. جوم باچ سام-سام!`,
+  ramadanDiaryTitle: "دياري ڤواس ساي",
+  ramadanQuickTitle: "ڤواس هاري اين ماچم مان؟",
+  ramadanMarkPenuh: "ڤواس ڤنوه",
+  ramadanMarkSeparuh: "سڤاروه هاري",
+  ramadanMarkTidak: "تيدق ڤواس",
+  ramadanMarkClear: "بواڠ تندا",
+  ramadanStars: (n) => `⭐ ${n} بينتڠ ڤواس`,
+  ramadanStreak: (n) => `رنتيتن ${n} هاري برڤواس`,
+  ramadanCountsLine: (penuh, separuh) => `ڤواس ڤنوه ${penuh} هاري · سڤاروه هاري ${separuh} هاري`,
+  ramadanCalendarTitle: "کاليندر 30 هاري رمضان",
+  ramadanDayLabel: (n) => `هاري ${n}`,
+  ramadanFutureDay: "هاري اين بلوم تيبا — کيت تندا اڤابيلا هاريڽ سمڤاي.",
+  ramadanEditDay: (n) => `تندا ڤواس هاري ک-${n}`,
+  ramadanDoaTitle: "دعاء هارين رمضان",
+  ramadanDoaDay: (n) => `هاري ک-${n}`,
+  ramadanDoaTodayBadge: "هاري اين",
+  ramadanDoaRead: "ساي سوده باچ دعاء اين",
+  ramadanDoaDone: "سوده دباچ ✓",
+  ramadanDoaArchive: "سموا 30 دعاء رمضان",
+  ramadanDoaMeaning: "مقصودڽ",
+  ramadanDoaSource: "سومبر",
+  ramadanDoaProgress: (n, total) => `دعاء دباچ: ${n} درڤد ${total}`,
+  ramadanCertTitle: "سيجيل رمضان",
+  ramadanCertButton: "ليهت سيجيل رمضان",
+  ramadanCertIntro: "سيجيل اين ديانوݢرهکن کڤد",
+  ramadanCertLine: (penuh, separuh) => `کران برجاي برڤواس ڤنوه ${penuh} هاري دان سڤاروه هاري ${separuh} هاري سڤنجڠ رمضان.`,
+  ramadanCertDoa: (n) => `دعاء رمضان دباچ: ${n} درڤد 30`,
+  ramadanPrint: "چيتق / سيمڤن سيجيل",
+  ramadanClose: "توتوڤ",
+  ramadanPersediaanTitle: "ڤرسديان رمضان",
+  ramadanPersediaanDesc: "رمضان بلوم تيبا. جوم برلاتيه ڤواس سنة اثنين دان خميس، دان باچ دعاء هارين سباݢاي ڤرسديان.",
+  ramadanDaysToGo: (n) => `رمضان برمولا دالم ${n} هاري لاݢي (اڠݢرن — ايکوت ڤڠومومن JAKIM)`,
+  ramadanSunatTitle: "لاتيهن ڤواس سنة اثنين & خميس",
+  ramadanSunatDesc: "تندا هاري اثنين اتاو خميس يڠ کامو برڤواس سنة سباݢاي لاتيهن سبلوم رمضان.",
+  ramadanSunatMark: "ساي ڤواس سنة هاري اين",
+  ramadanSunatDone: "ڤواس سنة دتندا ✓",
+  ramadanOpenDiary: "بوک دياري رمضان",
+  ramadanDisabled: "مودول رمضان دماتيکن اوليه ايبو باڤ. ايبو باڤ بوله هيدوڤکن سمولا دالم لاڤورن ايبو باڤ.",
+  ramadanParentTitle: "رمضان — دياري ڤواس انق",
+  ramadanEnableLabel: "هيدوڤکن مودول رمضان",
+  ramadanOffsetLabel: "لاراسن 1 رمضان (ڤڠومومن JAKIM)",
+  ramadanOffsetHelp: "کاليندر دالم ڤرماءينن مڠݢوناکن کيراان هجري تابولر. اڤابيلا JAKIM مڠومومکن تاريخ رسمي 1 رمضان، لاراسکن دسيني جک بربيذا ساتو هاري.",
+  ramadanOffsetMinus: "سهاري اول (−1)",
+  ramadanOffsetZero: "ايکوت کيراان (0)",
+  ramadanOffsetPlus: "سهاري ليوات (+1)",
+  ramadanFirstDay: (dateStr) => `1 رمضان: ${dateStr}`,
+  ramadanCertNameLabel: "نام ڤد سيجيل رمضان",
+  ramadanWeekTitle: "ريڠکسن ڤواس 7 هاري تراخير",
+  ramadanWeekLine: (penuh, separuh, tidak) => `ڤنوه ${penuh} · سڤاروه ${separuh} · تيدق ڤواس ${tidak}`,
+  ramadanParentNote: "دياري ڤواس برصفة ݢلاکن لمبوت — تياد هوکومن اتاو راس برساله. وقتو إمساك (صبح − 10 مينيت) دان بربوک (مغرب) دکيرا درڤد انجين وقتو صلاة يڠ سام، مڠيکوت بندر يڠ دڤيليه داتس.",
   mpBannerTitle: "ماءين برسام — بهارو!",
   mpBannerDesc: "بوات بيليق کاون، برلومبا جواب سوءالن UPKK دان حروف جاوي، دان ليهت ڤاڤن ڤندهولو ميڠݢوان.",
   duniaTitle: "دنيا جاوي",
