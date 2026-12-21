@@ -74,6 +74,7 @@ ${n.table ? tableHtml(n.table) : ""}
 <p class="note">upkk.cloud ialah bahan persediaan bebas dan tidak berkaitan dengan JAKIM. Nota dan soalan latihan ditulis mengikut silibus KAFA, bukan soalan peperiksaan sebenar. Kandungan agama disemak berperingkat oleh penasihat ustaz/ustazah.</p>
 <a class="cta" href="https://my.upkk.cloud/?r=register">Latih ${esc(n.label)} — 30 hari percuma</a>
 <a class="cta2" href="game.html">Main Game Jawi</a>
+<p><a href="${n.slug.replace("nota-", "contoh-soalan-")}.html">Lihat 10 contoh soalan ${esc(n.label)} + skema jawapan →</a></p>
 <p class="subjlinks">Nota subjek lain: ${others}</p>
 <p><a href="format-upkk.html">Format UPKK</a> · <a href="jadual-upkk-2026.html">Jadual UPKK 2026</a> · <a href="game.html">Latihan UPKK online</a></p>
 </div>
@@ -87,6 +88,7 @@ ${n.en.map(sectionHtml).join("\n")}
 <p class="note">upkk.cloud is independent practice material and is not affiliated with JAKIM. Notes and practice questions follow the KAFA syllabus, not real exam papers. Religious content is reviewed in stages by ustaz/ustazah advisors.</p>
 <a class="cta" href="https://my.upkk.cloud/?r=register">Practise ${esc(n.labelEn)} — 30 free days</a>
 <a class="cta2" href="game.html">Play Game Jawi</a>
+<p><a href="${n.slug.replace("nota-", "contoh-soalan-")}.html">See 10 ${esc(n.labelEn)} sample questions + answer scheme →</a></p>
 <p class="subjlinks">Other subjects: ${others}</p>
 <p><a href="format-upkk.html">UPKK Format</a> · <a href="jadual-upkk-2026.html">UPKK 2026 Schedule</a> · <a href="game.html">Online UPKK Practice</a></p>
 </div>
