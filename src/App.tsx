@@ -11,7 +11,7 @@ const MiniHubView = lazy(() => import("./mini-views").then((m) => ({ default: m.
 const SeniView = lazy(() => import("./mewarna-views").then((m) => ({ default: m.SeniView })));
 // Dunia Jawi 3D (three.js) dimuat hanya apabila mod dibuka — muatan pertama
 // kekal ringan; tidak dipanaskan semasa idle.
-const DuniaView = lazy(() => import("./dunia-views").then((m) => ({ default: m.DuniaView })));
+const DuniaView = lazy(() => import("./kampung-explore").then((m) => ({ default: m.KampungExplore })));
 // Main Bersama (v1.7.0): bilik kawan + papan pendahulu — dimuat hanya
 // apabila dibuka; panggilan rangkaian hanya dalam mod ini.
 const MultiplayerHub = lazy(() => import("./multiplayer-views").then((m) => ({ default: m.MultiplayerHub })));
@@ -1954,7 +1954,7 @@ export function App() {
 
       {/* ── Navigasi mobile (≤640px): tab bar bawah + sheet "Lagi" ──
           Disembunyikan sepenuhnya pada desktop/tablet oleh CSS. */}
-      <nav className="gj-tabbar" aria-label={t.navAria}>
+      {view !== "dunia" && (<nav className="gj-tabbar" aria-label={t.navAria}>
         {([
           ["peta", t.navPeta, t.tabShortPeta],
           ["latih", t.navLatih, t.tabShortLatih],
@@ -1987,7 +1987,7 @@ export function App() {
           <span className="gj-tab-label-full">{t.navMore}</span>
           <span className="gj-tab-label-short">{t.navMore}</span>
         </button>
-      </nav>
+      </nav>)}
 
       {moreOpen && (
         <>
