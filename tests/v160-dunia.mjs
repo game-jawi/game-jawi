@@ -61,7 +61,7 @@ check("dunia: 9 stesen subjek", STATIONS.length === 9);
 check("dunia: 37 huruf = HURUF", LETTERS.length === 37 && HURUF.length === 37);
 check("dunia: contoh perkataan 37 lengkap", LETTER_EXAMPLES.length === 37 && LETTER_EXAMPLES.every((e) => e.word && e.jawi));
 check("dunia: id huruf huruf-0..36 unik", new Set(LETTERS.map((l) => l.id)).size === 37);
-check("dunia: 4 NPC", NPCS.length === 4);
+check("dunia: 6 NPC kampung", NPCS.length === 6);
 check("dunia: rantai quest ada Adab + Sirah", QUESTS.some((q) => q.subject === "adab") && QUESTS.some((q) => q.subject === "sirah"));
 check("dunia: obby ada 2 checkpoint + penamat", OBBY.filter((p) => p.checkpoint !== undefined).length === 2 && OBBY.some((p) => p.finish));
 check("dunia: 4 titik checkpoint (mula,2,penamat)", OBBY_CHECKPOINTS.length === 4);

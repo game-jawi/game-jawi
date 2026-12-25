@@ -10,6 +10,8 @@
 import { HURUF } from "./game-data";
 import { UPKK_SUBJECTS, upkkQuestionsFor, type UpkkQuestion, type UpkkSubjectId } from "./upkk-data";
 import type { Lang } from "./i18n";
+import { freshKampung, normalizeKampung, type KampungProgress } from "./kampung-data";
+export type { KampungProgress } from "./kampung-data";
 
 // ── Progres ─────────────────────────────────────────────────────────────────
 export interface DuniaLook {
@@ -44,6 +46,7 @@ export interface DuniaProgress {
   pos: { x: number; z: number } | null; // kedudukan terakhir (sambung main)
   settings: DuniaSettings;
   today: DuniaToday;
+  kampung: KampungProgress;
 }
 
 export const freshDunia = (): DuniaProgress => ({
@@ -60,6 +63,7 @@ export const freshDunia = (): DuniaProgress => ({
   pos: null,
   settings: { dailyLimitMin: 0, music: false },
   today: { date: "", letters: 0, questions: 0, minutes: 0 },
+  kampung: freshKampung(),
 });
 
 // Misi harian anti-leka: sasaran belajar yang jelas setiap sesi.
@@ -122,6 +126,7 @@ export function normalizeDunia(p: Partial<DuniaProgress> | undefined): DuniaProg
       questions: Math.max(0, Math.floor(Number(p.today?.questions) || 0)),
       minutes: Math.max(0, Number(p.today?.minutes) || 0),
     },
+    kampung: normalizeKampung(p.kampung),
   };
 }
 
@@ -450,6 +455,18 @@ export const NPCS: Npc[] = [
         "ستيسين بهاس عرب کݢمرن اکو. کامو سوک سوبجيک اڤ؟",
       ],
     },
+  },
+  {
+    id: "paklong", name: "Pak Long", x: -17, z: -2.5, baju: "#92400e", kopiah: "#ffffff",
+    lines: { ms: ["Assalamualaikum! Pondok ini tempat congkak, dam haji dan karom.", "Main bergilir-gilir, jangan marah bila kalah."],
+      en: ["Assalamualaikum! This hut is for congkak, dam haji and carrom.", "Take turns and stay kind if you lose."],
+      jw: ["السلام عليکم! ڤوندوق اين تمڤت چوڠکق، دم حاجي دان کاروم.", "ماين برݢيلير-ݢيلير، جاڠن ماره بيلا کاله."] },
+  },
+  {
+    id: "makcik", name: "Mak Cik Timah", x: 22.5, z: 3, baju: "#be185d", kopiah: "#fbcfe8",
+    lines: { ms: ["Assalamualaikum! Pasar pagi sudah buka.", "Bungkus nasi lemak kemas-kemas, kira baki betul-betul."],
+      en: ["Assalamualaikum! The morning market is open.", "Wrap the nasi lemak neatly and count your change carefully."],
+      jw: ["السلام عليکم! ڤاسر ڤاݢي سوده بوک.", "بوڠکوس ناسي لمق کمس-کمس، کيرا باکي بتول-بتول."] },
   },
 ];
 
