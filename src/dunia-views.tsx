@@ -52,8 +52,6 @@ import { primeAudio, sfxCoin, sfxComplete, sfxCorrect, sfxGateOpen, sfxJump, sfx
 import { fireZikir, onZikirSpoken, readZikirSettings, writeZikirSettings, type ZikirPhrase } from "./zikir";
 import { playLetterClip, preloadPhraseClips } from "./voice-clips";
 import { BismillahCard, ZikirChip } from "./zikir-ui";
-import { KampungOverlay } from "./kampung-views";
-import { KAMPUNG_SPOTS, kampungReward, type KampungGameId } from "./kampung-data";
 import { confettiBurst, haptic } from "./fx";
 import { emitMascot } from "./mascot";
 
@@ -75,8 +73,7 @@ type Overlay =
   | { kind: "letter"; letterIdx: number; coins: number }
   | { kind: "album" }
   | { kind: "shop" }
-  | { kind: "break" }
-  | { kind: "kampung"; initial: KampungGameId | "hub" };
+  | { kind: "break" };
 
 interface QuizState {
   questions: UpkkQuestion[];
@@ -292,7 +289,6 @@ interface Figure {
   mats: { baju: THREE.MeshStandardMaterial; kopiah: THREE.MeshStandardMaterial; skin: THREE.MeshStandardMaterial };
   kopiahMesh: THREE.Mesh;
   tudungGroup: THREE.Group;
-  dressMesh: THREE.Mesh;
   accessories: Record<string, THREE.Group>;
 }
 
@@ -359,13 +355,7 @@ function buildFigure(skin: string, baju: string, kopiah: string, face: THREE.Tex
   tudungGroup.add(boxMesh(0.1, 0.62, 0.66, kopiahMat, -0.34, 1.56, 0));
   tudungGroup.add(boxMesh(0.1, 0.62, 0.66, kopiahMat, 0.34, 1.56, 0));
   tudungGroup.visible = false;
-  // Tudung labuh menutup dada + kain labuh sampai buku lali.
-  tudungGroup.add(boxMesh(0.74, 0.55, 0.1, kopiahMat, 0, 1.12, 0.24));
   group.add(tudungGroup);
-  const dressMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.52, 1.05, 16), bajuMat);
-  dressMesh.position.set(0, 0.62, 0);
-  dressMesh.visible = false;
-  group.add(dressMesh);
 
   // Aksesori
   const accessories: Record<string, THREE.Group> = {};
@@ -413,7 +403,7 @@ function buildFigure(skin: string, baju: string, kopiah: string, face: THREE.Tex
   shadow.position.y = 0.02;
   group.add(shadow);
 
-  return { group, armL, armR, legL, legR, mats: { baju: bajuMat, kopiah: kopiahMat, skin: skinMat }, kopiahMesh, tudungGroup, dressMesh, accessories };
+  return { group, armL, armR, legL, legR, mats: { baju: bajuMat, kopiah: kopiahMat, skin: skinMat }, kopiahMesh, tudungGroup, accessories };
 }
 
 function applyLook(fig: Figure, look: DuniaProgress["look"]): void {
@@ -423,9 +413,6 @@ function applyLook(fig: Figure, look: DuniaProgress["look"]): void {
   const isTudung = look.kopiah.startsWith("tudung");
   fig.kopiahMesh.visible = !isTudung;
   fig.tudungGroup.visible = isTudung;
-  fig.dressMesh.visible = isTudung;
-  fig.legL.visible = !isTudung;
-  fig.legR.visible = !isTudung;
   for (const [id, g] of Object.entries(fig.accessories)) g.visible = id === look.aksesori;
 }
 
@@ -746,47 +733,6 @@ function buildWorld(
     clouds.push(cloud);
   }
 
-
-  // Kampung Jawi: pondok permainan, sungai, padang wau, pasar pagi.
-  const signAt = (text: string, x: number, y: number, z: number, bg: string) => {
-    const tex = textTexture(text, { bg, fg: "#ffffff", font: "bold 44px system-ui, sans-serif", w: 640, h: 130 });
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.9), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, side: THREE.DoubleSide }));
-    sign.position.set(x, y, z); scene.add(sign);
-  };
-  // Pondok permainan barat
-  const pondok = new THREE.Group();
-  pondok.add(boxMesh(7, 0.25, 6, stdMat("#d6a35c"), 0, 0.12, 0));
-  for (const [px, pz] of [[-3.2,-2.7],[3.2,-2.7],[-3.2,2.7],[3.2,2.7]] as const)
-    pondok.add(boxMesh(0.28, 3, 0.28, stdMat("#7c4a21"), px, 1.5, pz));
-  const pondokRoof = new THREE.Mesh(new THREE.ConeGeometry(5.4, 1.8, 4), stdMat("#0e7a4f"));
-  pondokRoof.position.y = 3.8; pondokRoof.rotation.y = Math.PI / 4; pondok.add(pondokRoof);
-  pondok.add(boxMesh(3.4, 0.5, 1.2, stdMat("#92400e"), -1.2, 0.55, 0)); // congkak/dam table
-  pondok.add(boxMesh(2.2, 0.35, 2.2, stdMat("#f5deb3"), 2.1, 0.45, -0.8)); // karom board
-  pondok.position.set(-18, 0, -7); scene.add(pondok);
-  signAt("Pondok Permainan", -18, 3.1, -3.8, "#92400e");
-  // Sungai barat daya + jambatan kecil
-  const sungai = new THREE.Mesh(new THREE.PlaneGeometry(11, 5), new THREE.MeshStandardMaterial({ color: new THREE.Color("#38bdf8"), transparent: true, opacity: 0.82, roughness: 0.25 }));
-  sungai.rotation.x = -Math.PI / 2; sungai.position.set(-24, 0.05, 20); scene.add(sungai);
-  scene.add(boxMesh(5, 0.22, 1.4, stdMat("#a9744f"), -22, 0.28, 18));
-  signAt("Sungai · Pancing", -24, 2.2, 16.8, "#0284c7");
-  // Padang wau barat laut
-  signAt("Padang Wau", -13, 2.2, -19, "#db2777");
-  const wau = new THREE.Group();
-  const wauBody = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.2, 4), stdMat("#e03131"));
-  wauBody.rotation.z = Math.PI; wau.add(wauBody);
-  wau.add(boxMesh(2.6, 0.12, 0.08, stdMat("#ffd43b"), 0, 0.4, 0));
-  wau.position.set(-13, 6.5, -21); wau.rotation.z = 0.35; scene.add(wau);
-  // Pasar pagi timur
-  for (const [mx, mz, mc] of [[24, 1, "#16a34a"], [20.5, 4.5, "#ea580c"]] as const) {
-    const stall = new THREE.Group();
-    stall.add(boxMesh(4, 1.1, 2.2, stdMat(mc), 0, 0.55, 0));
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.1, 1.3, 4), stdMat("#ffffff"));
-    roof.position.y = 3.1; roof.rotation.y = Math.PI / 4; stall.add(roof);
-    stall.position.set(mx, 0, mz); scene.add(stall);
-  }
-  signAt("Pasar Pagi", 22.5, 3.4, 2.2, "#ea580c");
-  signAt("Depan Masjid", 0, 2.4, -15.6, "#047857");
-
   // Avatar + NPC
   const face = faceTexture();
   const avatar = buildFigure(skin, "#2f9e44", "#ffffff", face);
@@ -797,12 +743,9 @@ function buildWorld(
     const fig = buildFigure("#f1c27d", npc.baju, npc.kopiah, face);
     fig.group.position.set(npc.x, 0, npc.z);
     fig.group.rotation.y = Math.atan2(-npc.x, -npc.z);
-    if (npc.id === "ustazah" || npc.id === "siti" || npc.id === "makcik") {
+    if (npc.id === "ustazah" || npc.id === "siti") {
       fig.kopiahMesh.visible = false;
       fig.tudungGroup.visible = true;
-      fig.dressMesh.visible = true;
-      fig.legL.visible = false;
-      fig.legR.visible = false;
     }
     const nameTex = textTexture(npc.name, { bg: "#0b4f3a", fg: "#ffffff", font: "bold 40px system-ui, sans-serif", w: 420, h: 110 });
     const nameSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: nameTex, transparent: true }));
@@ -851,7 +794,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
   const [zikirChip, setZikirChip] = useState<{ phrase: ZikirPhrase; key: number } | null>(null);
   const [zikirSettings, setZikirSettings] = useState(() => readZikirSettings());
   const [toast, setToast] = useState<{ text: string; key: number } | null>(null);
-  const [prompt, setPrompt] = useState<{ kind: "station"; subject: UpkkSubjectId } | { kind: "npc"; npc: Npc } | { kind: "kampung"; id: KampungGameId; title: string; icon: string } | null>(null);
+  const [prompt, setPrompt] = useState<{ kind: "station"; subject: UpkkSubjectId } | { kind: "npc"; npc: Npc } | null>(null);
   const [npcLine, setNpcLine] = useState(0);
   const [limitHit, setLimitHit] = useState(false);
 
@@ -1300,15 +1243,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
           }
         }
         if (!nextPrompt) {
-          for (const spot of KAMPUNG_SPOTS) {
-            if (dist2D(next, spot.x, spot.z) < 3.2) {
-              promptKey = `kampung:${spot.id}`;
-              nextPrompt = { kind: "kampung", id: spot.id, title: spot.title, icon: spot.icon };
-              break;
-            }
-          }
-        }
-        if (!nextPrompt) {
           for (const npc of NPCS) {
             if (dist2D(next, npc.x, npc.z) < 2.7) {
               promptKey = `npc:${npc.id}`;
@@ -1389,7 +1323,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
       if (e.code === "KeyE") {
         const p = promptRef.current;
         if (p.startsWith("st:")) startQuiz(p.slice(3) as UpkkSubjectId);
-        else if (p.startsWith("kampung:")) setOverlay({ kind: "kampung", initial: p.slice(8) as KampungGameId });
         else if (p.startsWith("npc:")) {
           setNpcLine(0);
           setOverlay({ kind: "npc", npcId: p.slice(4) });
@@ -1414,22 +1347,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
   useEffect(() => {
     if (worldRef.current) applyLook(worldRef.current.avatar, dunia.look);
   }, [dunia.look, entered]);
-
-  const finishKampung = (id: KampungGameId, score: number, win: boolean) => {
-    const current = progressRef.current.dunia.kampung;
-    const reward = kampungReward(current, todayStr(), score);
-    commitDunia((d) => ({
-      ...d,
-      kampung: {
-        ...reward.next,
-        plays: { ...d.kampung.plays, [id]: (d.kampung.plays[id] ?? 0) + 1 },
-        wins: { ...d.kampung.wins, [id]: (d.kampung.wins[id] ?? 0) + (win ? 1 : 0) },
-        best: { ...d.kampung.best, [id]: Math.max(d.kampung.best[id] ?? 0, score) },
-      },
-    }), reward.coins);
-    showToast(reward.coins > 0 ? `Alhamdulillah! +${reward.coins} Dinar` : "Skor disimpan. Ganjaran kampung hari ini sudah cukup — rehat dan belajar pula.");
-    if (win) { sfxComplete(); haptic("win"); }
-  };
 
   const exitWorld = () => {
     const pl = playerRef.current;
@@ -1525,10 +1442,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
               </button>
             </div>
 
-            <button type="button" onClick={() => setOverlay({ kind: "kampung", initial: "hub" })}
-              className="font-display mt-2 min-h-[56px] w-full rounded-full bg-emerald-600 px-4 py-3 text-lg font-black text-white shadow-lg">
-              🏡 Kampung Jawi — congkak · dam · karom · pancing · wau · pasar
-            </button>
             <details className="mt-3 rounded-3xl bg-[var(--sand)] p-3">
               <summary className="font-display min-h-[44px] cursor-pointer font-bold">{t.duniaParentSettings}</summary>
               <label className="mt-2 flex min-h-[44px] items-center justify-between gap-2 text-sm font-semibold">
@@ -1585,17 +1498,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
 
   // ── Overlay (kuiz, gate, NPC, huruf, album, kedai, rehat) ──
   function renderOverlays() {
-    if (overlay.kind === "kampung") {
-      return (
-        <KampungOverlay
-          initial={overlay.initial}
-          progress={dunia.kampung}
-          onClose={() => setOverlay({ kind: "none" })}
-          onFinish={finishKampung}
-          onAdab={(step) => commitDunia((d) => ({ ...d, kampung: { ...d.kampung, adabDone: d.kampung.adabDone.includes(step) ? d.kampung.adabDone : [...d.kampung.adabDone, step] } }))}
-        />
-      );
-    }
     if (overlay.kind === "quiz" || overlay.kind === "gate") {
       if (!quiz) return null;
       const isGate = overlay.kind === "gate";
@@ -1960,9 +1862,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
           <button type="button" onClick={() => setOverlay({ kind: "shop" })} className="font-display pointer-events-auto min-h-[44px] rounded-full border-2 border-white bg-amber-500 px-3 py-1.5 text-sm font-black text-white shadow">
             {t.duniaShop}
           </button>
-          <button type="button" onClick={() => setOverlay({ kind: "kampung", initial: "hub" })} className="font-display pointer-events-auto min-h-[44px] rounded-full border-2 border-white bg-emerald-600 px-3 py-1.5 text-sm font-black text-white shadow">
-            🏡 Kampung
-          </button>
           <button type="button" onClick={exitWorld} className="font-display pointer-events-auto min-h-[44px] rounded-full border-2 border-white bg-rose-500 px-3 py-1.5 text-sm font-black text-white shadow">
             {t.duniaExit}
           </button>
@@ -1981,7 +1880,6 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
             type="button"
             onClick={() => {
               if (prompt.kind === "station") startQuiz(prompt.subject);
-              else if (prompt.kind === "kampung") setOverlay({ kind: "kampung", initial: prompt.id });
               else {
                 setNpcLine(0);
                 setOverlay({ kind: "npc", npcId: prompt.npc.id });
@@ -1989,7 +1887,7 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
             }}
             className="font-display pop-in min-h-[56px] rounded-full border-4 border-white bg-[var(--gold)] px-5 py-2 text-base font-black text-[#4a3200] shadow-xl"
           >
-            {prompt.kind === "station" ? t.duniaInteractStation(subjectLabel(prompt.subject, lang)) : prompt.kind === "kampung" ? `${prompt.icon} Main ${prompt.title}` : t.duniaInteractNpc(prompt.npc.name)}
+            {prompt.kind === "station" ? t.duniaInteractStation(subjectLabel(prompt.subject, lang)) : t.duniaInteractNpc(prompt.npc.name)}
           </button>
         </div>
       )}
