@@ -107,12 +107,12 @@ flag.castShadow=false;
 /* ---------- watak ---------- */
 function addChar(opts,x,z,ry=0,s=1){const c=character(opts);c.position.set(x,0,z);
  c.rotation.y=ry;c.scale.setScalar(s);scene.add(c);return c;}
-const ayah=addChar({baju:0x2563eb,seluar:0x1e3a5f},-6.6,24.2,1.15,1.14);
-const ibu =addChar({baju:0xdb2777,seluar:0x831843,tudung:0xf9a8d4,kopiah:false},-5.1,25.6,1.0,1.1);
-const ustaz  =addChar({baju:0xf8fafc,seluar:0x334155},14.6,-18.1,-1.5,1.15);
-const ustazah=addChar({baju:0x7c3aed,seluar:0x4c1d95,tudung:0xc4b5fd,kopiah:false},14.6,-13.9,-1.5,1.1);
-const cikgu=addChar({baju:0x0d9488,seluar:0x134e4a,tudung:0x99f6e4,kopiah:false},20.9,-13,-1.57,1.1);
-const makcik=addChar({baju:0xea580c,seluar:0x7c2d12,tudung:0xfdba74,kopiah:false},20.9,-25,-1.57,1.1);
+const ayah=addChar({baju:0x2563eb,seluar:0x1e3a5f,dewasa:true},-6.6,24.2,1.15,1.14);
+const ibu =addChar({baju:0xdb2777,seluar:0x831843,tudung:0xf9a8d4,kopiah:false,dewasa:true},-5.1,25.6,1.0,1.1);
+const ustaz  =addChar({baju:0xf8fafc,seluar:0x334155,dewasa:true},14.6,-18.1,-1.5,1.15);
+const ustazah=addChar({baju:0x7c3aed,seluar:0x4c1d95,tudung:0xc4b5fd,kopiah:false,dewasa:true},14.6,-13.9,-1.5,1.1);
+const cikgu=addChar({baju:0x0d9488,seluar:0x134e4a,tudung:0x99f6e4,kopiah:false,dewasa:true},20.9,-13,-1.57,1.1);
+const makcik=addChar({baju:0xea580c,seluar:0x7c2d12,tudung:0xfdba74,kopiah:false,dewasa:true},20.9,-25,-1.57,1.1);
 // murid dalam kelas (duduk)
 const murid=[];
 [[-5.2,-3.1,0x3b82f6,null],[-6.9,0,0xec4899,0xfbcfe8],[-5.2,3.1,0x22c55e,null],[-6.9,-3.1,0xf59e0b,0xfde68a]]
@@ -222,6 +222,10 @@ addEventListener('keydown',e=>{if((e.key==='e'||e.key==='E')&&btnEl.style.displa
 /* demo auto untuk preview: ?demo=sekolah · lompat stage: ?stage=N */
 const params=new URLSearchParams(location.search);
 const demoSekolah=params.get('demo')==='sekolah';
+if(params.has('muka')){window.__muka=true; // barisan semak muka: hero, ayah, ibu, cikgu hadap kamera
+ [hero,ayah,ibu,cikgu].forEach((c,i)=>{c.position.set(-2.15+i*1.9,0,26);c.rotation.y=0;});
+ camera.position.set(0,2.6,35.5);camera.lookAt(0,2,26);
+ if(window.__setCamYaw)window.__setCamYaw(0);}
 if(params.has('stage')){stage=Math.min(+params.get('stage')||0,steps.length-1);
  adab=stage*10;const s=steps[stage];
  hero.position.set(s.pos.x-1.6,0,s.pos.z);hero.rotation.y=Math.PI/2;
