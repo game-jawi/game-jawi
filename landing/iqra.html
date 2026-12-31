@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iqra 1–6 Reader — Belajar Membaca Al-Quran | upkk.cloud</title>
+<meta name="description" content="Reader Iqra 1 hingga 6 untuk kanak-kanak: huruf, suku kata dan latihan bacaan berperingkat dengan rekod bacaan semasa, muka surat terakhir dan streak harian. Percuma di upkk.cloud.">
+<link rel="canonical" href="https://upkk.cloud/iqra.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="upkk.cloud">
+<meta property="og:title" content="Iqra 1–6 Reader | upkk.cloud">
+<meta property="og:description" content="Belajar membaca berperingkat Iqra 1–6, rekod bacaan tersimpan dalam telefon.">
+<meta property="og:url" content="https://upkk.cloud/iqra.html">
+<meta property="og:image" content="https://upkk.cloud/og-image.jpg">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf6ec;color:#17352a}
+header{background:#0b4f3a;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:40px;height:40px;border-radius:10px}header b{font-size:18px}header small{display:block;opacity:.85;font-size:12px}
+header .sp{flex:1}.lang{background:#fff;color:#0b4f3a;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+main{max-width:820px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:#fff;border:2px solid #e7dfc8;border-radius:20px;padding:18px;text-align:center}
+.hero h1{margin:0 0 6px;color:#0b4f3a;font-size:28px}.hero p{margin:0;color:#4a6357}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border:2px solid #e7dfc8;border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:#0b4f3a}.stat span{font-size:12px;color:#4a6357}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.book{border:2px solid #e7dfc8;background:#fff;border-radius:16px;padding:14px 8px;cursor:pointer;text-align:center;font:inherit}
+.book .n{font-size:30px;font-weight:800;color:#0b4f3a}.book .t{font-size:12px;color:#4a6357;display:block;margin-top:2px}
+.book.on{border-color:#0b4f3a;background:#e8f3ec}.book .bar{height:8px;background:#eee5cf;border-radius:99px;margin-top:10px;overflow:hidden}
+.book .bar i{display:block;height:100%;background:#c99a2c;width:0}
+.card{background:#fff;border:2px solid #e7dfc8;border-radius:20px;padding:18px}
+.card h2{margin:0;color:#0b4f3a;font-size:22px}.tip{color:#4a6357;margin:6px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:rtl}
+.tile{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;font-size:38px;line-height:1.5;padding:14px 4px;background:#fdfaf2;border:2px solid #e7dfc8;border-radius:16px;cursor:pointer;color:#17352a;min-height:84px}
+.tile:active{transform:scale(.97)}.tile.read{background:#e8f3ec;border-color:#0b4f3a;color:#0b4f3a}
+.tile.now{outline:3px solid #c99a2c}
+.nav{display:flex;gap:10px;margin-top:16px}.nav button{flex:1;padding:14px;border-radius:14px;border:2px solid #0b4f3a;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#0b4f3a}
+.nav .done{background:#0b4f3a;color:#fff}.nav button:disabled{opacity:.4}
+.pageno{text-align:center;color:#4a6357;margin-top:12px;font-size:14px}
+.record{margin-top:16px;background:#fff;border:2px solid #e7dfc8;border-radius:20px;padding:18px}
+.record h3{margin:0 0 10px;color:#0b4f3a}.record label{font-size:14px;color:#4a6357}
+.record input{width:100%;padding:12px;border:2px solid #e7dfc8;border-radius:12px;font:inherit;margin:6px 0 12px}
+.record .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #f0e8d2;font-size:15px}
+.reset{background:none;border:0;color:#b3261e;font:inherit;cursor:pointer;padding:8px 0}
+footer{text-align:center;color:#4a6357;font-size:13px;padding:20px}
+.wa{position:fixed;right:16px;bottom:16px;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.star{position:fixed;pointer-events:none;font-size:26px;color:#c99a2c;animation:fly 1s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translateY(-90px) rotate(40deg);opacity:0}}
+@media(max-width:400px){.tile{font-size:31px;min-height:74px}.hero h1{font-size:24px}.books{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt="upkk.cloud"><div><b>Iqra 1–6</b><small id="hsub">Reader bacaan kanak-kanak</small></div><div class="sp"></div>
+<button class="lang" id="langBtn" type="button">EN</button></header>
+<main>
+<section class="hero"><h1 id="title">Jom Baca Iqra!</h1><p id="subtitle">Tekan setiap perkataan semasa membaca. Rekod bacaan tersimpan dalam telefon ini.</p></section>
+<div class="stats">
+<div class="stat"><b id="stStreak">0</b><span id="lStreak">hari streak</span></div>
+<div class="stat"><b id="stPages">0</b><span id="lPages">muka surat selesai</span></div>
+<div class="stat"><b id="stWords">0</b><span id="lWords">perkataan dibaca</span></div>
+</div>
+<div class="books" id="books"></div>
+<section class="card">
+<h2 id="bookTitle"></h2><p class="tip" id="bookTip"></p>
+<div class="tiles" id="tiles"></div>
+<div class="nav">
+<button id="prevBtn" type="button">← <span data-t="prev">Sebelum</span></button>
+<button id="doneBtn" class="done" type="button">★ <span data-t="done">Selesai muka surat</span></button>
+<button id="nextBtn" type="button"><span data-t="next">Seterusnya</span> →</button>
+</div>
+<div class="pageno" id="pageNo"></div>
+</section>
+<section class="record">
+<h3 id="recTitle">Rekod Bacaan Semasa</h3>
+<label for="childName" id="nameLabel">Nama anak (nama pertama sahaja)</label>
+<input id="childName" maxlength="24" autocomplete="off" placeholder="cth: Aisyah">
+<div class="row"><span data-t="last">Bacaan terakhir</span><b id="recLast">—</b></div>
+<div class="row"><span data-t="today">Dibaca hari ini</span><b id="recToday">0</b></div>
+<div class="row"><span data-t="total">Jumlah muka surat</span><b id="recTotal">0 / 72</b></div>
+<button class="reset" id="resetBtn" type="button">Padam rekod bacaan</button>
+</section>
+</main>
+<footer>Latihan bacaan susunan upkk.cloud mengikut tahap Iqra 1–6. © 2026 upkk.cloud</footer>
+<a class="wa" id="waBtn" href="https://wa.me/60139870000?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20upkk.cloud" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+"use strict";
+var L=["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+var F="َ",K="ِ",D="ُ",SK="ْ",SH="ّ";
+function syl(l,v){return l+v}
+function pages(list,n){var out=[],per=Math.ceil(list.length/n);for(var i=0;i<n;i++)out.push(list.slice(i*per,(i+1)*per));return out.filter(function(p){return p.length})}
+function combos(v,seed){var out=[];for(var i=0;i<144;i++){var a=L[(i*7+seed)%28],b=L[(i*11+seed+3)%28],c=L[(i*5+seed+9)%28];out.push(a+v+b+v+c+v)}return out}
+var BOOKS=[
+{t:{ms:"Huruf & Baris Atas",en:"Letters & Fathah"},tip:{ms:"Sebut setiap huruf dengan baris atas: a, ba, ta…",en:"Say each letter with fathah: a, ba, ta…"},
+ p:pages(L.map(function(l){return syl(l,F)}).concat(combos(F,1).slice(0,116)),12)},
+{t:{ms:"Huruf Bersambung",en:"Joined Letters"},tip:{ms:"Huruf mula bersambung. Baca dari kanan ke kiri.",en:"Letters start joining. Read right to left."},
+ p:pages(["كَتَبَ","قَرَأَ","جَلَسَ","ذَهَبَ","رَجَعَ","سَمِعَ","عَمِلَ","فَتَحَ","نَصَرَ","حَفِظَ","شَرِبَ","لَعِبَ","دَرَسَ","كَسَرَ","وَقَفَ","صَدَقَ","زَرَعَ","حَمَلَ","قَطَعَ","مَسَحَ"].concat(combos(F,4).slice(0,124)),12)},
+{t:{ms:"Baris Bawah & Depan",en:"Kasrah & Dhammah"},tip:{ms:"Baris bawah bunyi i, baris depan bunyi u.",en:"Kasrah sounds i, dhammah sounds u."},
+ p:pages(["كِتَابٌ","قَلَمٌ","بَابٌ","نُورٌ","عِلْمٌ","حَقٌّ","سَلَامٌ","كَرِيمٌ","رَحِيمٌ","مَسْجِدٌ","مَدْرَسَةٌ","طَالِبٌ","مُعَلِّمٌ","صَدِيقٌ","أُسْتَاذٌ","وَلَدٌ","بِنْتٌ","رَجُلٌ","اِمْرَأَةٌ","شَمْسٌ"].concat(combos(K,2).slice(0,62),combos(D,6).slice(0,62)),12)},
+{t:{ms:"Bacaan Panjang (Mad)",en:"Long Vowels (Mad)"},tip:{ms:"Alif, wau dan ya memanjangkan bunyi. Baca perlahan.",en:"Alif, waw and ya lengthen the sound. Read slowly."},
+ p:pages(["قَالَ","كَانَ","مَاتَ","بَاعَ","سَارَ","نَامَ","قُومُوا","يَقُولُ","يَكُونُ","نُورِي","كِتَابِي","سَلَامِي","حَبِيبِي","صَدِيقِي","مَدِينَةٌ","حَدِيقَةٌ","طَرِيقٌ","بَعِيدٌ","قَرِيبٌ","كَبِيرٌ"].concat(combos(F,8).slice(0,124).map(function(w){return w+"ا"})),12)},
+{t:{ms:"Sukun, Syaddah & Tanwin",en:"Sukun, Shaddah & Tanwin"},tip:{ms:"Sukun berhenti sekejap, syaddah tekan bunyi huruf.",en:"Sukun pauses briefly, shaddah stresses the letter."},
+ p:pages(["مَدْرَسَةٌ","مَكْتَبَةٌ","الشَّمْسُ","الْقَمَرُ","النُّورُ","الْكِتَابُ","مُحَمَّدٌ","عَبْدُ اللهِ","بِسْمِ اللهِ","الْحَمْدُ","رَبِّي","أُمِّي","أَبِي","جَدِّي","حُبٌّ","قَلْبٌ","بِنْتٌ","وَلَدٌ","كِتَابًا","قَلَمًا"].concat(combos(F,3).slice(0,124).map(function(w,i){return i%2?w+SK:w+SH+F})),12)},
+{t:{ms:"Asas Tajwid",en:"Tajwid Basics"},tip:{ms:"Nun mati dan mim mati: izhar, idgham, iqlab, ikhfa. Baca bersama guru atau ibu bapa.",en:"Nun and mim sakinah: izhar, idgham, iqlab, ikhfa. Read with a teacher or parent."},
+ p:pages(["مِنْ هَادٍ","مِنْ عِلْمٍ","مَنْ يَعْمَلْ","مِنْ رَبِّهِمْ","مِنْ بَعْدِ","مِنْ قَبْلِ","أَنْعَمْتَ","مِنْهُمْ","عَنْهُمْ","لَهُمْ فِيهَا","هُمْ بِهِ","قُلْ هُوَ اللهُ","إِنَّ اللهَ","مَا شَاءَ اللهُ","إِنْ شَاءَ اللهُ","بَارَكَ اللهُ","جَزَاكَ اللهُ","رَضِيَ اللهُ","سُبْحَانَ اللهِ","اللهُ أَكْبَرُ"].concat(combos(F,5).slice(0,124)),12)}
+];
+var T={ms:{prev:"Sebelum",next:"Seterusnya",done:"Selesai muka surat",last:"Bacaan terakhir",today:"Dibaca hari ini",total:"Jumlah muka surat",page:"Muka surat",of:"daripada",book:"Iqra"},
+en:{prev:"Previous",next:"Next",done:"Page finished",last:"Last reading",today:"Read today",total:"Total pages",page:"Page",of:"of",book:"Iqra"}};
+var KEY="upkk-iqra-v1";
+var S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.book=S.book||0;S.page=S.page||0;S.done=S.done||{};S.read=S.read||{};S.days=S.days||{};S.name=S.name||"";S.lang=S.lang||"ms";S.words=S.words||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function streak(){var n=0,d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
+ while(S.days[d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()]){n++;d.setDate(d.getDate()-1)}return n}
+function doneCount(){return Object.keys(S.done).length}
+var $=function(id){return document.getElementById(id)};
+function render(){
+ var lang=S.lang,t=T[lang],b=BOOKS[S.book];
+ document.documentElement.lang=lang==="ms"?"ms":"en";
+ $("langBtn").textContent=lang==="ms"?"EN":"BM";
+ $("hsub").textContent=lang==="ms"?"Reader bacaan kanak-kanak":"Children's reading reader";
+ $("title").textContent=lang==="ms"?"Jom Baca Iqra!":"Let's Read Iqra!";
+ $("subtitle").textContent=lang==="ms"?"Tekan setiap perkataan semasa membaca. Rekod bacaan tersimpan dalam telefon ini.":"Tap each word as you read. Reading progress is saved on this phone.";
+ $("lStreak").textContent=lang==="ms"?"hari streak":"day streak";
+ $("lPages").textContent=lang==="ms"?"muka surat selesai":"pages finished";
+ $("lWords").textContent=lang==="ms"?"perkataan dibaca":"words read";
+ $("recTitle").textContent=lang==="ms"?"Rekod Bacaan Semasa":"Current Reading Record";
+ $("nameLabel").textContent=lang==="ms"?"Nama anak (nama pertama sahaja)":"Child's name (first name only)";
+ $("resetBtn").textContent=lang==="ms"?"Padam rekod bacaan":"Delete reading record";
+ document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t[el.dataset.t]});
+ $("stStreak").textContent=streak();$("stPages").textContent=doneCount();$("stWords").textContent=S.words;
+ $("recToday").textContent=S.days[today()]||0;
+ $("recTotal").textContent=doneCount()+" / 72";
+ $("recLast").textContent=t.book+" "+(S.book+1)+" · "+t.page+" "+(S.page+1);
+ if(document.activeElement!==$("childName"))$("childName").value=S.name;
+ var bh="";BOOKS.forEach(function(bk,i){var d=0;bk.p.forEach(function(_,pi){if(S.done[i+"-"+pi])d++});
+  bh+='<button type="button" class="book'+(i===S.book?" on":"")+'" data-book="'+i+'"><span class="n">'+(i+1)+'</span><span class="t">'+bk.t[lang]+'</span><span class="bar"><i style="width:'+Math.round(d/bk.p.length*100)+'%"></i></span></button>'});
+ $("books").innerHTML=bh;
+ document.querySelectorAll("[data-book]").forEach(function(el){el.onclick=function(){S.book=+el.dataset.book;S.page=0;save();render();window.scrollTo({top:document.querySelector(".card").offsetTop-70,behavior:"smooth"})}});
+ $("bookTitle").textContent=t.book+" "+(S.book+1)+" — "+b.t[lang];
+ $("bookTip").textContent=b.tip[lang];
+ var words=b.p[S.page]||[];
+ $("tiles").innerHTML=words.map(function(w,i){var k=S.book+"-"+S.page+"-"+i;
+  return '<button type="button" class="tile'+(S.read[k]?" read":"")+'" data-i="'+i+'" lang="ar" dir="rtl">'+w+"</button>"}).join("");
+ document.querySelectorAll(".tile").forEach(function(el){el.onclick=function(){
+  var k=S.book+"-"+S.page+"-"+el.dataset.i;
+  if(!S.read[k]){S.read[k]=1;S.words++;S.days[today()]=(S.days[today()]||0)+1}
+  save();render();
+  var nx=document.querySelector('.tile[data-i="'+(+el.dataset.i+1)+'"]');
+  if(nx){nx.classList.add("now");nx.focus({preventScroll:true})}
+ }});
+ $("pageNo").textContent=t.page+" "+(S.page+1)+" "+t.of+" "+b.p.length+(S.done[S.book+"-"+S.page]?" ★":"");
+ $("prevBtn").disabled=S.page===0;
+ $("nextBtn").disabled=S.page>=b.p.length-1;
+}
+$("prevBtn").onclick=function(){if(S.page>0){S.page--;save();render()}};
+$("nextBtn").onclick=function(){if(S.page<BOOKS[S.book].p.length-1){S.page++;save();render()}};
+$("doneBtn").onclick=function(){
+ S.done[S.book+"-"+S.page]=1;S.days[today()]=(S.days[today()]||0)+1;
+ var b=BOOKS[S.book];if(S.page<b.p.length-1)S.page++;
+ else if(S.book<5){S.book++;S.page=0}
+ save();render();
+ for(var i=0;i<8;i++){var s=document.createElement("div");s.className="star";s.textContent="★";
+  s.style.left=(15+Math.random()*70)+"vw";s.style.top=(55+Math.random()*20)+"vh";document.body.appendChild(s);
+  (function(el){setTimeout(function(){el.remove()},1100)})(s)}
+};
+$("childName").oninput=function(){S.name=this.value.trim();save()};
+$("langBtn").onclick=function(){S.lang=S.lang==="ms"?"en":"ms";save();render()};
+$("resetBtn").onclick=function(){
+ if(confirm(S.lang==="ms"?"Padam semua rekod bacaan Iqra dalam telefon ini?":"Delete all Iqra reading records on this phone?")){
+  S={book:0,page:0,done:{},read:{},days:{},name:"",lang:S.lang,words:0};save();render()}};
+render();
+</script>
+</body>
+</html>
