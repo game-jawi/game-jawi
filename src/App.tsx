@@ -2029,6 +2029,7 @@ export function App() {
                   onClick={() => goView(v)}
                   aria-pressed={view === v}
                   aria-current={view === v ? "page" : undefined}
+                  data-icon={v}
                   className={`gj-sheet-item ${view === v ? "gj-sheet-item-active" : ""}`}
                 >
                   <span className="gj-sheet-icon"><NavIcon id={v} /></span>
@@ -2049,6 +2050,7 @@ export function App() {
                   onClick={() => goView(v)}
                   aria-pressed={view === v}
                   aria-current={view === v ? "page" : undefined}
+                  data-icon={v}
                   className={`gj-sheet-item ${view === v ? "gj-sheet-item-active" : ""}`}
                 >
                   <span className="gj-sheet-icon"><NavIcon id={v} /></span>
