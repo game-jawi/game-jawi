@@ -118,7 +118,7 @@ const murid=[];
 [[-5.2,-3.1,0x3b82f6,null],[-6.9,0,0xec4899,0xfbcfe8],[-5.2,3.1,0x22c55e,null],[-6.9,-3.1,0xf59e0b,0xfde68a]]
 .forEach(([dx,dz,baju,tudung])=>{
  const m=addChar({baju,seluar:0x1e40af,tudung,kopiah:!tudung},25+dx-.85,-13+dz,1.57,.82);
- m.position.y=.18;m.userData.legL.rotation.x=-1.25;m.userData.legR.rotation.x=-1.25;murid.push(m);});
+ m.position.y=0;murid.push(m);}); // GLB statik: murid berdiri di meja
 // kawan beratur di kantin
 const kawan=addChar({baju:0x06b6d4,seluar:0x164e63},17.6,-22.6,1.57,.9);
 
@@ -229,7 +229,7 @@ if(params.has('muka')){window.__muka=true; // semak muka close-up: hero+ibu depa
  const view=params.get('view');
  const ry=view==='sisi'?Math.PI/2:view==='belakang'?Math.PI:0;
  [hero,ayah,ibu,cikgu].forEach(c=>c.rotation.y=ry);
- camera.position.set(0,2.62,33.4);camera.lookAt(0,2.18,26);
+ camera.position.set(0,2.9,35.4);camera.lookAt(0,1.95,26);
  if(window.__setCamYaw)window.__setCamYaw(0);}
 if(params.has('stage')){stage=Math.min(+params.get('stage')||0,steps.length-1);
  adab=stage*10;const s=steps[stage];
@@ -249,13 +249,16 @@ window.__questTick=(dt,t)=>{
  if(bowT>0){bowT-=dt;const k=Math.sin(Math.min(1,(1.6-bowT)/.5)*Math.PI/2);
    hero.rotation.x=k*.42;hero.userData.armR.rotation.x=-k*1.15;}
  else{hero.rotation.x*=.8;}
- ayah.userData.armR.rotation.z=-.25+Math.sin(t*2)*.12;
- ibu.userData.armR.rotation.z=-2.3+Math.sin(t*4.5)*.3;      // ibu melambai
- ustaz.userData.armR.rotation.x=-.9+Math.sin(t*2.2)*.1;     // ustaz hulur tangan
- ustazah.userData.armR.rotation.x=-1.9;                     // tangan di dada (salam hormat)
- cikgu.userData.armR.rotation.z=-2.2+Math.sin(t*3.5)*.25;
- makcik.userData.armL.rotation.x=Math.sin(t*2.6)*.2;
- murid.forEach((m,i)=>{m.userData.armR.rotation.x=-.7+Math.sin(t*3+i*1.7)*.22;});
+ // GLB statik tiada rig: lambai/hulur tangan -> sway badan penuh lembut
+ ayah.userData.body.rotation.z=Math.sin(t*2)*.03;
+ ibu.userData.body.rotation.z=Math.sin(t*4.5)*.05;           // ibu melambai (sway)
+ ustaz.userData.body.rotation.x=.06+Math.sin(t*2.2)*.02;    // tunduk salam
+ ustazah.userData.body.rotation.x=.08;                       // tunduk hormat
+ cikgu.userData.body.rotation.z=Math.sin(t*3.5)*.045;
+ makcik.userData.body.rotation.z=Math.sin(t*2.6)*.035;
+ kawan.userData.body.rotation.z=Math.sin(t*2.9)*.04;
+ murid.forEach((m,i)=>{m.userData.body.rotation.z=Math.sin(t*3+i*1.7)*.03;
+  m.position.y=Math.abs(Math.sin(t*3+i*1.7))*.03;});
  flag.rotation.y=Math.sin(t*2.4)*.16;
  const s=steps[stage];
  if(s&&!dialogOpen){
@@ -270,8 +273,9 @@ window.__questTick=(dt,t)=>{
      const d=Math.hypot(dx,dz);
      if(d>.25){hero.position.x+=dx/d*dt*4.6;hero.position.z+=dz/d*dt*4.6;
        hero.rotation.y=Math.atan2(dx,dz);
-       hero.userData.armL.rotation.x=Math.sin(t*9)*.7;hero.userData.armR.rotation.x=-Math.sin(t*9)*.7;
-       hero.userData.legL.rotation.x=-Math.sin(t*9)*.65;hero.userData.legR.rotation.x=Math.sin(t*9)*.65;}
+       hero.userData.body.rotation.z=Math.sin(t*9)*.07;
+       hero.userData.body.rotation.x=.1;
+       hero.position.y=Math.abs(Math.sin(t*9))*.09;}
      else if(demoT>1.1){openStage();demoT=0;}
    }else if(demoT>2.6){ // tekan pilihan betul (bukan alt)
      const btns=[...dlg.querySelectorAll('button')];

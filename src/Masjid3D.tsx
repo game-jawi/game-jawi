@@ -13,6 +13,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import type { MasjidActivity } from "./game-data";
+import { attachWatak, swayWatak } from "./watak-glb";
 
 export interface Masjid3DStation {
   act: MasjidActivity;
@@ -203,6 +204,7 @@ function archPane(w: number, h: number, color: string): THREE.Mesh {
 
 interface AvatarRig {
   group: THREE.Group;
+  body: THREE.Group; // holder GLB untuk sway/lean (model statik tiada rig)
   legL: THREE.Mesh;
   legR: THREE.Mesh;
   armL: THREE.Mesh;
@@ -361,7 +363,17 @@ function buildAvatar(skin: string, baju: string, kepalaId: string, kepalaColor: 
   // player name floating above the head
   const nameTag = makeNameTag(playerName);
   group.add(nameTag);
-  return { group, legL, legR, armL, armR, nameTag };
+  // Watak GLB baharu: tudung -> perempuan, selain itu lelaki. Outfit warna
+  // baju/kulit/kepala tidak lagi mewarnakan model (tekstur GLB tetap);
+  // pilihan tudung/songkok tetap menentukan model, nameplate kekal.
+  const fallback = [...group.children].filter((c) => c !== nameTag);
+  const watak = attachWatak(
+    group,
+    kepalaId.startsWith("tudung") ? "perempuan" : "lelaki",
+    2.35,
+    fallback,
+  );
+  return { group, body: watak.body, legL, legR, armL, armR, nameTag };
 }
 
 export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName, stations, disabled, labels, onArrive }: Masjid3DProps) {
@@ -999,11 +1011,8 @@ export function Masjid3D({ skinColor, bajuHex, kepalaId, kepalaColor, playerName
           // avatar pose
           state.moving = moving;
           if (moving) state.walkPhase += dt * 11;
-          const swing = moving ? Math.sin(state.walkPhase) * 0.55 : 0;
-          avatar.legL.rotation.x = swing;
-          avatar.legR.rotation.x = -swing;
-          avatar.armL.rotation.x = -swing * 0.8;
-          avatar.armR.rotation.x = swing * 0.8;
+          // GLB statik tiada rig: bob (di bawah) + lean + sway badan penuh
+          swayWatak(avatar.body, state.walkPhase, moving, t);
           const bob = moving
             ? Math.abs(Math.sin(state.walkPhase)) * 0.06
             : reduced

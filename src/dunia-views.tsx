@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { attachWatak, swayWatak, type WatakGLB } from "./watak-glb";
 import { STR, type Lang } from "./i18n";
 import type { Progress } from "./api";
 import { HURUF, SKIN_COLORS } from "./game-data";
@@ -282,6 +283,7 @@ function faceTexture(): THREE.CanvasTexture {
 // ── Pembina figura blok ─────────────────────────────────────────────────────
 interface Figure {
   group: THREE.Group;
+  watak: WatakGLB; // model GLB baharu (fallback blok semasa memuat)
   armL: THREE.Group;
   armR: THREE.Group;
   legL: THREE.Group;
@@ -367,18 +369,18 @@ function buildFigure(skin: string, baju: string, kopiah: string, face: THREE.Tex
     bead.position.set(Math.cos(a) * 0.11, Math.sin(a) * 0.11, 0);
     tasbih.add(bead);
   }
-  tasbih.position.set(0.44, 0.62, 0.16);
+  tasbih.position.set(0.52, 0.72, 0.2);
   accessories["aksesori-tasbih"] = tasbih;
   const sejadah = new THREE.Group();
   const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.55, 12), stdMat("#0e7a4f"));
   roll.rotation.z = Math.PI / 2.6;
   sejadah.add(roll);
-  sejadah.position.set(0, 1.02, -0.28);
+  sejadah.position.set(0, 1.05, -0.44);
   accessories["aksesori-sejadah"] = sejadah;
   const beg = new THREE.Group();
   beg.add(boxMesh(0.46, 0.52, 0.2, stdMat("#d9480f"), 0, 0, 0));
   beg.add(boxMesh(0.34, 0.2, 0.06, stdMat("#ffd43b"), 0, 0.05, -0.12));
-  beg.position.set(0, 0.98, -0.3);
+  beg.position.set(0, 1.0, -0.5);
   accessories["aksesori-beg"] = beg;
   const lencana = new THREE.Group();
   const star = new THREE.Mesh(
@@ -387,7 +389,7 @@ function buildFigure(skin: string, baju: string, kopiah: string, face: THREE.Tex
   );
   star.rotation.x = Math.PI / 2;
   lencana.add(star);
-  lencana.position.set(0.16, 1.05, 0.2);
+  lencana.position.set(0.16, 1.08, 0.47);
   accessories["aksesori-lencana"] = lencana;
   for (const g of Object.values(accessories)) {
     g.visible = false;
@@ -403,7 +405,14 @@ function buildFigure(skin: string, baju: string, kopiah: string, face: THREE.Tex
   shadow.position.y = 0.02;
   group.add(shadow);
 
-  return { group, armL, armR, legL, legR, mats: { baju: bajuMat, kopiah: kopiahMat, skin: skinMat }, kopiahMesh, tudungGroup, accessories };
+  // Watak GLB baharu: aksesori + bayang kekal nampak atas model;
+  // warna baju/kopiah kedai tidak lagi mewarnakan model (tekstur tetap),
+  // pilihan tudung/kopiah menentukan model lelaki/perempuan (applyLook).
+  const keep = new Set<THREE.Object3D>([shadow, ...Object.values(accessories)]);
+  const fallback = [...group.children].filter((c) => !keep.has(c));
+  const watak = attachWatak(group, "lelaki", 2.05, fallback);
+
+  return { group, watak, armL, armR, legL, legR, mats: { baju: bajuMat, kopiah: kopiahMat, skin: skinMat }, kopiahMesh, tudungGroup, accessories };
 }
 
 function applyLook(fig: Figure, look: DuniaProgress["look"]): void {
@@ -411,8 +420,11 @@ function applyLook(fig: Figure, look: DuniaProgress["look"]): void {
   fig.mats.baju.color.set(colors.baju);
   fig.mats.kopiah.color.set(colors.kopiah);
   const isTudung = look.kopiah.startsWith("tudung");
-  fig.kopiahMesh.visible = !isTudung;
-  fig.tudungGroup.visible = isTudung;
+  fig.watak.setGender(isTudung ? "perempuan" : "lelaki");
+  if (!fig.watak.ready) { // fallback blok sahaja; GLB sudah ada songkok/tudung sendiri
+    fig.kopiahMesh.visible = !isTudung;
+    fig.tudungGroup.visible = isTudung;
+  }
   for (const [id, g] of Object.entries(fig.accessories)) g.visible = id === look.aksesori;
 }
 
@@ -744,6 +756,7 @@ function buildWorld(
     fig.group.position.set(npc.x, 0, npc.z);
     fig.group.rotation.y = Math.atan2(-npc.x, -npc.z);
     if (npc.id === "ustazah" || npc.id === "siti") {
+      fig.watak.setGender("perempuan");
       fig.kopiahMesh.visible = false;
       fig.tudungGroup.visible = true;
     }
@@ -1263,17 +1276,14 @@ export function DuniaView({ progress, persist, lang, playerName, soundMuted, onE
       av.group.position.set(pl2.x, pl2.y, pl2.z);
       av.group.rotation.y = pl2.yaw;
       const speed = speedRef.current;
-      const swing = pl2.grounded ? Math.sin(elapsed * (speed > 6 ? 13 : 10)) * Math.min(0.7, speed * 0.12) : 0;
-      av.armL.rotation.x = pl2.grounded ? swing : -2.4;
-      av.armR.rotation.x = pl2.grounded ? -swing : -2.4;
-      av.legL.rotation.x = pl2.grounded ? -swing : 0.5;
-      av.legR.rotation.x = pl2.grounded ? swing : -0.4;
+      // GLB statik tiada rig: bob (di bawah) + lean + sway; lompat = lean belakang
+      if (pl2.grounded) swayWatak(av.watak.body, elapsed * (speed > 6 ? 13 : 10), speed > 0.5, elapsed);
+      else { av.watak.body.rotation.x = -0.18; av.watak.body.rotation.z = Math.sin(elapsed * 6) * 0.05; }
       av.group.position.y += pl2.grounded && speed > 0.5 ? Math.abs(Math.sin(elapsed * 10)) * 0.05 : 0;
 
       // NPC berayun lembut
       for (const fig of world.npcFigures.values()) {
-        fig.armL.rotation.x = Math.sin(elapsed * 1.6) * 0.12;
-        fig.armR.rotation.x = -Math.sin(elapsed * 1.6) * 0.12;
+        fig.watak.body.rotation.z = Math.sin(elapsed * 1.6) * 0.04;
       }
 
       // Platform bergerak + huruf/syiling berputar + awan/pulau

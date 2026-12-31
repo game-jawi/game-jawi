@@ -8,6 +8,7 @@ import type { Progress } from "./api";
 import { buildStationRound } from "./dunia-data";
 import { primeAudio, sfxCoin, sfxComplete, sfxCorrect, sfxPop, sfxTap, sfxWrongSoft } from "./sound";
 import { confettiBurst, haptic } from "./fx";
+import { attachWatak, swayWatak } from "./watak-glb";
 
 interface Props { progress: Progress; persist: (p: Progress) => void; lang: Lang; playerName: string; soundMuted: boolean; onExit: () => void; onGoLatih: () => void; }
 type GameId = "congkak" | "dam" | "karom" | "pancing" | "wau" | "nasi" | "pasar" | "masjid" | "perahu";
@@ -67,7 +68,10 @@ function figure(female: boolean, baju: string, skin = "#f1c27d") {
   g.add(armL, armR);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(0.5, 18), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.2 }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
-  return { g, armL, armR, legL, legR };
+  // Watak GLB baharu (fallback primitif semasa memuat, bayang kekal)
+  const fallback = [...g.children].filter((c) => c !== sh);
+  const watak = attachWatak(g, female ? "perempuan" : "lelaki", 2.45, fallback);
+  return { g, body: watak.body, armL, armR, legL, legR };
 }
 function house(x: number, z: number, wall: string, roofC: string, label?: string, ry = 0) {
   const g = new THREE.Group();
@@ -220,9 +224,9 @@ export function KampungExplore({ progress, persist, playerName, onExit }: Props)
       }
       avatar.g.position.set(st.x, moving ? Math.abs(Math.sin(elapsed * 11)) * 0.07 : 0, st.z);
       avatar.g.rotation.y = st.yaw;
-      const swing = moving ? Math.sin(elapsed * 11) * 0.65 : Math.sin(elapsed * 1.6) * 0.08;
-      avatar.armL.rotation.x = swing; avatar.armR.rotation.x = -swing; avatar.legL.rotation.x = -swing; avatar.legR.rotation.x = swing;
-      npcFigs.forEach((f, i) => { f.armL.rotation.x = Math.sin(elapsed * 1.5 + i) * 0.14; f.armR.rotation.x = -Math.sin(elapsed * 1.5 + i) * 0.14; f.g.position.y = Math.abs(Math.sin(elapsed * 2 + i * 2)) * 0.04; });
+      // GLB statik tiada rig: bob + lean + sway badan penuh
+      swayWatak(avatar.body, elapsed * 11, moving, elapsed);
+      npcFigs.forEach((f, i) => { f.body.rotation.z = Math.sin(elapsed * 1.5 + i) * 0.04; f.g.position.y = Math.abs(Math.sin(elapsed * 2 + i * 2)) * 0.04; });
       boat.position.y = 0.1 + Math.sin(elapsed * 1.4) * 0.08; boat.rotation.z = Math.sin(elapsed * 1.1) * 0.04;
       sampan.position.y = 0.1 + Math.cos(elapsed * 1.6) * 0.07;
       rings.forEach((r, i) => { const s = 1 + Math.sin(elapsed * 3 + i) * 0.14; r.scale.set(s, s, 1); });

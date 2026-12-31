@@ -64,7 +64,7 @@ export default defineConfig({
           // resolve to the inlined entry file (which is deleted after
           // inlining). Entry imports this chunk statically, so first paint
           // pays the same bytes as before — just as a cacheable file.
-          if (/\/src\/[^/]+\.(ts|tsx)$/.test(id) && !id.endsWith("-views.tsx") && !id.endsWith("/App.tsx") && !id.endsWith("/main.tsx") && !id.endsWith("/Masjid3D.tsx") && !id.endsWith("/dunia-data.ts")) {
+          if (/\/src\/[^/]+\.(ts|tsx)$/.test(id) && !id.endsWith("-views.tsx") && !id.endsWith("/App.tsx") && !id.endsWith("/main.tsx") && !id.endsWith("/Masjid3D.tsx") && !id.endsWith("/dunia-data.ts") && !id.endsWith("/watak-glb.ts")) {
             return "shared";
           }
           return undefined;
