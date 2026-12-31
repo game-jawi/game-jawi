@@ -655,6 +655,8 @@
   .gj-sheet-item[data-icon="akhlak"]  { --g1: #fb8fab; --g2: #e11d48; --tint: #ffeef3; }
   .gj-sheet-item[data-icon="tiru"]    { --g1: #fcd34d; --g2: #ea580c; --tint: #fff3dd; }
   .gj-sheet-item[data-icon="hafazan"] { --g1: #c084fc; --g2: #7e22ce; --tint: #f4eaff; }
+  .gj-sheet-item[data-icon="iqra"]    { --g1: #fbbf24; --g2: #b45309; --tint: #fdf3e0; text-decoration: none; }
+  .gj-sheet-item[data-icon="sekolah"] { --g1: #38bdf8; --g2: #0369a1; --tint: #e3f4fd; text-decoration: none; }
   .gj-sheet-item[data-icon="amali"]   { --g1: #5ec8f8; --g2: #1d4ed8; --tint: #e7f3ff; }
   .gj-sheet-item[data-icon="tajwid"]  { --g1: #f0a6fc; --g2: #a21caf; --tint: #fbeaff; }
   .gj-sheet-item[data-icon="huruf"]   { --g1: #fde047; --g2: #d97706; --tint: #fff8db; }
