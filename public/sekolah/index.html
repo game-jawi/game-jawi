@@ -212,69 +212,16 @@ for(let i=0;i<7;i++){const g=new THREE.Group();
  const w2=mesh(new THREE.PlaneGeometry(1.15,.34),bm,.55,0,0,g);
  w1.castShadow=w2.castShadow=false;g.userData={w1,w2,ph:Math.random()*7,r:24+i*3,h:19+i*1.3};
  scene.add(g);birds.push(g);}
-// Muka gaya Pilihan 3 "anime lembut" (owner pilih 31 Dec 2026): mata coklat
-// besar berkilat, kening melengkung tebal, hidung kecil, senyum tutup mulut
-// manis, blush lembut. Dilukis atas canvas, dilekat melengkung atas kepala 3D
-// supaya mata cukup besar & kemas macam rujukan. Perempuan: bulu mata panjang.
+// Muka = crop sebenar rujukan Pilihan 3 owner (31 Dec 2026), bukan lukisan
+// semula: muka-lelaki.png / muka-perempuan.png dilekat melengkung depan
+// kepala supaya sama persis macam pilihan. Songkok/tudung 3D kekal di
+// belakang untuk pandangan belakang.
 const faceTexCache={};
-function faceTexture(female,dewasa){
- const key=(female?'f':'m')+(dewasa?'d':'k');
+function faceTexture(female){
+ const key=female?'f':'m';
  if(faceTexCache[key])return faceTexCache[key];
- const c=document.createElement('canvas');c.width=c.height=512;
- const g=c.getContext('2d');g.lineCap='round';
- const eyeW=dewasa?152:172,eyeH=dewasa?162:184,eyeY=262,eyeDX=dewasa?90:94;
- for(const s of[-1,1]){
-  const cx=256+s*eyeDX;
-  // blush lembut bawah mata
-  const bl=g.createRadialGradient(256+s*170,372,4,256+s*170,372,74);
-  bl.addColorStop(0,'rgba(247,140,125,.78)');bl.addColorStop(1,'rgba(247,140,125,0)');
-  g.fillStyle=bl;g.beginPath();g.ellipse(256+s*170,372,74,38,0,0,7);g.fill();
-  // kening melengkung tebal
-  g.fillStyle='#3d2413';
-  g.beginPath();g.moveTo(cx-eyeW*.44,172);
-  g.quadraticCurveTo(cx-eyeW*.18,112,cx+eyeW*.30,128);
-  g.quadraticCurveTo(cx+eyeW*.46,138,cx+eyeW*.44,152);
-  g.quadraticCurveTo(cx+eyeW*.05,140,cx-eyeW*.36,186);
-  g.quadraticCurveTo(cx-eyeW*.46,184,cx-eyeW*.44,172);g.fill();
-  // putih mata
-  g.save();g.beginPath();g.ellipse(cx,eyeY,eyeW/2,eyeH/2,0,0,7);g.clip();
-  g.fillStyle='#fff';g.fillRect(cx-eyeW/2,eyeY-eyeH/2,eyeW,eyeH);
-  // iris coklat besar
-  const ir=g.createRadialGradient(cx,eyeY+16,8,cx,eyeY+10,eyeW*.46);
-  ir.addColorStop(0,'#2a1408');ir.addColorStop(.45,'#5a2e12');
-  ir.addColorStop(.8,'#8a4b21');ir.addColorStop(1,'#4a2410');
-  g.fillStyle=ir;g.beginPath();g.ellipse(cx,eyeY+8,eyeW*.43,eyeH*.47,0,0,7);g.fill();
-  g.fillStyle='rgba(255,190,120,.35)';
-  g.beginPath();g.ellipse(cx,eyeY+eyeH*.30,eyeW*.30,eyeH*.16,0,0,7);g.fill();
-  g.fillStyle='#140a05';g.beginPath();g.ellipse(cx,eyeY+6,eyeW*.23,eyeH*.27,0,0,7);g.fill();
-  g.fillStyle='#fff';
-  g.beginPath();g.arc(cx-eyeW*.15,eyeY-eyeH*.18,eyeW*.145,0,7);g.fill();
-  g.beginPath();g.arc(cx+eyeW*.17,eyeY+eyeH*.24,eyeW*.075,0,7);g.fill();
-  g.restore();
-  // garis mata atas tebal + sayap hujung luar
-  g.strokeStyle='#241207';g.lineWidth=female?17:15;
-  g.beginPath();g.ellipse(cx,eyeY,eyeW/2,eyeH/2,0,Math.PI*1.02,Math.PI*1.98);g.stroke();
-  g.lineWidth=female?11:0.01;
-  g.beginPath();g.moveTo(cx+s*eyeW*.48,eyeY-eyeH*.18);
-  g.quadraticCurveTo(cx+s*eyeW*.56,eyeY-eyeH*.26,cx+s*eyeW*.60,eyeY-eyeH*.36);g.stroke();
-  // garis mata bawah nipis
-  g.strokeStyle='rgba(90,50,30,.45)';g.lineWidth=5;
-  g.beginPath();g.ellipse(cx,eyeY,eyeW/2-3,eyeH/2-3,0,Math.PI*.18,Math.PI*.82);g.stroke();
-  // bulu mata perempuan
-  if(female){g.strokeStyle='#241207';g.lineWidth=8;
-   for(let l=0;l<4;l++){const bx=cx+s*(eyeW*.30+l*eyeW*.07),by=eyeY-eyeH*(.42-l*.09);
-    g.beginPath();g.moveTo(bx,by);
-    g.quadraticCurveTo(bx+s*18,by-14,bx+s*34,by-24+l*7);g.stroke();}}
- }
- // hidung kecil comel
- g.strokeStyle='rgba(190,110,70,.8)';g.lineWidth=6;
- g.beginPath();g.moveTo(248,348);g.quadraticCurveTo(256,358,265,350);g.stroke();
- // senyum tutup mulut manis + bibir bawah lembut
- g.fillStyle='rgba(244,150,135,.55)';
- g.beginPath();g.ellipse(256,404,26,10,0,0,Math.PI);g.fill();
- g.strokeStyle='#b85c4c';g.lineWidth=9;
- g.beginPath();g.moveTo(218,390);g.quadraticCurveTo(256,414,294,390);g.stroke();
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const t=new THREE.TextureLoader().load(female?'muka-perempuan.png':'muka-lelaki.png');
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
  faceTexCache[key]=t;return t;}
 function character({skin=0xffdcba,baju=0x15917b,seluar=0x33415c,tudung=null,kopiah=true,dewasa=false}={}){
  // Pilihan 3 anime lembut: kepala bulat besar, muka decal melengkung.
@@ -289,36 +236,24 @@ function character({skin=0xffdcba,baju=0x15917b,seluar=0x33415c,tudung=null,kopi
  if(dewasa&&!tudung){const belt=mesh(new THREE.TorusGeometry(.49,.09,8,18),new THREE.MeshStandardMaterial({color:0xf2b83b}),0,.98,0,g);
  belt.rotation.x=Math.PI/2;}
  const head=mesh(new THREE.SphereGeometry(HR,32,24),sm,0,HY,0,g);
- head.scale.set(1.06,1.0,.96); // kepala bulat besar, pipi penuh
- if(!tudung)for(const s of[-1,1]){ // telinga + dalam telinga merah jambu
-  const ear=mesh(new THREE.SphereGeometry(.17,12,10),sm,s*HR*1.07,HY-.08,0,g);
-  ear.scale.set(.48,1,.68);
-  const inner=mesh(new THREE.SphereGeometry(.085,10,8),
-   new THREE.MeshStandardMaterial({color:0xf0a58e,roughness:.7}),s*HR*1.13,HY-.06,.02,g);
-  inner.scale.set(.35,.8,.55);}
+ head.scale.set(.86,1.0,.96); // kepala belakang sprite muka rujukan
  // muka decal melengkung ikut bentuk kepala
- const face=mesh(new THREE.CylinderGeometry(HR*1.015,HR*1.015,HR*1.92,36,1,true,-.92,1.84),
-  new THREE.MeshBasicMaterial({map:faceTexture(!!tudung,dewasa),transparent:true,depthWrite:false}),
-  0,HY+.02,0,g);
- face.scale.set(1.06,1,.96);face.castShadow=false;face.receiveShadow=false;face.renderOrder=2;
- if(tudung){const tm=new THREE.MeshStandardMaterial({color:tudung,roughness:.85,side:THREE.DoubleSide});
-  const cap=mesh(new THREE.SphereGeometry(HR+.16,28,20,0,Math.PI*2,0,Math.PI*.66),tm,0,HY+.18,-.26,g);
+ const faceH=tudung?HR*2.12:HR*2.22;
+ const face=mesh(new THREE.CylinderGeometry(HR*1.03,HR*1.03,faceH,36,1,true,-.94,1.88),
+  new THREE.MeshBasicMaterial({map:faceTexture(!!tudung),transparent:true,alphaTest:.08,depthWrite:false}),
+  0,HY+(tudung?.06:.20),0,g);
+ face.scale.set(1.0,1,.96);face.castShadow=false;face.receiveShadow=false;face.renderOrder=2;
+ if(tudung){const tm=new THREE.MeshStandardMaterial({color:0xb79ce0,roughness:.85,side:THREE.DoubleSide});
+  const cap=mesh(new THREE.SphereGeometry(HR+.04,28,20,0,Math.PI*2,0,Math.PI*.66),tm,0,HY+.10,-.34,g);
   cap.rotation.x=-.34;cap.scale.set(1.05,1.04,1.0);cap.castShadow=false;
   // drape bawah dagu sahaja, terbuka atas — jangan tutup hidung/mulut/blush
-  const drape=mesh(new THREE.CylinderGeometry(.56,.8,1.02,28,1,true),tm,0,HY-1.14,-.1,g);
+  const drape=mesh(new THREE.CylinderGeometry(.46,.60,.82,28,1,true),tm,0,HY-1.02,-.12,g);
   drape.scale.z=.85;drape.castShadow=false;
-  // bingkai oval tudung keliling muka, macam rujukan
-  const frame=mesh(new THREE.TorusGeometry(HR*.87,.11,12,36),tm,0,HY+.08,HR*.5,g);
-  frame.scale.set(1,1.18,.55);frame.castShadow=false;
  }else if(kopiah){
-  // rambut hitam tepi dahi bawah songkok, macam rujukan
-  const hm=new THREE.MeshStandardMaterial({color:0x1c1410,roughness:.9});
-  for(const s of[-1,1]){const hair=mesh(new THREE.SphereGeometry(.11,12,10),hm,s*HR*.92,HY+HR*.42,HR*.34,g);
-   hair.scale.set(.45,.95,.7);hair.castShadow=false;}
   const sgm=new THREE.MeshStandardMaterial({color:0x26262e,roughness:.65});
-  const sg=mesh(cyl(HR*.82,HR*.97,.62,28),sgm,0,HY+HR*1.04,0,g);
+  const sg=mesh(cyl(HR*.72,HR*.86,.62,28),sgm,0,HY+HR*1.02,-.13,g);
   sg.scale.z=.94;sg.castShadow=false;
-  const sgTop=mesh(new THREE.SphereGeometry(HR*.82,28,14),sgm,0,HY+HR*1.04+.31,0,g);
+  const sgTop=mesh(new THREE.SphereGeometry(HR*.72,28,14),sgm,0,HY+HR*1.02+.31,-.13,g);
   sgTop.scale.set(1,.5,.94);sgTop.castShadow=false;}
  if(kopiah&&!dewasa){const tieM=new THREE.MeshStandardMaterial({color:0x9f1239,roughness:.7});
   const knot=mesh(box(.13,.15,.06),tieM,0,1.62,.4,g);knot.rotation.x=.12;knot.castShadow=false;
