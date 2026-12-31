@@ -226,7 +226,9 @@ if(params.has('muka')){window.__muka=true; // semak muka close-up: hero+ibu depa
  document.querySelectorAll('.hud,#joy').forEach(e=>e.style.display='none');
  hero.position.set(-.85,0,26);ibu.position.set(.85,0,26);
  ayah.position.set(-1.8,0,24.4);cikgu.position.set(1.8,0,24.4);
- [hero,ayah,ibu,cikgu].forEach(c=>c.rotation.y=0);
+ const view=params.get('view');
+ const ry=view==='sisi'?Math.PI/2:view==='belakang'?Math.PI:0;
+ [hero,ayah,ibu,cikgu].forEach(c=>c.rotation.y=ry);
  camera.position.set(0,2.62,33.4);camera.lookAt(0,2.18,26);
  if(window.__setCamYaw)window.__setCamYaw(0);}
 if(params.has('stage')){stage=Math.min(+params.get('stage')||0,steps.length-1);
