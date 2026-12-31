@@ -1,0 +1,105 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hebahan Kematian Percuma — Poster Takziah & Status Live</title>
+<meta name="description" content="Buat poster hebahan kematian percuma PNG/JPG, doa, solat jenazah, kebumi, map dan status live untuk dikongsi WhatsApp dan Facebook.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0c1f1a;color:#eef7f2}
+header{padding:22px 16px;text-align:center;background:linear-gradient(160deg,#123c2e,#0c1f1a)}
+h1{margin:0 0 6px;font-size:26px}.sub{opacity:.85;max-width:640px;margin:auto;line-height:1.5}
+main{max-width:1080px;margin:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:#122b23;border:1px solid #1f4a3a;border-radius:16px;padding:16px}
+label{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2a5a47;background:#0a1a15;color:#fff;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,a.btn{display:inline-block;padding:12px 14px;border:0;border-radius:12px;background:#c9a227;color:#1a1400;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;margin:6px 4px 0 0;font-size:14px}
+button.alt,a.alt{background:#1f4a3a;color:#eef7f2}
+canvas{width:100%;height:auto;border-radius:14px;background:#fff}
+.status{line-height:1.7}.status b{color:#e8c85a}
+.note{font-size:13px;opacity:.75;line-height:1.6}
+.langs button{padding:8px 10px}
+footer{text-align:center;padding:20px;opacity:.7;font-size:13px}
+</style></head><body>
+<header><h1>🕌 Hebahan Kematian Percuma</h1><p class="sub">Poster PNG/JPG, doa, solat jenazah, kebumi, map & status live. Percuma untuk seluruh umat Islam, cari pahala jariah.</p>
+<div class="langs" id="langs"></div></header>
+<main>
+<section class="card" id="formCard"><h2 id="tForm">Maklumat Arwah</h2>
+<label id="lName">Nama penuh arwah</label><input id="name" placeholder="Allahyarham / Almarhumah ...">
+<div class="row"><div><label id="lGender">Gelaran</label><select id="gender"><option>Allahyarham</option><option>Almarhumah</option></select></div>
+<div><label id="lDesign">Design poster</label><select id="design"><option value="0">Hijau Zamrud</option><option value="1">Hitam Emas</option><option value="2">Putih Bersih</option></select></div></div>
+<label id="lPhoto">Gambar arwah (pilihan)</label><input type="file" id="photo" accept="image/*">
+<div class="row"><div><label id="lDeath">Tarikh & masa meninggal</label><input id="death" placeholder="31 Dis 2026, 2.30 petang"></div>
+<div><label id="lJanazah">Solat jenazah</label><input id="janazah" placeholder="Lepas Maghrib, Masjid ..."></div></div>
+<label id="lBurial">Tempat kebumi</label><input id="burial" placeholder="Tanah Perkuburan Islam ...">
+<label id="lMap">Lokasi map (nama tempat / link Google Maps)</label><input id="map" placeholder="Masjid ... / https://maps.google.com/...">
+<label id="lContact">Waris untuk dihubungi (pilihan)</label><input id="contact" placeholder="Nama & nombor telefon">
+<label id="lStatus">Status live semasa</label><select id="status">
+<option>Menunggu solat jenazah</option><option>Sedang dimandikan / dikafankan</option><option>Solat jenazah selesai</option><option>Dalam perjalanan ke tanah perkuburan</option><option>Selesai dikebumikan</option><option>Tahlil malam ini</option></select>
+<label id="lNote">Catatan / pembetulan</label><textarea id="note" rows="2"></textarea>
+<label id="lDoa">Doa</label><select id="doa">
+<option value="0">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ</option>
+<option value="1">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</option>
+<option value="2">اللَّهُمَّ اجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ</option></select>
+<p class="note" id="doaMeaning"></p>
+<button id="btnLink">🔗 Buat Link Status Live</button>
+<input id="liveLink" readonly placeholder="Link status live akan muncul di sini" style="margin-top:8px">
+<p class="note">Kemas kini status: ubah status/catatan, tekan Buat Link lagi, kongsi link baharu. Poster lama ada QR? Kongsi link terkini dalam WhatsApp/Facebook.</p>
+</section>
+<section class="card"><h2 id="tPoster">Poster</h2><canvas id="cv" width="1080" height="1080"></canvas>
+<div><button id="dlPng">⬇ PNG</button><button id="dlJpg" class="alt">⬇ JPG</button>
+<a class="btn alt" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn alt" id="shareFb" target="_blank" rel="noopener">Facebook</a>
+<a class="btn alt" id="mapBtn" target="_blank" rel="noopener">📍 Map</a></div>
+<h2 id="tLive">Status Live</h2><div class="status" id="liveView"></div>
+</section></main>
+<footer>Percuma • Poster Keluarga — sahkan maklumat dengan waris/masjid sebelum sebar • Elak akaun derma peribadi dalam poster</footer>
+<script>
+const $=id=>document.getElementById(id);
+const DOA=[
+{ar:"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ",ms:"Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia.",en:"O Allah, forgive him, have mercy on him, grant him well-being and pardon him."},
+{ar:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",ms:"Sesungguhnya kami milik Allah dan kepada-Nya kami kembali.",en:"Indeed we belong to Allah, and indeed to Him we will return."},
+{ar:"اللَّهُمَّ اجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ",ms:"Ya Allah, jadikanlah kuburnya taman daripada taman-taman syurga.",en:"O Allah, make his grave a garden from the gardens of Paradise."}];
+const LANGS={ms:"Bahasa Melayu",id:"Indonesia",en:"English",ar:"العربية",ur:"اردو"};
+let lang="ms",photoImg=null;
+const T={ms:{form:"Maklumat Arwah",poster:"Poster",live:"Status Live",death:"Meninggal",janazah:"Solat Jenazah",burial:"Kebumi",status:"Status"},
+id:{form:"Data Almarhum",poster:"Poster",live:"Status Langsung",death:"Wafat",janazah:"Shalat Jenazah",burial:"Pemakaman",status:"Status"},
+en:{form:"Deceased Details",poster:"Poster",live:"Live Status",death:"Passed away",janazah:"Janazah Prayer",burial:"Burial",status:"Status"},
+ar:{form:"بيانات المتوفى",poster:"الملصق",live:"الحالة المباشرة",death:"توفي",janazah:"صلاة الجنازة",burial:"الدفن",status:"الحالة"},
+ur:{form:"مرحوم کی تفصیلات",poster:"پوسٹر",live:"لائیو صورتحال",death:"انتقال",janazah:"نماز جنازہ",burial:"تدفین",status:"حالت"}};
+Object.entries(LANGS).forEach(([k,v])=>{const b=document.createElement("button");b.className="alt";b.textContent=v;b.onclick=()=>{lang=k;document.documentElement.lang=k;document.dir=(k==="ar"||k==="ur")?"rtl":"ltr";render()};$("langs").appendChild(b)});
+function data(){return{name:$("name").value,gender:$("gender").value,design:$("design").value,death:$("death").value,janazah:$("janazah").value,burial:$("burial").value,map:$("map").value,contact:$("contact").value,status:$("status").value,note:$("note").value,doa:$("doa").value,lang}}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","")}
+function dec(s){s=s.replaceAll("-","+").replaceAll("_","/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function mapUrl(m){if(!m)return"#";if(/^https?:\/\//.test(m))return m;return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(m)}
+function wrap(ctx,text,x,y,maxW,lh){const words=String(text||"").split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy);return yy+lh}
+function render(){const d=data(),t=T[lang]||T.ms;$("tForm").textContent=t.form;$("tPoster").textContent=t.poster;$("tLive").textContent=t.live;
+$("doaMeaning").textContent=(lang==="en"?DOA[d.doa].en:DOA[d.doa].ms);
+const cv=$("cv"),x=cv.getContext("2d");const themes=[["#0e3b2c","#c9a227","#ffffff"],["#111111","#c9a227","#f5eeda"],["#f7f3e8","#0e3b2c","#14342a"]];const[bg,ac,fg]=themes[d.design];
+x.fillStyle=bg;x.fillRect(0,0,1080,1080);x.strokeStyle=ac;x.lineWidth=10;x.strokeRect(36,36,1008,1008);
+x.fillStyle=ac;x.textAlign="center";x.font="64px serif";x.fillText("إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",540,130);
+x.fillStyle=fg;x.font="bold 44px system-ui";x.fillText("HEBAHAN KEMATIAN",540,200);
+let y=260;
+if(photoImg){x.save();x.beginPath();x.arc(540,360,110,0,7);x.clip();x.drawImage(photoImg,430,250,220,220);x.restore();x.strokeStyle=ac;x.lineWidth=6;x.beginPath();x.arc(540,360,110,0,7);x.stroke();y=530}
+x.fillStyle=fg;x.font="36px system-ui";x.fillText(d.gender,540,y);y+=58;
+x.font="bold 56px system-ui";y=wrap(x,d.name||"Nama Arwah",540,y,920,64);
+x.font="34px system-ui";
+if(d.death)y=wrap(x,t.death+": "+d.death,540,y+10,920,44);
+if(d.janazah)y=wrap(x,t.janazah+": "+d.janazah,540,y,920,44);
+if(d.burial)y=wrap(x,t.burial+": "+d.burial,540,y,920,44);
+y=wrap(x,t.status+": "+d.status,540,y,920,44);
+x.fillStyle=ac;x.font="44px serif";y=wrap(x,DOA[d.doa].ar,540,Math.max(y+30,900),920,56);
+x.font="26px system-ui";x.fillStyle=fg;x.fillText("Poster Keluarga • Sahkan maklumat sebelum sebar",540,1020);
+const link=location.origin+location.pathname+"#"+enc(d);
+$("liveView").innerHTML="<b>"+(d.gender)+" "+escapeHtml(d.name||"-")+"</b><br>"+t.death+": "+escapeHtml(d.death||"-")+"<br>"+t.janazah+": "+escapeHtml(d.janazah||"-")+"<br>"+t.burial+": "+escapeHtml(d.burial||"-")+"<br><b>"+t.status+": "+escapeHtml(d.status)+"</b>"+(d.note?"<br>"+escapeHtml(d.note):"")+(d.contact?"<br>"+escapeHtml(d.contact):"");
+const msg="Hebahan Kematian\n"+d.gender+" "+d.name+"\n"+t.janazah+": "+d.janazah+"\n"+t.burial+": "+d.burial+"\nStatus: "+d.status+"\n"+link;
+$("shareWa").href="https://wa.me/?text="+encodeURIComponent(msg);
+$("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link);
+$("mapBtn").href=mapUrl(d.map)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("input,select,textarea").forEach(e=>e.addEventListener("input",render));
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photoImg=img;render()};img.src=URL.createObjectURL(f)});
+$("btnLink").onclick=()=>{const link=location.origin+location.pathname+"#"+enc(data());$("liveLink").value=link;history.replaceState(null,"","#"+enc(data()));navigator.clipboard&&navigator.clipboard.writeText(link)};
+function dl(type){const a=document.createElement("a");a.download="hebahan-kematian."+(type==="image/png"?"png":"jpg");a.href=$("cv").toDataURL(type,.92);a.click()}
+$("dlPng").onclick=()=>dl("image/png");$("dlJpg").onclick=()=>dl("image/jpeg");
+if(location.hash.length>2){try{const d=dec(location.hash.slice(1));lang=d.lang||"ms";["name","gender","design","death","janazah","burial","map","contact","status","note","doa"].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});if(d.status&&![...$("status").options].some(o=>o.value===d.status)){const o=document.createElement("option");o.textContent=d.status;$("status").appendChild(o);$("status").value=d.status}}catch(e){}}
+render();
+</script></body></html>
