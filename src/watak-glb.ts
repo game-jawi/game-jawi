@@ -32,6 +32,21 @@ function loadTemplate(gender: WatakGender): Promise<THREE.Group> {
         if (mesh.isMesh) {
           mesh.castShadow = true;
           mesh.receiveShadow = false;
+          // GLB TRELLIS tiada NORMAL — tanpa normals cahaya tak kena,
+          // model nampak gelap. Kira normals + cerahkan material.
+          const geo = mesh.geometry as THREE.BufferGeometry;
+          if (!geo.getAttribute("normal")) geo.computeVertexNormals();
+          const mat = mesh.material as THREE.MeshStandardMaterial;
+          if (mat && "metalness" in mat) {
+            mat.metalness = 0;
+            mat.roughness = 0.85;
+            if (mat.map) {
+              mat.emissiveMap = mat.map;
+              mat.emissive = new THREE.Color(0xffffff);
+              mat.emissiveIntensity = 0.38;
+            }
+            mat.needsUpdate = true;
+          }
         }
       });
       return wrap;

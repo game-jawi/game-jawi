@@ -226,7 +226,12 @@ function loadWatak(gender){ // GLB TRELLIS Pilihan 3, statik tiada rig
    const wrap=new THREE.Group();
    model.position.set(-center.x,-box.min.y,-center.z);wrap.add(model);
    wrap.scale.setScalar(1/size.y); // normalise: tinggi 1, kaki y=0, muka +z
-   wrap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;}});
+   wrap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
+    // GLB TRELLIS tiada NORMAL — kira normals + cerahkan, elak model gelap
+    if(!o.geometry.getAttribute('normal'))o.geometry.computeVertexNormals();
+    const m=o.material;if(m&&'metalness' in m){m.metalness=0;m.roughness=.85;
+     if(m.map){m.emissiveMap=m.map;m.emissive=new THREE.Color(0xffffff);m.emissiveIntensity=.38;}
+     m.needsUpdate=true;}}});
    return wrap;});
  return glbCache[gender];}
 function character({skin=0xffd9b0,baju=0x15917b,seluar=0x33415c,tudung=null,kopiah=true,dewasa=false}={}){
