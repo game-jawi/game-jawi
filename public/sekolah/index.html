@@ -222,17 +222,20 @@ function faceTexture(female,dewasa){
  if(faceTexCache[key])return faceTexCache[key];
  const c=document.createElement('canvas');c.width=c.height=512;
  const g=c.getContext('2d');g.lineCap='round';
- const eyeW=dewasa?126:142,eyeH=dewasa?138:158,eyeY=252,eyeDX=dewasa?100:106;
+ const eyeW=dewasa?152:172,eyeH=dewasa?162:184,eyeY=262,eyeDX=dewasa?90:94;
  for(const s of[-1,1]){
   const cx=256+s*eyeDX;
   // blush lembut bawah mata
-  const bl=g.createRadialGradient(256+s*158,352,4,256+s*158,352,62);
-  bl.addColorStop(0,'rgba(246,130,110,.72)');bl.addColorStop(1,'rgba(246,130,110,0)');
-  g.fillStyle=bl;g.beginPath();g.ellipse(256+s*158,352,62,34,0,0,7);g.fill();
+  const bl=g.createRadialGradient(256+s*170,372,4,256+s*170,372,74);
+  bl.addColorStop(0,'rgba(247,140,125,.78)');bl.addColorStop(1,'rgba(247,140,125,0)');
+  g.fillStyle=bl;g.beginPath();g.ellipse(256+s*170,372,74,38,0,0,7);g.fill();
   // kening melengkung tebal
-  g.strokeStyle='#4a2b18';g.lineWidth=dewasa?15:17;
-  g.beginPath();g.moveTo(cx-eyeW*.42,168);
-  g.quadraticCurveTo(cx,128,cx+eyeW*.44,162);g.stroke();
+  g.fillStyle='#3d2413';
+  g.beginPath();g.moveTo(cx-eyeW*.44,172);
+  g.quadraticCurveTo(cx-eyeW*.18,112,cx+eyeW*.30,128);
+  g.quadraticCurveTo(cx+eyeW*.46,138,cx+eyeW*.44,152);
+  g.quadraticCurveTo(cx+eyeW*.05,140,cx-eyeW*.36,186);
+  g.quadraticCurveTo(cx-eyeW*.46,184,cx-eyeW*.44,172);g.fill();
   // putih mata
   g.save();g.beginPath();g.ellipse(cx,eyeY,eyeW/2,eyeH/2,0,0,7);g.clip();
   g.fillStyle='#fff';g.fillRect(cx-eyeW/2,eyeY-eyeH/2,eyeW,eyeH);
@@ -240,20 +243,20 @@ function faceTexture(female,dewasa){
   const ir=g.createRadialGradient(cx,eyeY+16,8,cx,eyeY+10,eyeW*.46);
   ir.addColorStop(0,'#2a1408');ir.addColorStop(.45,'#5a2e12');
   ir.addColorStop(.8,'#8a4b21');ir.addColorStop(1,'#4a2410');
-  g.fillStyle=ir;g.beginPath();g.ellipse(cx,eyeY+10,eyeW*.40,eyeH*.44,0,0,7);g.fill();
+  g.fillStyle=ir;g.beginPath();g.ellipse(cx,eyeY+8,eyeW*.43,eyeH*.47,0,0,7);g.fill();
   g.fillStyle='rgba(255,190,120,.35)';
   g.beginPath();g.ellipse(cx,eyeY+eyeH*.30,eyeW*.30,eyeH*.16,0,0,7);g.fill();
-  g.fillStyle='#140a05';g.beginPath();g.ellipse(cx,eyeY+8,eyeW*.20,eyeH*.24,0,0,7);g.fill();
+  g.fillStyle='#140a05';g.beginPath();g.ellipse(cx,eyeY+6,eyeW*.23,eyeH*.27,0,0,7);g.fill();
   g.fillStyle='#fff';
-  g.beginPath();g.arc(cx-eyeW*.14,eyeY-eyeH*.16,eyeW*.13,0,7);g.fill();
-  g.beginPath();g.arc(cx+eyeW*.16,eyeY+eyeH*.22,eyeW*.07,0,7);g.fill();
+  g.beginPath();g.arc(cx-eyeW*.15,eyeY-eyeH*.18,eyeW*.145,0,7);g.fill();
+  g.beginPath();g.arc(cx+eyeW*.17,eyeY+eyeH*.24,eyeW*.075,0,7);g.fill();
   g.restore();
   // garis mata atas tebal + sayap hujung luar
-  g.strokeStyle='#241207';g.lineWidth=female?15:13;
+  g.strokeStyle='#241207';g.lineWidth=female?17:15;
   g.beginPath();g.ellipse(cx,eyeY,eyeW/2,eyeH/2,0,Math.PI*1.02,Math.PI*1.98);g.stroke();
-  g.lineWidth=female?11:8;
+  g.lineWidth=female?11:0.01;
   g.beginPath();g.moveTo(cx+s*eyeW*.48,eyeY-eyeH*.18);
-  g.quadraticCurveTo(cx+s*eyeW*.62,eyeY-eyeH*.30,cx+s*eyeW*.68,eyeY-eyeH*.42);g.stroke();
+  g.quadraticCurveTo(cx+s*eyeW*.56,eyeY-eyeH*.26,cx+s*eyeW*.60,eyeY-eyeH*.36);g.stroke();
   // garis mata bawah nipis
   g.strokeStyle='rgba(90,50,30,.45)';g.lineWidth=5;
   g.beginPath();g.ellipse(cx,eyeY,eyeW/2-3,eyeH/2-3,0,Math.PI*.18,Math.PI*.82);g.stroke();
@@ -265,58 +268,64 @@ function faceTexture(female,dewasa){
  }
  // hidung kecil comel
  g.strokeStyle='rgba(190,110,70,.8)';g.lineWidth=6;
- g.beginPath();g.moveTo(250,332);g.quadraticCurveTo(258,342,266,334);g.stroke();
+ g.beginPath();g.moveTo(248,348);g.quadraticCurveTo(256,358,265,350);g.stroke();
  // senyum tutup mulut manis + bibir bawah lembut
  g.fillStyle='rgba(244,150,135,.55)';
- g.beginPath();g.ellipse(256,392,30,11,0,0,Math.PI);g.fill();
+ g.beginPath();g.ellipse(256,404,26,10,0,0,Math.PI);g.fill();
  g.strokeStyle='#b85c4c';g.lineWidth=9;
- g.beginPath();g.moveTo(212,378);g.quadraticCurveTo(256,406,300,378);g.stroke();
+ g.beginPath();g.moveTo(218,390);g.quadraticCurveTo(256,414,294,390);g.stroke();
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
  faceTexCache[key]=t;return t;}
-function character({skin=0xfbd7b8,baju=0x15917b,seluar=0x33415c,tudung=null,kopiah=true,dewasa=false}={}){
+function character({skin=0xffdcba,baju=0x15917b,seluar=0x33415c,tudung=null,kopiah=true,dewasa=false}={}){
  // Pilihan 3 anime lembut: kepala bulat besar, muka decal melengkung.
  // Dewasa (mak ayah cikgu): mata sikit kecil, badan tinggi, gaya sama.
  const g=new THREE.Group();
- const sm=new THREE.MeshStandardMaterial({color:skin,roughness:.55,emissive:0x8a5a33,emissiveIntensity:.12});
+ const sm=new THREE.MeshStandardMaterial({color:skin,roughness:.55,emissive:0xd98d54,emissiveIntensity:.34});
  const bm=new THREE.MeshStandardMaterial({color:baju,roughness:.8});
  const pm=new THREE.MeshStandardMaterial({color:seluar,roughness:.85});
- const HR=dewasa?.54:.60, HY=dewasa?2.32:2.24; // jejari + pusat kepala
+ const HR=dewasa?.58:.66, HY=dewasa?2.38:2.30; // jejari + pusat kepala
  const body=mesh(new THREE.CapsuleGeometry(dewasa?.48:.44,dewasa?.78:.55,6,14),bm,0,dewasa?1.28:1.18,0,g);
  body.scale.z=.82;
- const belt=mesh(new THREE.TorusGeometry(dewasa?.49:.45,.09,8,18),new THREE.MeshStandardMaterial({color:0xf2b83b}),0,dewasa?.98:.9,0,g);
- belt.rotation.x=Math.PI/2;
+ if(dewasa&&!tudung){const belt=mesh(new THREE.TorusGeometry(.49,.09,8,18),new THREE.MeshStandardMaterial({color:0xf2b83b}),0,.98,0,g);
+ belt.rotation.x=Math.PI/2;}
  const head=mesh(new THREE.SphereGeometry(HR,32,24),sm,0,HY,0,g);
- head.scale.set(1.08,.96,.95); // kepala bulat besar, pipi penuh
+ head.scale.set(1.06,1.0,.96); // kepala bulat besar, pipi penuh
  if(!tudung)for(const s of[-1,1]){ // telinga + dalam telinga merah jambu
-  const ear=mesh(new THREE.SphereGeometry(.15,12,10),sm,s*HR*1.06,HY-.06,0,g);
+  const ear=mesh(new THREE.SphereGeometry(.17,12,10),sm,s*HR*1.07,HY-.08,0,g);
   ear.scale.set(.48,1,.68);
   const inner=mesh(new THREE.SphereGeometry(.085,10,8),
    new THREE.MeshStandardMaterial({color:0xf0a58e,roughness:.7}),s*HR*1.13,HY-.06,.02,g);
   inner.scale.set(.35,.8,.55);}
  // muka decal melengkung ikut bentuk kepala
- const face=mesh(new THREE.CylinderGeometry(HR*1.015,HR*1.015,HR*2.05,36,1,true,-.92,1.84),
+ const face=mesh(new THREE.CylinderGeometry(HR*1.015,HR*1.015,HR*1.92,36,1,true,-.92,1.84),
   new THREE.MeshBasicMaterial({map:faceTexture(!!tudung,dewasa),transparent:true,depthWrite:false}),
   0,HY+.02,0,g);
- face.scale.set(1.08,1,.95);face.castShadow=false;face.receiveShadow=false;face.renderOrder=2;
+ face.scale.set(1.06,1,.96);face.castShadow=false;face.receiveShadow=false;face.renderOrder=2;
  if(tudung){const tm=new THREE.MeshStandardMaterial({color:tudung,roughness:.85,side:THREE.DoubleSide});
-  const cap=mesh(new THREE.SphereGeometry(HR+.09,26,18,0,Math.PI*2,0,Math.PI*.58),tm,0,HY+.2,-.14,g);
-  cap.rotation.x=-.22;cap.scale.set(1.07,.99,.99);cap.castShadow=false;
+  const cap=mesh(new THREE.SphereGeometry(HR+.16,28,20,0,Math.PI*2,0,Math.PI*.66),tm,0,HY+.18,-.26,g);
+  cap.rotation.x=-.34;cap.scale.set(1.05,1.04,1.0);cap.castShadow=false;
   // drape bawah dagu sahaja, terbuka atas — jangan tutup hidung/mulut/blush
-  const drape=mesh(new THREE.CylinderGeometry(.42,.74,.95,28,1,true),tm,0,HY-.95,-.13,g);
+  const drape=mesh(new THREE.CylinderGeometry(.56,.8,1.02,28,1,true),tm,0,HY-1.14,-.1,g);
   drape.scale.z=.85;drape.castShadow=false;
   // bingkai oval tudung keliling muka, macam rujukan
-  const frame=mesh(new THREE.TorusGeometry(HR*.8,.075,10,32),tm,0,HY+.04,HR*.52,g);
-  frame.scale.set(1,1.18,.6);frame.castShadow=false;
+  const frame=mesh(new THREE.TorusGeometry(HR*.87,.11,12,36),tm,0,HY+.08,HR*.5,g);
+  frame.scale.set(1,1.18,.55);frame.castShadow=false;
  }else if(kopiah){
   // rambut hitam tepi dahi bawah songkok, macam rujukan
   const hm=new THREE.MeshStandardMaterial({color:0x1c1410,roughness:.9});
-  for(const s of[-1,1]){const hair=mesh(new THREE.SphereGeometry(.13,12,10),hm,s*HR*.88,HY+HR*.45,HR*.4,g);
+  for(const s of[-1,1]){const hair=mesh(new THREE.SphereGeometry(.11,12,10),hm,s*HR*.92,HY+HR*.42,HR*.34,g);
    hair.scale.set(.45,.95,.7);hair.castShadow=false;}
-  const sgm=new THREE.MeshStandardMaterial({color:0x17171c,roughness:.92});
-  const sg=mesh(cyl(HR*.9,HR*1.0,.46,24),sgm,0,HY+HR*1.02,0,g);
+  const sgm=new THREE.MeshStandardMaterial({color:0x26262e,roughness:.65});
+  const sg=mesh(cyl(HR*.82,HR*.97,.62,28),sgm,0,HY+HR*1.04,0,g);
   sg.scale.z=.94;sg.castShadow=false;
-  const sgTop=mesh(new THREE.SphereGeometry(HR*.9,24,12),sgm,0,HY+HR*1.02+.23,0,g);
-  sgTop.scale.set(1,.32,.94);sgTop.castShadow=false;}
+  const sgTop=mesh(new THREE.SphereGeometry(HR*.82,28,14),sgm,0,HY+HR*1.04+.31,0,g);
+  sgTop.scale.set(1,.5,.94);sgTop.castShadow=false;}
+ if(kopiah&&!dewasa){const tieM=new THREE.MeshStandardMaterial({color:0x9f1239,roughness:.7});
+  const knot=mesh(box(.13,.15,.06),tieM,0,1.62,.4,g);knot.rotation.x=.12;knot.castShadow=false;
+  const tie=mesh(box(.15,.5,.05),tieM,0,1.32,.42,g);tie.rotation.x=.1;tie.castShadow=false;
+  const strapM=new THREE.MeshStandardMaterial({color:0x1e3a5f,roughness:.8});
+  for(const sx of[-.3,.3]){const st=mesh(box(.15,.72,.05),strapM,sx,1.36,.39,g);
+   st.rotation.x=.1;st.castShadow=false;}}
  function limb(x,y,len,mat,r=.14){const pivot=new THREE.Group();pivot.position.set(x,y,0);g.add(pivot);
   mesh(new THREE.CapsuleGeometry(r,len,4,10),mat,0,-len/2-.08,0,pivot);return pivot;}
  const armL=limb(-.56,1.58,.52,bm),armR=limb(.56,1.58,.52,bm);
@@ -327,7 +336,7 @@ function character({skin=0xfbd7b8,baju=0x15917b,seluar=0x33415c,tudung=null,kopi
   new THREE.MeshStandardMaterial({color:0xffffff}),0,-.78,.08,leg);
  g.userData={armL,armR,legL,legR};
  return g;}
-const hero=character({baju:0x15917b});hero.position.set(0,0,26);scene.add(hero);
+const hero=character({baju:0xf8fafc,seluar:0x33415c});hero.position.set(0,0,26);scene.add(hero);
 const npc1=character({baju:0xe91e63,seluar:0x6a1b9a,tudung:0xff8fab,kopiah:false,dewasa:true});
 npc1.position.set(6.4,0,10.2);npc1.rotation.y=-.7;scene.add(npc1);
 const npc2=character({baju:0xf39c12,seluar:0x795548,dewasa:true});npc2.position.set(-6.6,0,-10);
@@ -409,7 +418,7 @@ function animate(){
   b.rotation.y=-a;const flap=Math.sin(t*9+b.userData.ph)*.65;
   b.userData.w1.rotation.z=flap;b.userData.w2.rotation.z=-flap;});
  if(window.__questTick)window.__questTick(dt,t);
- if(window.__muka){camera.position.set(0,2.55,34.9);camera.lookAt(0,2.05,26);renderer.render(scene,camera);return;}
+ if(window.__muka){camera.position.set(0,2.62,33.4);camera.lookAt(0,2.18,26);renderer.render(scene,camera);return;}
  const back=demo?13.5:(hero.position.x>12?9.5:11.5);
  const desired=new THREE.Vector3(
   hero.position.x+Math.sin(camYaw)*back,

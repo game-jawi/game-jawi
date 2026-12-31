@@ -108,7 +108,7 @@ flag.castShadow=false;
 function addChar(opts,x,z,ry=0,s=1){const c=character(opts);c.position.set(x,0,z);
  c.rotation.y=ry;c.scale.setScalar(s);scene.add(c);return c;}
 const ayah=addChar({baju:0x2563eb,seluar:0x1e3a5f,dewasa:true},-6.6,24.2,1.15,1.14);
-const ibu =addChar({baju:0xdb2777,seluar:0x831843,tudung:0xf9a8d4,kopiah:false,dewasa:true},-5.1,25.6,1.0,1.1);
+const ibu =addChar({baju:0xf8fafc,seluar:0x831843,tudung:0xc4b5fd,kopiah:false,dewasa:true},-5.1,25.6,1.0,1.1);
 const ustaz  =addChar({baju:0xf8fafc,seluar:0x334155,dewasa:true},14.6,-18.1,-1.5,1.15);
 const ustazah=addChar({baju:0x7c3aed,seluar:0x4c1d95,tudung:0xc4b5fd,kopiah:false,dewasa:true},14.6,-13.9,-1.5,1.1);
 const cikgu=addChar({baju:0x0d9488,seluar:0x134e4a,tudung:0x99f6e4,kopiah:false,dewasa:true},20.9,-13,-1.57,1.1);
@@ -227,7 +227,7 @@ if(params.has('muka')){window.__muka=true; // semak muka close-up: hero+ibu depa
  hero.position.set(-.85,0,26);ibu.position.set(.85,0,26);
  ayah.position.set(-1.8,0,24.4);cikgu.position.set(1.8,0,24.4);
  [hero,ayah,ibu,cikgu].forEach(c=>c.rotation.y=0);
- camera.position.set(0,2.55,34.9);camera.lookAt(0,2.05,26);
+ camera.position.set(0,2.62,33.4);camera.lookAt(0,2.18,26);
  if(window.__setCamYaw)window.__setCamYaw(0);}
 if(params.has('stage')){stage=Math.min(+params.get('stage')||0,steps.length-1);
  adab=stage*10;const s=steps[stage];
