@@ -222,9 +222,12 @@ addEventListener('keydown',e=>{if((e.key==='e'||e.key==='E')&&btnEl.style.displa
 /* demo auto untuk preview: ?demo=sekolah · lompat stage: ?stage=N */
 const params=new URLSearchParams(location.search);
 const demoSekolah=params.get('demo')==='sekolah';
-if(params.has('muka')){window.__muka=true; // barisan semak muka: hero, ayah, ibu, cikgu hadap kamera
- [hero,ayah,ibu,cikgu].forEach((c,i)=>{c.position.set(-2.15+i*1.9,0,26);c.rotation.y=0;});
- camera.position.set(0,2.6,35.5);camera.lookAt(0,2,26);
+if(params.has('muka')){window.__muka=true; // semak muka close-up: hero+ibu depan, ayah+cikgu belakang
+ document.querySelectorAll('.hud,#joy').forEach(e=>e.style.display='none');
+ hero.position.set(-.85,0,26);ibu.position.set(.85,0,26);
+ ayah.position.set(-1.8,0,24.4);cikgu.position.set(1.8,0,24.4);
+ [hero,ayah,ibu,cikgu].forEach(c=>c.rotation.y=0);
+ camera.position.set(0,2.55,34.9);camera.lookAt(0,2.05,26);
  if(window.__setCamYaw)window.__setCamYaw(0);}
 if(params.has('stage')){stage=Math.min(+params.get('stage')||0,steps.length-1);
  adab=stage*10;const s=steps[stage];
