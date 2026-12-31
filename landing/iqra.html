@@ -36,7 +36,16 @@ main{max-width:820px;margin:0 auto;padding:16px 14px 90px}
 .tile.now{outline:3px solid #c99a2c}
 .nav{display:flex;gap:10px;margin-top:16px}.nav button{flex:1;padding:14px;border-radius:14px;border:2px solid #0b4f3a;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#0b4f3a}
 .nav .done{background:#0b4f3a;color:#fff}.nav button:disabled{opacity:.4}
+.voice{display:flex;gap:10px;justify-content:center;margin:14px 0 0}.voice button{flex:1;max-width:220px;padding:12px;border-radius:999px;border:2px solid #0b4f3a;background:#fff;color:#0b4f3a;font:inherit;font-weight:700;cursor:pointer}.voice button.on{background:#0b4f3a;color:#fff}
 .pageno{text-align:center;color:#4a6357;margin-top:12px;font-size:14px}
+.search{margin-top:16px;background:#fff;border:2px solid #e7dfc8;border-radius:20px;padding:18px}
+.search h3{margin:0 0 10px;color:#0b4f3a}.search input{width:100%;padding:13px;border:2px solid #e7dfc8;border-radius:12px;font:inherit;font-size:18px}
+.results{margin-top:10px;display:grid;gap:8px}.res{display:flex;align-items:center;gap:12px;text-align:left;background:#fdfaf2;border:2px solid #e7dfc8;border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:#17352a;width:100%}
+.res .w{font-family:"Traditional Arabic","Amiri",serif;font-size:30px;direction:rtl}.res .m{margin-left:auto;color:#4a6357;font-size:13px;text-align:right}
+.nores{color:#4a6357;padding:8px 2px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pages button{min-width:44px;padding:10px 0;border-radius:12px;border:2px solid #e7dfc8;background:#fff;font:inherit;font-weight:700;color:#0b4f3a;cursor:pointer}
+.pages button.on{background:#0b4f3a;color:#fff;border-color:#0b4f3a}.pages button.donep{border-color:#c99a2c}
+.tile.hit{outline:4px solid #c99a2c;background:#fdf3d7}
 .record{margin-top:16px;background:#fff;border:2px solid #e7dfc8;border-radius:20px;padding:18px}
 .record h3{margin:0 0 10px;color:#0b4f3a}.record label{font-size:14px;color:#4a6357}
 .record input{width:100%;padding:12px;border:2px solid #e7dfc8;border-radius:12px;font:inherit;margin:6px 0 12px}
@@ -53,13 +62,19 @@ footer{text-align:center;color:#4a6357;font-size:13px;padding:20px}
 <header><img src="icon-192.png" alt="upkk.cloud"><div><b>Iqra 1–6</b><small id="hsub">Reader bacaan kanak-kanak</small></div><div class="sp"></div>
 <button class="lang" id="langBtn" type="button">EN</button></header>
 <main>
-<section class="hero"><h1 id="title">Jom Baca Iqra!</h1><p id="subtitle">Tekan setiap perkataan semasa membaca. Rekod bacaan tersimpan dalam telefon ini.</p></section>
+<section class="hero"><h1 id="title">Jom Baca Iqra!</h1><p id="subtitle">Tekan setiap perkataan untuk dengar sebutan. Rekod bacaan tersimpan dalam telefon ini.</p></section>
+<div class="voice" role="group" aria-label="Suara"><button type="button" id="vUstaz">Suara Ustaz</button><button type="button" id="vUstazah">Suara Ustazah</button></div>
 <div class="stats">
 <div class="stat"><b id="stStreak">0</b><span id="lStreak">hari streak</span></div>
 <div class="stat"><b id="stPages">0</b><span id="lPages">muka surat selesai</span></div>
 <div class="stat"><b id="stWords">0</b><span id="lWords">perkataan dibaca</span></div>
 </div>
 <div class="books" id="books"></div>
+<section class="search">
+<h3 id="searchTitle">Belek &amp; Carian</h3>
+<input id="searchBox" type="search" autocomplete="off" placeholder="Cari huruf / perkataan / tahap, cth: ب atau كتاب atau Iqra 3">
+<div class="results" id="results"></div>
+</section>
 <section class="card">
 <h2 id="bookTitle"></h2><p class="tip" id="bookTip"></p>
 <div class="tiles" id="tiles"></div>
@@ -68,7 +83,7 @@ footer{text-align:center;color:#4a6357;font-size:13px;padding:20px}
 <button id="doneBtn" class="done" type="button">★ <span data-t="done">Selesai muka surat</span></button>
 <button id="nextBtn" type="button"><span data-t="next">Seterusnya</span> →</button>
 </div>
-<div class="pageno" id="pageNo"></div>
+<div class="pageno" id="pageNo"></div><div class="pages" id="pageGrid" aria-label="Belek muka surat"></div>
 </section>
 <section class="record">
 <h3 id="recTitle">Rekod Bacaan Semasa</h3>
@@ -99,15 +114,18 @@ var BOOKS=[
 {t:{ms:"Bacaan Panjang (Mad)",en:"Long Vowels (Mad)"},tip:{ms:"Alif, wau dan ya memanjangkan bunyi. Baca perlahan.",en:"Alif, waw and ya lengthen the sound. Read slowly."},
  p:pages(["قَالَ","كَانَ","مَاتَ","بَاعَ","سَارَ","نَامَ","قُومُوا","يَقُولُ","يَكُونُ","نُورِي","كِتَابِي","سَلَامِي","حَبِيبِي","صَدِيقِي","مَدِينَةٌ","حَدِيقَةٌ","طَرِيقٌ","بَعِيدٌ","قَرِيبٌ","كَبِيرٌ"].concat(combos(F,8).slice(0,124).map(function(w){return w+"ا"})),12)},
 {t:{ms:"Sukun, Syaddah & Tanwin",en:"Sukun, Shaddah & Tanwin"},tip:{ms:"Sukun berhenti sekejap, syaddah tekan bunyi huruf.",en:"Sukun pauses briefly, shaddah stresses the letter."},
- p:pages(["مَدْرَسَةٌ","مَكْتَبَةٌ","الشَّمْسُ","الْقَمَرُ","النُّورُ","الْكِتَابُ","مُحَمَّدٌ","عَبْدُ اللهِ","بِسْمِ اللهِ","الْحَمْدُ","رَبِّي","أُمِّي","أَبِي","جَدِّي","حُبٌّ","قَلْبٌ","بِنْتٌ","وَلَدٌ","كِتَابًا","قَلَمًا"].concat(combos(F,3).slice(0,124).map(function(w,i){return i%2?w+SK:w+SH+F})),12)},
+ p:pages(["مَدْرَسَةٌ","مَكْتَبَةٌ","الشَّمْسُ","الْقَمَرُ","النُّورُ","الْكِتَابُ","مُحَمَّدٌ","عَبْدُ اللهِ","بِسْمِ اللهِ","الْحَمْدُ","رَبِّي","أُمِّي","أَبِي","جَدِّي","حُبٌّ","قَلْبٌ","بِنْتٌ","وَلَدٌ","كِتَابًا","قَلَمًا"].concat(combos(F,3).slice(0,124).map(function(w,i){return i%2?w.slice(0,-1)+SK:w.slice(0,-1)+SH+F})),12)},
 {t:{ms:"Asas Tajwid",en:"Tajwid Basics"},tip:{ms:"Nun mati dan mim mati: izhar, idgham, iqlab, ikhfa. Baca bersama guru atau ibu bapa.",en:"Nun and mim sakinah: izhar, idgham, iqlab, ikhfa. Read with a teacher or parent."},
  p:pages(["مِنْ هَادٍ","مِنْ عِلْمٍ","مَنْ يَعْمَلْ","مِنْ رَبِّهِمْ","مِنْ بَعْدِ","مِنْ قَبْلِ","أَنْعَمْتَ","مِنْهُمْ","عَنْهُمْ","لَهُمْ فِيهَا","هُمْ بِهِ","قُلْ هُوَ اللهُ","إِنَّ اللهَ","مَا شَاءَ اللهُ","إِنْ شَاءَ اللهُ","بَارَكَ اللهُ","جَزَاكَ اللهُ","رَضِيَ اللهُ","سُبْحَانَ اللهِ","اللهُ أَكْبَرُ"].concat(combos(F,5).slice(0,124)),12)}
 ];
+var AUDIO=["اَ", "بَ", "تَ", "ثَ", "جَ", "حَ", "خَ", "دَ", "ذَ", "رَ", "زَ", "سَ", "شَ", "صَ", "ضَ", "طَ", "ظَ", "عَ", "غَ", "فَ", "قَ", "كَ", "لَ", "مَ", "نَ", "هَ", "وَ", "يَ", "بَجَزَ", "ذَطَطَ", "طَوَقَ", "لَرَهَ", "بَقَتَ", "ذَثَدَ", "طَضَشَ", "لَهَعَ", "بَذَلَ", "ذَفَيَ", "طَتَجَ", "لَصَرَ", "بَنَضَ", "ذَدَفَ", "طَغَنَ", "لَبَبَ", "بَشَخَ", "ذَمَسَ", "طَخَظَ", "لَعَكَ", "بَاَوَ", "ذَسَثَ", "طَلَذَ", "لَحَصَ", "بَظَغَ", "ذَيَمَ", "طَزَاَ", "لَكَحَ", "كَتَبَ", "قَرَأَ", "جَلَسَ", "ذَهَبَ", "رَجَعَ", "سَمِعَ", "عَمِلَ", "فَتَحَ", "نَصَرَ", "حَفِظَ", "شَرِبَ", "لَعِبَ", "دَرَسَ", "كَسَرَ", "وَقَفَ", "صَدَقَ", "زَرَعَ", "حَمَلَ", "قَطَعَ", "مَسَحَ", "جَدَصَ", "سَغَغَ", "غَبَمَ", "هَشَاَ", "جَمَحَ", "سَخَزَ", "غَعَطَ", "هَاَقَ", "جَسَهَ", "سَلَتَ", "غَحَدَ", "هَظَشَ", "جَيَعَ", "سَزَلَ", "غَكَيَ", "هَجَجَ", "جَطَرَ", "سَوَضَ", "غَرَفَ", "هَقَنَ", "جَثَبَ", "سَضَخَ", "غَهَسَ", "هَذَظَ", "جَفَكَ", "سَتَوَ", "غَصَثَ", "هَنَذَ", "كِتَابٌ", "قَلَمٌ", "بَابٌ", "نُورٌ", "عِلْمٌ", "حَقٌّ", "سَلَامٌ", "كَرِيمٌ", "رَحِيمٌ", "مَسْجِدٌ", "مَدْرَسَةٌ", "طَالِبٌ", "مُعَلِّمٌ", "صَدِيقٌ", "أُسْتَاذٌ", "وَلَدٌ", "بِنْتٌ", "رَجُلٌ", "اِمْرَأَةٌ", "شَمْسٌ", "تِحِسِ", "رِظِظِ", "ظِيِكِ", "مِزِوِ", "تِكِثِ", "رِجِذِ", "ظِطِصِ", "مِوِغِ", "تِرِمِ", "رِقِاِ", "ظِثِحِ", "مِضِزِ", "تِهِطِ", "رِذِقِ", "ظِفِهِ", "مِتِتِ", "تِصِدِ", "رِنِشِ", "ظِدِعِ", "مِغِلِ", "تِبِيِ", "رِشِجِ", "ظِمِرِ", "مِخِضِ", "تِعِفِ", "رِاِنِ", "ظِسِبِ", "مِلِخِ", "خُرُطُ", "صُقُقُ", "قُثُهُ", "يُضُتُ", "خُهُدُ", "صُذُشُ", "قُفُعُ", "يُتُلُ", "خُصُيُ", "صُنُجُ", "قُدُرُ", "يُغُضُ", "خُبُفُ", "صُشُنُ", "قُمُبُ", "يُخُخُ", "خُعُسُ", "صُاُظُ", "قُسُكُ", "يُلُوُ", "خُحُثُ", "صُظُذُ", "قُيُصُ", "يُزُغُ", "خُكُمُ", "صُجُاُ", "قُطُحُ", "يُوُزُ", "قَالَ", "كَانَ", "مَاتَ", "بَاعَ", "سَارَ", "نَامَ", "قُومُوا", "يَقُولُ", "يَكُونُ", "نُورِي", "كِتَابِي", "سَلَامِي", "حَبِيبِي", "صَدِيقِي", "مَدِينَةٌ", "حَدِيقَةٌ", "طَرِيقٌ", "بَعِيدٌ", "قَرِيبٌ", "كَبِيرٌ", "ذَسَعَا", "طَلَلَا", "لَحَيَا", "بَظَجَا", "ذَيَرَا", "طَزَضَا", "لَكَفَا", "بَجَنَا", "ذَطَبَا", "طَوَخَا", "لَرَسَا", "بَقَظَا", "ذَثَكَا", "طَضَوَا", "لَهَثَا", "بَذَذَا", "ذَفَصَا", "طَتَغَا", "لَصَمَا", "بَنَاَا", "ذَدَحَا", "طَغَزَا", "لَبَطَا", "بَشَقَا", "ذَمَهَا", "طَخَتَا", "لَعَدَا", "بَاَشَا", "مَكْتَبَةٌ", "الشَّمْسُ", "الْقَمَرُ", "النُّورُ", "الْكِتَابُ", "مُحَمَّدٌ", "عَبْدُ اللهِ", "بِسْمِ اللهِ", "الْحَمْدُ", "رَبِّي", "أُمِّي", "أَبِي", "جَدِّي", "حُبٌّ", "قَلْبٌ", "كِتَابًا", "قَلَمًا", "ثَخَشَّ", "زَعَعْ", "عَاَلَّ", "نَسَيْ", "ثَلَجَّ", "زَحَرْ", "عَظَضَّ", "نَيَفْ", "ثَزَنَّ", "زَكَبْ", "عَجَخَّ", "نَطَسْ", "ثَوَظَّ", "زَرَكْ", "عَقَوَّ", "نَثَثْ", "ثَضَذَّ", "زَهَصْ", "عَذَغَّ", "نَفَمْ", "ثَتَاَّ", "زَصَحْ", "عَنَزَّ", "نَدَطْ", "ثَغَقَّ", "زَبَهْ", "عَشَتَّ", "نَمَدْ", "مِنْ هَادٍ", "مِنْ عِلْمٍ", "مَنْ يَعْمَلْ", "مِنْ رَبِّهِمْ", "مِنْ بَعْدِ", "مِنْ قَبْلِ", "أَنْعَمْتَ", "مِنْهُمْ", "عَنْهُمْ", "لَهُمْ فِيهَا", "هُمْ بِهِ", "قُلْ هُوَ اللهُ", "إِنَّ اللهَ", "مَا شَاءَ اللهُ", "إِنْ شَاءَ اللهُ", "بَارَكَ اللهُ", "جَزَاكَ اللهُ", "رَضِيَ اللهُ", "سُبْحَانَ اللهِ", "اللهُ أَكْبَرُ", "حَذَضَ", "شَفَفَ", "فَتَنَ", "وَصَبَ", "حَنَخَ", "شَدَسَ", "فَغَظَ", "وَبَكَ", "حَشَوَ", "شَمَثَ", "فَخَذَ", "وَعَصَ", "حَاَغَ", "شَسَمَ", "فَلَاَ", "وَحَحَ", "حَظَزَ", "شَيَطَ", "فَزَقَ", "وَكَهَ", "حَجَتَ", "شَطَدَ", "فَوَشَ", "وَرَعَ", "حَقَلَ", "شَثَيَ", "فَضَجَ", "وَهَرَ"];
+var player=new Audio();
+function playWord(w){var i=AUDIO.indexOf(w);if(i<0)return;player.pause();player.src="iqra-audio/"+S.voice+"/"+("00"+i).slice(-3)+".mp3";player.play().catch(function(){})}
 var T={ms:{prev:"Sebelum",next:"Seterusnya",done:"Selesai muka surat",last:"Bacaan terakhir",today:"Dibaca hari ini",total:"Jumlah muka surat",page:"Muka surat",of:"daripada",book:"Iqra"},
 en:{prev:"Previous",next:"Next",done:"Page finished",last:"Last reading",today:"Read today",total:"Total pages",page:"Page",of:"of",book:"Iqra"}};
 var KEY="upkk-iqra-v1";
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.book=S.book||0;S.page=S.page||0;S.done=S.done||{};S.read=S.read||{};S.days=S.days||{};S.name=S.name||"";S.lang=S.lang||"ms";S.words=S.words||0;
+S.book=S.book||0;S.page=S.page||0;S.done=S.done||{};S.read=S.read||{};S.days=S.days||{};S.name=S.name||"";S.lang=S.lang||"ms";S.words=S.words||0;S.voice=(S.voice==="ustazah")?"ustazah":"ustaz";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function streak(){var n=0,d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
@@ -120,14 +138,17 @@ function render(){
  $("langBtn").textContent=lang==="ms"?"EN":"BM";
  $("hsub").textContent=lang==="ms"?"Reader bacaan kanak-kanak":"Children's reading reader";
  $("title").textContent=lang==="ms"?"Jom Baca Iqra!":"Let's Read Iqra!";
- $("subtitle").textContent=lang==="ms"?"Tekan setiap perkataan semasa membaca. Rekod bacaan tersimpan dalam telefon ini.":"Tap each word as you read. Reading progress is saved on this phone.";
+ $("subtitle").textContent=lang==="ms"?"Tekan setiap perkataan untuk dengar sebutan. Rekod bacaan tersimpan dalam telefon ini.":"Tap each word to hear it read aloud. Reading progress is saved on this phone.";
  $("lStreak").textContent=lang==="ms"?"hari streak":"day streak";
  $("lPages").textContent=lang==="ms"?"muka surat selesai":"pages finished";
  $("lWords").textContent=lang==="ms"?"perkataan dibaca":"words read";
+ $("searchTitle").textContent=lang==="ms"?"Belek & Carian":"Browse & Search";
+ $("searchBox").placeholder=lang==="ms"?"Cari huruf / perkataan / tahap, cth: \u0628 atau \u0643\u062a\u0627\u0628 atau Iqra 3":"Search letter / word / level, e.g. \u0628 or \u0643\u062a\u0627\u0628 or Iqra 3";
  $("recTitle").textContent=lang==="ms"?"Rekod Bacaan Semasa":"Current Reading Record";
  $("nameLabel").textContent=lang==="ms"?"Nama anak (nama pertama sahaja)":"Child's name (first name only)";
  $("resetBtn").textContent=lang==="ms"?"Padam rekod bacaan":"Delete reading record";
  document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t[el.dataset.t]});
+ $("vUstaz").className=S.voice==="ustaz"?"on":"";$("vUstazah").className=S.voice==="ustazah"?"on":"";
  $("stStreak").textContent=streak();$("stPages").textContent=doneCount();$("stWords").textContent=S.words;
  $("recToday").textContent=S.days[today()]||0;
  $("recTotal").textContent=doneCount()+" / 72";
@@ -143,6 +164,7 @@ function render(){
  $("tiles").innerHTML=words.map(function(w,i){var k=S.book+"-"+S.page+"-"+i;
   return '<button type="button" class="tile'+(S.read[k]?" read":"")+'" data-i="'+i+'" lang="ar" dir="rtl">'+w+"</button>"}).join("");
  document.querySelectorAll(".tile").forEach(function(el){el.onclick=function(){
+  playWord(words[+el.dataset.i]);
   var k=S.book+"-"+S.page+"-"+el.dataset.i;
   if(!S.read[k]){S.read[k]=1;S.words++;S.days[today()]=(S.days[today()]||0)+1}
   save();render();
@@ -150,9 +172,39 @@ function render(){
   if(nx){nx.classList.add("now");nx.focus({preventScroll:true})}
  }});
  $("pageNo").textContent=t.page+" "+(S.page+1)+" "+t.of+" "+b.p.length+(S.done[S.book+"-"+S.page]?" ★":"");
+ var pg="";for(var i=0;i<b.p.length;i++)pg+='<button type="button" data-pg="'+i+'" class="'+(i===S.page?"on":"")+(S.done[S.book+"-"+i]?" donep":"")+'">'+(i+1)+"</button>";
+ $("pageGrid").innerHTML=pg;
+ document.querySelectorAll("[data-pg]").forEach(function(el){el.onclick=function(){S.page=+el.dataset.pg;hitWord="";save();render()}});
+ if(hitWord)document.querySelectorAll(".tile").forEach(function(el){if(words[+el.dataset.i]===hitWord)el.classList.add("hit")});
  $("prevBtn").disabled=S.page===0;
  $("nextBtn").disabled=S.page>=b.p.length-1;
 }
+
+var hitWord="";
+function stripDia(s){return s.replace(/[\u064B-\u0652\u0670]/g,"")}
+function jumpTo(book,page,word){
+ S.book=book;S.page=page;hitWord=word||"";save();render();
+ document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function doSearch(q){
+ q=q.trim();var box=$("results");
+ if(!q){box.innerHTML="";return}
+ var out=[],m=q.match(/^(?:iqra\s*)?([1-6])$/i);
+ if(m){var bi=+m[1]-1;out.push({w:"Iqra "+m[1],book:bi,page:0,meta:BOOKS[bi].t[S.lang]})}
+ var qs=stripDia(q);
+ BOOKS.forEach(function(bk,bi){bk.p.forEach(function(pg,pi){pg.forEach(function(w){
+  if(out.length>=30)return;
+  if(w.indexOf(q)>=0||stripDia(w).indexOf(qs)>=0)
+   out.push({w:w,book:bi,page:pi,meta:"Iqra "+(bi+1)+" \u00b7 "+T[S.lang].page+" "+(pi+1)});
+ })})});
+ if(!out.length){box.innerHTML='<div class="nores">'+(S.lang==="ms"?"Tiada hasil. Cuba huruf atau perkataan lain.":"No results. Try another letter or word.")+"</div>";return}
+ box.innerHTML=out.map(function(r,i){return '<button type="button" class="res" data-r="'+i+'"><span class="w" lang="ar" dir="rtl">'+r.w+'</span><span class="m">'+r.meta+"</span></button>"}).join("");
+ box.querySelectorAll("[data-r]").forEach(function(el){el.onclick=function(){
+  var r=out[+el.dataset.r];jumpTo(r.book,r.page,r.w.indexOf("Iqra")===0?"":r.w);
+  if(hitWord)playWord(hitWord);
+ }});
+}
+$("searchBox").oninput=function(){doSearch(this.value)};
 $("prevBtn").onclick=function(){if(S.page>0){S.page--;save();render()}};
 $("nextBtn").onclick=function(){if(S.page<BOOKS[S.book].p.length-1){S.page++;save();render()}};
 $("doneBtn").onclick=function(){
@@ -164,11 +216,13 @@ $("doneBtn").onclick=function(){
   s.style.left=(15+Math.random()*70)+"vw";s.style.top=(55+Math.random()*20)+"vh";document.body.appendChild(s);
   (function(el){setTimeout(function(){el.remove()},1100)})(s)}
 };
+$("vUstaz").onclick=function(){S.voice="ustaz";save();render();playWord("بَ")};
+$("vUstazah").onclick=function(){S.voice="ustazah";save();render();playWord("بَ")};
 $("childName").oninput=function(){S.name=this.value.trim();save()};
 $("langBtn").onclick=function(){S.lang=S.lang==="ms"?"en":"ms";save();render()};
 $("resetBtn").onclick=function(){
  if(confirm(S.lang==="ms"?"Padam semua rekod bacaan Iqra dalam telefon ini?":"Delete all Iqra reading records on this phone?")){
-  S={book:0,page:0,done:{},read:{},days:{},name:"",lang:S.lang,words:0};save();render()}};
+  S={book:0,page:0,done:{},read:{},days:{},name:"",lang:S.lang,words:0,voice:S.voice};save();render()}};
 render();
 </script>
 </body>
